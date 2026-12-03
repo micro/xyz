@@ -1,0 +1,8 @@
+{
+  "slug": "rain-window",
+  "name": "Rain Window",
+  "description": "Find a likely dry stretch for a walk, school run or time outside.",
+  "tags": "weather,outdoors,everyday",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#346e8c\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">\u2602</text></svg>",
+  "requires_mu": true
+}

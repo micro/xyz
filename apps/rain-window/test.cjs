@@ -1,0 +1,12 @@
+const {load,assert}=require('../../shared/weather-test.cjs');
+(async()=>{const a=load(__dirname);a.run(`var base=Date.now(),start=Math.ceil(base/3600000)*3600000;var f={GeneratedAt:new Date(base).toISOString(),HourlyItems:[0,1,2].map(i=>({Time:new Date(start+i*3600000).toISOString(),PrecipAvailable:true,PrecipMM:0,Description:'Cloudy'})),DailyItems:[{Sunrise:new Date(start-3600000).toISOString(),Sunset:new Date(start+4*3600000).toISOString()}]}`);
+ assert.ok(a.run('dryWindow(f,2,true,base)'));assert.equal(a.run('dryWindow({...f,HourlyItems:f.HourlyItems.map(h=>({...h,PrecipAvailable:false}))},1,false,base)'),null);
+ assert.equal(a.run('dryWindow({...f,GeneratedAt:new Date(base-4*3600000).toISOString()},1,false,base)'),null);
+ assert.equal(a.run('dryWindow({...f,HourlyItems:[f.HourlyItems[0],f.HourlyItems[2]]},2,false,base)'),null);
+ assert.equal(a.run('dryWindow({...f,DailyItems:[]},1,true,base)'),null);
+ assert.equal(a.run('dryWindow({...f,HourlyItems:f.HourlyItems.map(h=>({...h,Description:"Thunderstorms"}))},1,false,base)'),null);
+ assert.equal(a.run('dryWindow({...f,HourlyItems:f.HourlyItems.map(h=>({...h,PrecipMM:NaN}))},1,false,base)'),null);
+ a.get('place').value='London, UK';a.run(`window.mu={service:async(n,m,args)=>{if(n!=='weather'||m!=='Lookup'||args.place!=='London, UK')throw Error('wrong contract');return {summary:'Cloudy',forecast:f}}}`);await a.get('weather-form').onsubmit({preventDefault(){}});assert.match(a.get('answer').textContent,/Try/);assert.equal(a.get('hours').children.length,3);
+ a.run(`window.mu.service=async()=>{throw Error('Sign in to use this service')}`);await a.get('weather-form').onsubmit({preventDefault(){}});assert.equal(a.get('sign-in').hidden,false);assert.equal(a.get('forecast-panel').hidden,true);assert.equal(a.get('check').disabled,false);
+ a.run(`window.mu.service=async()=>({summary:'Old service'})`);await a.get('weather-form').onsubmit({preventDefault(){}});assert.match(a.get('answer').textContent,/unavailable/);
+ console.log('PASS Rain Window: actual SDK contract, signed-out recovery, unknown/stale/gapped data, daylight and adverse conditions.');})().catch(e=>{console.error(e);process.exitCode=1});
