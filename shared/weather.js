@@ -1,7 +1,7 @@
 let weatherBusy=false;
 async function loadWeather(place){
  if(weatherBusy)return null;
- if(!place.trim())throw Error('Enter a town or city and country.');
+ if(!place.trim())throw Error('Enter a town or city.');
  if(!window.mu||typeof window.mu.service!=='function')throw Error('Live weather needs Mu. Open this app on your Mu server. The learning activities work here without an account.');
  weatherBusy=true;
  try{const result=await window.mu.service('weather','Lookup',{place:place.trim(),focus:'rain'});
