@@ -3,10 +3,10 @@
 from pathlib import Path
 import subprocess,sys,json,html
 ROOT=Path(__file__).resolve().parents[1]
-for file in ['build.py','discovery.py','expanded.py']:
+for file in ['build.py','discovery.py','expanded.py','story_time.py','world_explorer.py']:
  subprocess.run([sys.executable,str(ROOT/'apps'/file)],check=True,cwd=ROOT)
 metadata={}
-for file in ['apps.json','discovery-payload.json','expanded-payload.json']:
+for file in ['apps.json','discovery-payload.json','expanded-payload.json','story-time-payload.json','world-explorer-payload.json']:
  for a in json.loads((ROOT/'apps'/file).read_text()):metadata[a['slug']]=a
 catalog=[]
 for slug,a in sorted(metadata.items()):

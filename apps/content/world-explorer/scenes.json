@@ -1,0 +1,116 @@
+{
+  "camp": {
+    "title": "Base camp",
+    "icon": "🧭",
+    "text": "An empty notebook waits beside a compass. Can you bring back five discoveries? Choose a path and look closely.",
+    "clue": "You pick up the field notebook. Look around each place, solve its question and collect a discovery stamp.",
+    "paths": [
+      "rainforest",
+      "desert",
+      "coast"
+    ],
+    "fact": ""
+  },
+  "rainforest": {
+    "title": "The green canopy",
+    "icon": "🌿",
+    "text": "Rain drips from a roof of leaves. A small frog sits beside the stream.",
+    "clue": "Look up: layers of leaves overlap above the forest floor. They shade the ground below.",
+    "paths": [
+      "mountain",
+      "camp"
+    ],
+    "fact": "The upper layer of a forest is called the canopy. Its leaves intercept sunlight.",
+    "puzzle": {
+      "question": "What makes the forest floor shady?",
+      "options": [
+        "The overlapping leaves",
+        "The flowing stream",
+        "The stones"
+      ],
+      "correct": 0
+    }
+  },
+  "desert": {
+    "title": "The golden dunes",
+    "icon": "🦊",
+    "text": "A little desert fox rests in the shade. Beyond it, dunes rise like waves.",
+    "clue": "The fox has large ears. In a hot desert, large ears can help an animal lose heat.",
+    "paths": [
+      "mountain",
+      "coast",
+      "camp"
+    ],
+    "fact": "Fennec foxes have large ears that help them hear prey and lose heat.",
+    "puzzle": {
+      "question": "How can the fox’s large ears help?",
+      "options": [
+        "They store drinking water",
+        "They help release body heat",
+        "They make sand"
+      ],
+      "correct": 1
+    }
+  },
+  "mountain": {
+    "title": "Above the clouds",
+    "icon": "🏔️",
+    "text": "A stream winds down from snowy peaks into an alpine meadow.",
+    "clue": "Look at the high peaks and the flowing stream. When snow melts, its water flows downhill.",
+    "paths": [
+      "polar",
+      "rainforest",
+      "camp"
+    ],
+    "fact": "Melting mountain snow can feed streams and rivers.",
+    "puzzle": {
+      "question": "Where does melting snow travel?",
+      "options": [
+        "Uphill to the clouds",
+        "Only into caves",
+        "Downhill as water"
+      ],
+      "correct": 2
+    }
+  },
+  "coast": {
+    "title": "The secret tide pool",
+    "icon": "🐚",
+    "text": "Waves roll beyond a quiet pool. A sea star rests below the water.",
+    "clue": "As the tide goes out, some seawater stays in hollows among the rocks. Watch the animals without moving them.",
+    "paths": [
+      "polar",
+      "camp"
+    ],
+    "fact": "Tide pools can shelter marine life between high tides. Observe wildlife gently and leave it where it is.",
+    "puzzle": {
+      "question": "What leaves water in this rocky pool?",
+      "options": [
+        "The sea as the tide goes out",
+        "A desert sandstorm",
+        "A mountain tree"
+      ],
+      "correct": 0
+    }
+  },
+  "polar": {
+    "title": "The Arctic shore",
+    "icon": "❄️",
+    "text": "An Arctic fox stands near a cold sea. Pieces of ice float offshore.",
+    "clue": "The fox’s thick coat traps air close to its body. Trapped air helps slow the loss of heat.",
+    "paths": [
+      "coast",
+      "camp"
+    ],
+    "fact": "Arctic foxes have thick insulating fur. This scene represents the Arctic, not Antarctica.",
+    "puzzle": {
+      "question": "What helps the fox keep warm?",
+      "options": [
+        "Its thin summer shadow",
+        "Its thick insulating coat",
+        "Cold seawater"
+      ],
+      "correct": 1
+    }
+  }
+}

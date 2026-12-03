@@ -63,6 +63,15 @@
     "requires_mu": false
   },
   {
+    "slug": "story-time-library",
+    "name": "Story Time",
+    "description": "A separate story shelf: read 15 original stories, or watch and listen to Zog, Superworm, CBeebies and more.",
+    "tags": "kids,stories,reading,video",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#e6b65a\"/><path d=\"M10 15q12-5 22 3q10-8 22-3v34q-12-5-22 2q-10-7-22-2z\" fill=\"#fff8e8\"/><path d=\"M32 18v33\" stroke=\"#285f47\" stroke-width=\"3\"/><path d=\"m25 27 14 8-14 8z\" fill=\"#285f47\"/></svg>",
+    "path": "apps/story-time-library.html",
+    "requires_mu": false
+  },
+  {
     "slug": "wiki-explorer",
     "name": "Wiki Explorer",
     "description": "Search Wikipedia, read a short introduction and follow a topic that catches your curiosity. For general readers and adults.",
@@ -70,5 +79,14 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
     "path": "apps/wiki-explorer.html",
     "requires_mu": true
+  },
+  {
+    "slug": "world-explorer",
+    "name": "World Explorer",
+    "description": "A picture-led adventure through five habitats. Follow paths, solve gentle puzzles and fill your field notebook.",
+    "tags": "kids,learning,nature,games",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#245c56\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#83bed0\"/><path d=\"m18 17 15-5 9 10-8 9 5 10-10 13-7-16-11-7z\" fill=\"#b8ce75\"/><path d=\"m43 15 5 18-15-6z\" fill=\"#fff5d7\"/></svg>",
+    "path": "apps/world-explorer.html",
+    "requires_mu": false
   }
 ]

@@ -4,7 +4,7 @@ import argparse,json,os,re,sys,urllib.request,urllib.parse,urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
-def prepare(slug,action,public,assets_base):
+def prepare(slug,action,public,assets_base,server="https://micro.mu"):
  catalog=json.loads((ROOT/'catalog.json').read_text())
  app=next((a for a in catalog if a['slug']==slug),None)
  if not app:raise ValueError('Unknown app slug; see catalog.json')
@@ -15,6 +15,14 @@ def prepare(slug,action,public,assets_base):
   validate_url(assets_base)
   source,count=re.subn(r'const audioBase="[^"]*";',lambda _: 'const audioBase='+json.dumps(assets_base.rstrip('/')+'/')+';',source,count=1)
   if count!=1:raise ValueError('Could not locate Arabic audio URL; rebuild the app')
+ if slug=='story-time-library':
+  validate_url(server)
+  source=re.sub(r'const runtimeBase="[^"]*";',lambda _: 'const runtimeBase='+json.dumps(server.rstrip('/'))+';',source,count=1)
+ if slug=='world-explorer':
+  if not assets_base:raise ValueError('World Explorer requires --assets-base pointing to public apps/content/world-explorer/ images')
+  validate_url(assets_base)
+  source,count=re.subn(r'const imageBase="[^"]*";',lambda _: 'const imageBase='+json.dumps(assets_base.rstrip('/')+'/')+';',source,count=1)
+  if count!=1:raise ValueError('Could not locate image URL; rebuild the app')
  if len(source.encode())>256*1024:raise ValueError('App exceeds Mu’s 256 KiB limit')
  payload={'slug':slug,'name':app['name'],'description':app['description'],'html':source,'tags':app.get('tags',''),'icon':app.get('icon','')}
  if action=='create':payload.update(public=public,private=not public,price=0)
@@ -34,7 +42,7 @@ def main(argv=None):
  p.add_argument('slug');p.add_argument('--server',required=True);p.add_argument('--action',choices=['create','edit'],default='create');p.add_argument('--assets-base');p.add_argument('--public',action='store_true');p.add_argument('--write',action='store_true')
  a=p.parse_args(argv)
  try:
-  server=validate_url(a.server);payload=prepare(a.slug,a.action,a.public,a.assets_base)
+  server=validate_url(a.server);payload=prepare(a.slug,a.action,a.public,a.assets_base,server)
   endpoint=server+'/api/v1/apps/'+a.action
   print(('Publish' if a.write else 'Dry run')+': '+a.slug+' → '+endpoint)
   print('HTML bytes:',len(payload['html'].encode()))

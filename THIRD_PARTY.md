@@ -17,6 +17,17 @@ It does not replace the licences or terms of independently sourced materials.
   attribution and CC BY-SA 4.0 notice. Wikipedia content is not bundled here;
   its attribution and licence must remain when displayed or redistributed.
 
+- **World Explorer illustrations:** generated through Mu Images on 2026-12-03
+  for this app. Prompts and original public URLs are recorded in
+  `apps/content/world-explorer/images-source.json` and `assets.json`. Included
+  JPEGs are resized copies. They depict fictional scenes, not real-location photos.
+- **Story Time video shelf:** stores titles, uploader credits and video IDs only.
+  Playback and thumbnails are supplied through Mu's video service and the original
+  provider. The books, videos, characters and thumbnails remain their owners'
+  material; the repository's MIT licence does not grant rights to them. No video
+  or published book text is bundled. `videos-source.json` retains discovery metadata.
+  The reader's 15 original learning stories come from the owner's existing Mu app.
+
 Preserve these notices in copies and forks. Do not describe the content as certified
 or teacher-reviewed. Contributions that add assets must include their source and
 redistribution terms.

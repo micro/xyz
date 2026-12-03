@@ -1,0 +1,38 @@
+[
+  {
+    "scene": "camp",
+    "file": "camp.jpg",
+    "url": "https://micro.mu/images/file/ff7d8a1b-771b-4b98-8d99-8ce347e10c2e",
+    "bytes": 292244
+  },
+  {
+    "scene": "rainforest",
+    "file": "rainforest.jpg",
+    "url": "https://micro.mu/images/file/0f267c7c-e2ca-4418-9596-4a65e7ec1c17",
+    "bytes": 321501
+  },
+  {
+    "scene": "desert",
+    "file": "desert.jpg",
+    "url": "https://micro.mu/images/file/6edf9347-a421-4888-bfa4-f95bde3f8041",
+    "bytes": 209974
+  },
+  {
+    "scene": "mountain",
+    "file": "mountain.jpg",
+    "url": "https://micro.mu/images/file/e16534ef-ac38-426e-8a73-88b5723aaade",
+    "bytes": 302370
+  },
+  {
+    "scene": "coast",
+    "file": "coast.jpg",
+    "url": "https://micro.mu/images/file/9a1ecc25-9b33-4bc9-8288-039b2dac9086",
+    "bytes": 316911
+  },
+  {
+    "scene": "polar",
+    "file": "polar.jpg",
+    "url": "https://micro.mu/images/file/5a140276-5b29-4a87-a57d-fc2f0c78724e",
+    "bytes": 263943
+  }
+]
