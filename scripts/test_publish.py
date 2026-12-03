@@ -1,0 +1,19 @@
+import unittest
+from publish import prepare,validate_url
+class PublisherTests(unittest.TestCase):
+ def test_create_private(self):
+  p=prepare('fact-cards','create',False,None);self.assertTrue(p['private']);self.assertFalse(p['public'])
+ def test_edit_preserves_visibility(self):
+  p=prepare('fact-cards','edit',False,None);self.assertNotIn('public',p);self.assertNotIn('private',p)
+ def test_arabic_assets(self):
+  with self.assertRaises(ValueError):prepare('arabic-basics','create',False,None)
+  p=prepare('arabic-basics','create',False,'https://example.test/audio/')
+  self.assertIn('const audioBase="https://example.test/audio/";',p['html'])
+ def test_url_safety(self):
+  for url in ['http://example.test','https://user:secret@example.test','https://example.test/?token=secret']:
+   with self.assertRaises(ValueError):validate_url(url)
+  self.assertEqual(validate_url('http://localhost:8080/'),'http://localhost:8080')
+ def test_unknown_slug_and_visibility(self):
+  with self.assertRaises(ValueError):prepare('../secret','create',False,None)
+  with self.assertRaises(ValueError):prepare('fact-cards','edit',True,None)
+if __name__=='__main__':unittest.main()

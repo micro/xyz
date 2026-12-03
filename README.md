@@ -1,5 +1,82 @@
 # Micro XYZ
 
-Open apps for learning and everyday life. Run them yourself, change them, contribute improvements, or publish them on your own Mu server.
+Open apps for learning and everyday life. Run them yourself, change them, contribute
+improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
 
-The app collection and contribution instructions are being added in the next commit.
+## Run locally
+
+No account, API key or build step is needed for the standalone apps:
+
+```sh
+git clone https://github.com/micro/xyz.git
+cd xyz
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open **http://localhost:8000**. To self-host, serve this directory with any static
+web server. All Arabic audio is included and served from your own copy; no installed
+Arabic voice or external speech request is needed. Host over HTTPS when sharing it.
+
+| App | What it does | Needs Mu? |
+| --- | --- | --- |
+| Arabic Basics | 600 words and phrases, pronunciation and meaning practice | No |
+| Fact Cards | 4,000 source-linked questions, categories and review | No |
+| Phonics Play | Letter sounds and 24 blending words | No |
+| Pattern Play | Shapes and number patterns | No |
+| Science Lab | Interactive balance, shadows and circuits | No |
+| Space Explorer | Explore and compare the eight planets | No |
+| Quiet Time | Short breathing and noticing activities for adults | No |
+| Wiki Explorer | Search Wikipedia and read introductions | Yes, for the web-fetch SDK |
+
+Wiki Explorer is for general readers, not a filtered children's resource. On a
+static host it clearly explains that live search needs Mu. Other apps do not use
+account data or AI. Optional English read-aloud uses the browser's speech engine.
+Review marks and practice progress are session-only.
+
+## Change an app
+
+Built pages are `apps/<slug>.html`. Their generators and editable content are in
+`apps/`; expanded Arabic and facts data live in `apps/content/`.
+
+```sh
+python3 scripts/build.py
+python3 scripts/test_publish.py
+node apps/check.cjs
+node apps/expanded.test.cjs
+python3 apps/content/validate.py  # also requires ffprobe (FFmpeg)
+```
+
+Edit the generator or data and rebuild, so your change survives regeneration.
+The checked-in audio needs no generation to run or build. See
+[content notes](apps/content/README.md) for provenance and optional audio rebuilding.
+Arabic speech is synthetic and has not had independent teacher review. The larger
+fact deck is generated from structured Wikidata records and contains advanced
+material; younger learners can use the Starter facts subject.
+
+## Publish to Mu
+
+The runtime, sandbox and shared SDK stay in `micro/mu`; this repository owns the apps.
+The publisher uses the existing Apps.Create/Edit APIs and any server URL you provide.
+It defaults to a dry run, and new apps are private unless `--public` is supplied.
+
+```sh
+export MU_TOKEN=your_apps_service_token
+python3 scripts/publish.py arabic-basics --server https://your-mu.example \
+  --assets-base https://your-static.example/apps/content/arabic-audio/
+# Add --write to create it; use --action edit --write to update an app you own.
+```
+
+Arabic's audio URL must point to a public static copy of the included assets when
+published inside Mu's sandbox. The script refuses to publish relative asset URLs.
+It never overwrites another account's apps or changes an existing app's visibility.
+Mu enforces ownership and token permissions; use a token scoped to the Apps service.
+
+## Contribute and fork
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions to code, teaching activities,
+translations, accessibility and content corrections are welcome. Keep apps usable
+without an account where possible and declare external service dependencies.
+
+Code is [MIT licensed](LICENSE), including commercial use, modification and
+redistribution. Preserve [third-party notices](THIRD_PARTY.md) for included content
+and audio. Forks can change branding, content and servers; no Micro account is required.

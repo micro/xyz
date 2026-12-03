@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "arabic-basics",
+    "name": "Arabic Basics",
+    "description": "600 words and phrases, with pronunciation, meaning practice and six everyday categories.",
+    "tags": "kids,learning,arabic,languages",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">ع</text></svg>",
+    "path": "apps/arabic-basics.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "fact-cards",
+    "name": "Fact Cards",
+    "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",
+    "tags": "kids,learning,facts,science,history",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">?</text></svg>",
+    "path": "apps/fact-cards.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "pattern-play",
+    "name": "Pattern Play",
+    "description": "Spot patterns, complete sequences and make your own. Gentle visual play for ages 3–10.",
+    "tags": "kids,learning,logic",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◇</text></svg>",
+    "path": "apps/pattern-play.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "phonics-play",
+    "name": "Phonics Play",
+    "description": "Hear recorded sounds, blend them and build words. Three small practice sets for early readers, with grown-up support.",
+    "tags": "kids,learning,phonics",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">a</text></svg>",
+    "path": "apps/phonics-play.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "quiet-time",
+    "name": "Quiet Time",
+    "description": "A small space to pause: gentle breathing, noticing your surroundings and quiet reflection.",
+    "tags": "adults,mindfulness,wellbeing",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◌</text></svg>",
+    "path": "apps/quiet-time.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "science-lab",
+    "name": "Science Lab",
+    "description": "Predict, change one thing and see what happens. Explore balance, shadows and simple circuits. Ages 5–10.",
+    "tags": "kids,learning,science",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">⚗</text></svg>",
+    "path": "apps/science-lab.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "space-explorer",
+    "name": "Space Explorer",
+    "description": "Explore eight planets, compare their sizes and discover how far they are from the Sun. Ages 5+ with read-aloud.",
+    "tags": "kids,learning,science,space",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✦</text></svg>",
+    "path": "apps/space-explorer.html",
+    "requires_mu": false
+  },
+  {
+    "slug": "wiki-explorer",
+    "name": "Wiki Explorer",
+    "description": "Search Wikipedia, read a short introduction and follow a topic that catches your curiosity. For general readers and adults.",
+    "tags": "reference,learning,wikipedia",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
+    "path": "apps/wiki-explorer.html",
+    "requires_mu": true
+  }
+]
