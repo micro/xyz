@@ -2,6 +2,8 @@
 
 Open an issue for a proposal or send a pull request with a focused change.
 
+- Keep each app in `apps/<slug>/`, including its generator, content, assets and tests.
+- Add `app.json`, `build.py`, `index.html` and `test.cjs`; the root scripts discover apps automatically.
 - Update the source/generator and rebuilt HTML together.
 - Include source links for factual content and credit any third-party assets.
 - Do not add copied course content or recordings without redistribution rights.

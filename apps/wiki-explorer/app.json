@@ -1,0 +1,8 @@
+{
+  "slug": "wiki-explorer",
+  "name": "Wiki Explorer",
+  "description": "Search Wikipedia, read a short introduction and follow a topic that catches your curiosity. For general readers and adults.",
+  "tags": "reference,learning,wikipedia",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
+  "requires_mu": true
+}

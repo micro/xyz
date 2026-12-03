@@ -5,7 +5,7 @@
     "description": "600 words and phrases, with pronunciation, meaning practice and six everyday categories.",
     "tags": "kids,learning,arabic,languages",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">ع</text></svg>",
-    "path": "apps/arabic-basics.html",
+    "path": "apps/arabic-basics/index.html",
     "requires_mu": false
   },
   {
@@ -14,7 +14,7 @@
     "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",
     "tags": "kids,learning,facts,science,history",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">?</text></svg>",
-    "path": "apps/fact-cards.html",
+    "path": "apps/fact-cards/index.html",
     "requires_mu": false
   },
   {
@@ -23,7 +23,7 @@
     "description": "Spot patterns, complete sequences and make your own. Gentle visual play for ages 3–10.",
     "tags": "kids,learning,logic",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◇</text></svg>",
-    "path": "apps/pattern-play.html",
+    "path": "apps/pattern-play/index.html",
     "requires_mu": false
   },
   {
@@ -32,7 +32,7 @@
     "description": "Hear recorded sounds, blend them and build words. Three small practice sets for early readers, with grown-up support.",
     "tags": "kids,learning,phonics",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">a</text></svg>",
-    "path": "apps/phonics-play.html",
+    "path": "apps/phonics-play/index.html",
     "requires_mu": false
   },
   {
@@ -41,7 +41,7 @@
     "description": "A small space to pause: gentle breathing, noticing your surroundings and quiet reflection.",
     "tags": "adults,mindfulness,wellbeing",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◌</text></svg>",
-    "path": "apps/quiet-time.html",
+    "path": "apps/quiet-time/index.html",
     "requires_mu": false
   },
   {
@@ -50,7 +50,7 @@
     "description": "Predict, change one thing and see what happens. Explore balance, shadows and simple circuits. Ages 5–10.",
     "tags": "kids,learning,science",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">⚗</text></svg>",
-    "path": "apps/science-lab.html",
+    "path": "apps/science-lab/index.html",
     "requires_mu": false
   },
   {
@@ -59,7 +59,7 @@
     "description": "Explore eight planets, compare their sizes and discover how far they are from the Sun. Ages 5+ with read-aloud.",
     "tags": "kids,learning,science,space",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✦</text></svg>",
-    "path": "apps/space-explorer.html",
+    "path": "apps/space-explorer/index.html",
     "requires_mu": false
   },
   {
@@ -68,7 +68,7 @@
     "description": "A separate story shelf: read 15 original stories, or watch and listen to Zog, Superworm, CBeebies and more.",
     "tags": "kids,stories,reading,video",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#e6b65a\"/><path d=\"M10 15q12-5 22 3q10-8 22-3v34q-12-5-22 2q-10-7-22-2z\" fill=\"#fff8e8\"/><path d=\"M32 18v33\" stroke=\"#285f47\" stroke-width=\"3\"/><path d=\"m25 27 14 8-14 8z\" fill=\"#285f47\"/></svg>",
-    "path": "apps/story-time-library.html",
+    "path": "apps/story-time-library/index.html",
     "requires_mu": false
   },
   {
@@ -77,7 +77,7 @@
     "description": "Search Wikipedia, read a short introduction and follow a topic that catches your curiosity. For general readers and adults.",
     "tags": "reference,learning,wikipedia",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
-    "path": "apps/wiki-explorer.html",
+    "path": "apps/wiki-explorer/index.html",
     "requires_mu": true
   },
   {
@@ -86,7 +86,7 @@
     "description": "A picture-led adventure through five habitats. Follow paths, solve gentle puzzles and fill your field notebook.",
     "tags": "kids,learning,nature,games",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#245c56\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#83bed0\"/><path d=\"m18 17 15-5 9 10-8 9 5 10-10 13-7-16-11-7z\" fill=\"#b8ce75\"/><path d=\"m43 15 5 18-15-6z\" fill=\"#fff5d7\"/></svg>",
-    "path": "apps/world-explorer.html",
+    "path": "apps/world-explorer/index.html",
     "requires_mu": false
   }
 ]

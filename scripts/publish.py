@@ -11,7 +11,7 @@ def prepare(slug,action,public,assets_base,server="https://micro.mu"):
  if public and action!='create':raise ValueError('--public only applies to new apps; edit preserves visibility')
  source=(ROOT/app['path']).read_text()
  if slug=='arabic-basics':
-  if not assets_base:raise ValueError('Arabic requires --assets-base pointing to a public copy of apps/content/arabic-audio/')
+  if not assets_base:raise ValueError('Arabic requires --assets-base pointing to a public copy of apps/arabic-basics/content/arabic-audio/')
   validate_url(assets_base)
   source,count=re.subn(r'const audioBase="[^"]*";',lambda _: 'const audioBase='+json.dumps(assets_base.rstrip('/')+'/')+';',source,count=1)
   if count!=1:raise ValueError('Could not locate Arabic audio URL; rebuild the app')
@@ -19,7 +19,7 @@ def prepare(slug,action,public,assets_base,server="https://micro.mu"):
   validate_url(server)
   source=re.sub(r'const runtimeBase="[^"]*";',lambda _: 'const runtimeBase='+json.dumps(server.rstrip('/'))+';',source,count=1)
  if slug=='world-explorer':
-  if not assets_base:raise ValueError('World Explorer requires --assets-base pointing to public apps/content/world-explorer/ images')
+  if not assets_base:raise ValueError('World Explorer requires --assets-base pointing to public apps/world-explorer/content/ images')
   validate_url(assets_base)
   source,count=re.subn(r'const imageBase="[^"]*";',lambda _: 'const imageBase='+json.dumps(assets_base.rstrip('/')+'/')+';',source,count=1)
   if count!=1:raise ValueError('Could not locate image URL; rebuild the app')

@@ -2,11 +2,6 @@ from pathlib import Path
 from collections import Counter
 import json,re,subprocess
 ROOT=Path(__file__).parent
-facts=json.loads((ROOT/'fact-library.json').read_text())
-assert Counter(c[0] for c in facts)=={c:1000 for c in ['Animals','Earth','Space','World history']}
-assert len({c[2] for c in facts})==4000,'Duplicate questions'
-assert all(re.fullmatch(r'https://www.wikidata.org/wiki/Q\d+',c[5]) for c in facts)
-assert all(c[2] and c[3] and c[4] for c in facts)
 items=json.loads((ROOT/'arabic-library.json').read_text())
 assert len(items)==600
 assert set(Counter(i[0] for i in items).values())=={100}
@@ -22,4 +17,4 @@ for file in {v[0] for v in manifest.values()}:
  assert all(0<=a<b<=duration for a,b in segments)
  assert all(a[1]<b[0] for a,b in zip(segments,segments[1:]))
  print(file,'100 non-overlapping playable segments',duration)
-print('PASS: 4,000 unique source-linked fact questions; 600 unique Arabic entries; 100 per category; all audio segments valid.')
+print('PASS: 600 unique Arabic entries; 100 per category; all audio segments valid.')
