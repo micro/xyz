@@ -1,0 +1,6 @@
+// Interaction checks in a minimal DOM. These are not browser/layout/audio tests.
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+function load(slug){const html=fs.readFileSync(__dirname+'/index.html','utf8'),nodes={};class E{constructor(){this.value='0';this.textContent='';this.children=[];this.style={};this.classList={add(){},remove(){}}}append(...e){this.children.push(...e)}replaceChildren(){this.children=[]}setAttribute(){}after(){}focus(){}}const get=id=>nodes[id]??=(new E());get('minutes').value='1';get('practice').value='breathe';const context={document:{getElementById:get,createElement:()=>new E(),addEventListener(){},querySelectorAll:()=>[]},window:{addEventListener(){}},performance:{now:()=>0},setInterval:()=>1,clearInterval(){},console,URLSearchParams,Audio:class{pause(){}play(){return Promise.resolve()}}};vm.createContext(context);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);return {nodes,get,run:s=>vm.runInContext(s,context)}}
+let a=load('quiet-time');a.get('start').onclick();assert.equal(a.get('start').textContent,'Pause');a.get('start').onclick();assert.equal(a.get('start').textContent,'Continue');a.get('reset').onclick();assert.equal(a.get('clock').textContent,'1:00');
+
+console.log('PASS: quiet-time');

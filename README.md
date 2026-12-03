@@ -37,21 +37,21 @@ Review marks and practice progress are session-only.
 
 ## Change an app
 
-Built pages are `apps/<slug>.html`. Their generators and editable content are in
-`apps/`; expanded Arabic and facts data live in `apps/content/`.
+Each app owns `apps/<slug>/`: `app.json` metadata, `build.py`, built `index.html`,
+`test.cjs`, and its own content and assets. Only reusable page-building helpers
+live in `shared/`; repository-wide orchestration lives in `scripts/`.
+
+Build one app with `python3 scripts/build.py world-explorer`, or all apps below.
 
 ```sh
 python3 scripts/build.py
 python3 scripts/test_publish.py
-node apps/check.cjs
-node apps/adventures.test.cjs
-node apps/expanded.test.cjs
-python3 apps/content/validate.py  # also requires ffprobe (FFmpeg)
+python3 scripts/test.py  # content/audio checks also require ffprobe (FFmpeg)
 ```
 
 Edit the generator or data and rebuild, so your change survives regeneration.
 The checked-in audio needs no generation to run or build. See
-[content notes](apps/content/README.md) for provenance and optional audio rebuilding.
+[Arabic content notes](apps/arabic-basics/content/README.md) for provenance and optional audio rebuilding.
 Arabic speech is synthetic and has not had independent teacher review. The larger
 fact deck is generated from structured Wikidata records and contains advanced
 material; younger learners can use the Starter facts subject.
@@ -65,12 +65,12 @@ It defaults to a dry run, and new apps are private unless `--public` is supplied
 ```sh
 export MU_TOKEN=your_apps_service_token
 python3 scripts/publish.py arabic-basics --server https://your-mu.example \
-  --assets-base https://your-static.example/apps/content/arabic-audio/
+  --assets-base https://your-static.example/apps/arabic-basics/content/arabic-audio/
 # Add --write to create it; use --action edit --write to update an app you own.
 ```
 
 World Explorer includes its generated scene images for standalone hosting. Supply
-`--assets-base` pointing to a public copy of `apps/content/world-explorer/` when
+`--assets-base` pointing to a public copy of `apps/world-explorer/content/` when
 publishing it. Story Time uses the chosen `--server` for its video-player fallback;
 its original stories work independently. Third-party videos may contain ads or
 recommendations and remain subject to provider availability. Existing Story Time

@@ -1,0 +1,8 @@
+{
+  "slug": "world-explorer",
+  "name": "World Explorer",
+  "description": "A picture-led adventure through five habitats. Follow paths, solve gentle puzzles and fill your field notebook.",
+  "tags": "kids,learning,nature,games",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#245c56\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#83bed0\"/><path d=\"m18 17 15-5 9 10-8 9 5 10-10 13-7-16-11-7z\" fill=\"#b8ce75\"/><path d=\"m43 15 5 18-15-6z\" fill=\"#fff5d7\"/></svg>",
+  "requires_mu": false
+}

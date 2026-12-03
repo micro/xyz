@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .env
+
+apps/*/content/audio-clips/
+apps/*/content/facts-source-*.json

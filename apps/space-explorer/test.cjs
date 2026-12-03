@@ -1,0 +1,6 @@
+// Interaction checks in a minimal DOM. These are not browser/layout/audio tests.
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+function load(slug){const html=fs.readFileSync(__dirname+'/index.html','utf8'),nodes={};class E{constructor(){this.value='0';this.textContent='';this.children=[];this.style={};this.classList={add(){},remove(){}}}append(...e){this.children.push(...e)}replaceChildren(){this.children=[]}setAttribute(){}after(){}focus(){}}const get=id=>nodes[id]??=(new E());get('minutes').value='1';get('practice').value='breathe';const context={document:{getElementById:get,createElement:()=>new E(),addEventListener(){},querySelectorAll:()=>[]},window:{addEventListener(){}},performance:{now:()=>0},setInterval:()=>1,clearInterval(){},console,URLSearchParams,Audio:class{pause(){}play(){return Promise.resolve()}}};vm.createContext(context);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);return {nodes,get,run:s=>vm.runInContext(s,context)}}
+let a=load('space-explorer');a.get('planets').children[4].onclick();assert.equal(a.get('name').textContent,'Jupiter');assert.equal(a.get('size').textContent,11.2);a.get('answers').children[1].onclick();assert.match(a.get('feedback').textContent,/Yes/);
+
+console.log('PASS: space-explorer');

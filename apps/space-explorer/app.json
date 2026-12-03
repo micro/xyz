@@ -1,0 +1,8 @@
+{
+  "slug": "space-explorer",
+  "name": "Space Explorer",
+  "description": "Explore eight planets, compare their sizes and discover how far they are from the Sun. Ages 5+ with read-aloud.",
+  "tags": "kids,learning,science,space",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✦</text></svg>",
+  "requires_mu": false
+}
