@@ -18,4 +18,3 @@ children's voices, or account information. Normal and slow modes use the same au
 slow mode preserves pitch. Navigation, stopping and page exit cancel playback.
 `audio-base.txt` uses the included local assets. The Mu publisher replaces this with
 an explicit public asset URL; copy the audio packs and manifest together.
-

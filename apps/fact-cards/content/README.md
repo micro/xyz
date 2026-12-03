@@ -26,4 +26,3 @@ can fetch missing bounded Wikidata queries, serially; it does not retry HTTP fai
 Raw query responses are temporary, while the compiled library and source manifest
 are versioned. The source manifest records query, row count, retrieval date and
 response digest. Rebuilding against later Wikidata data may change the selected cards.
-
