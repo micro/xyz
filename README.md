@@ -28,10 +28,10 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Quiet Time | Short breathing and noticing activities for adults | No |
 | World Explorer | Six illustrated scenes, branching paths and five habitat discoveries | No |
 | Story Time | Read 15 original stories; watch or listen to 12 selected videos | Video playback uses Mu |
-| Wiki Explorer | Search Wikipedia and read introductions | Yes, for the web-fetch SDK |
+| Wiki Explorer | Search Wikipedia and read introductions | Yes, for the public Wikipedia SDK |
 
 Wiki Explorer is for general readers, not a filtered children's resource. On a
-static host it clearly explains that live search needs Mu. Other apps do not use
+static host it clearly explains that live search needs the Mu Wikipedia SDK. Other apps do not use
 account data or AI. Optional English read-aloud uses the browser's speech engine.
 Review marks and practice progress are session-only.
 
