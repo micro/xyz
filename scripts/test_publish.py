@@ -9,6 +9,12 @@ class PublisherTests(unittest.TestCase):
   with self.assertRaises(ValueError):prepare('arabic-basics','create',False,None)
   p=prepare('arabic-basics','create',False,'https://example.test/audio/')
   self.assertIn('const audioBase="https://example.test/audio/";',p['html'])
+ def test_world_and_story_servers(self):
+  with self.assertRaises(ValueError):prepare('world-explorer','create',False,None)
+  p=prepare('world-explorer','create',False,'https://example.test/scenes/')
+  self.assertIn('const imageBase="https://example.test/scenes/";',p['html'])
+  p=prepare('story-time-library','create',True,None,'https://own.example')
+  self.assertIn('const runtimeBase="https://own.example";',p['html'])
  def test_url_safety(self):
   for url in ['http://example.test','https://user:secret@example.test','https://example.test/?token=secret']:
    with self.assertRaises(ValueError):validate_url(url)

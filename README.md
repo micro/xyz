@@ -26,6 +26,8 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Science Lab | Interactive balance, shadows and circuits | No |
 | Space Explorer | Explore and compare the eight planets | No |
 | Quiet Time | Short breathing and noticing activities for adults | No |
+| World Explorer | Six illustrated scenes, branching paths and five habitat discoveries | No |
+| Story Time | Read 15 original stories; watch or listen to 12 selected videos | Video playback uses Mu |
 | Wiki Explorer | Search Wikipedia and read introductions | Yes, for the web-fetch SDK |
 
 Wiki Explorer is for general readers, not a filtered children's resource. On a
@@ -42,6 +44,7 @@ Built pages are `apps/<slug>.html`. Their generators and editable content are in
 python3 scripts/build.py
 python3 scripts/test_publish.py
 node apps/check.cjs
+node apps/adventures.test.cjs
 node apps/expanded.test.cjs
 python3 apps/content/validate.py  # also requires ffprobe (FFmpeg)
 ```
@@ -65,6 +68,13 @@ python3 scripts/publish.py arabic-basics --server https://your-mu.example \
   --assets-base https://your-static.example/apps/content/arabic-audio/
 # Add --write to create it; use --action edit --write to update an app you own.
 ```
+
+World Explorer includes its generated scene images for standalone hosting. Supply
+`--assets-base` pointing to a public copy of `apps/content/world-explorer/` when
+publishing it. Story Time uses the chosen `--server` for its video-player fallback;
+its original stories work independently. Third-party videos may contain ads or
+recommendations and remain subject to provider availability. Existing Story Time
+and Video Playlists apps are separate and are not overwritten.
 
 Arabic's audio URL must point to a public static copy of the included assets when
 published inside Mu's sandbox. The script refuses to publish relative asset URLs.
