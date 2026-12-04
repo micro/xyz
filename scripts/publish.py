@@ -39,10 +39,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('slug');p.add_argument('--server',required=True);p.add_argument('--action',choices=['create','edit'],default='create');p.add_argument('--assets-base');p.add_argument('--public',action='store_true');p.add_argument('--write',action='store_true')
+ p.add_argument('--output',help='Write a private JSON app package for browser installation; no token needed');p.add_argument('slug');p.add_argument('--server',required=True);p.add_argument('--action',choices=['create','edit'],default='create');p.add_argument('--assets-base');p.add_argument('--public',action='store_true');p.add_argument('--write',action='store_true')
  a=p.parse_args(argv)
  try:
   server=validate_url(a.server);payload=prepare(a.slug,a.action,a.public,a.assets_base,server)
+  if a.output:
+   if a.write or a.action!='create' or a.public:raise ValueError('--output requires private create mode without --write')
+   Path(a.output).write_text(json.dumps(payload,ensure_ascii=False)+'\n')
+   print('Saved private app package: '+a.output)
+   return 0
   endpoint=server+'/api/v1/apps/'+a.action
   print(('Publish' if a.write else 'Dry run')+': '+a.slug+' → '+endpoint)
   print('HTML bytes:',len(payload['html'].encode()))

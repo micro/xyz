@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const nodes={};
+class Element{
+ constructor(){this.children=[];this.listeners={};this.value='';this.hidden=false;this.textContent='';}
+ addEventListener(name,fn){this.listeners[name]=fn} setAttribute(){} focus(){}
+ appendChild(child){this.children.push(child)}
+ set innerHTML(value){this.children=[]}
+}
+for(const match of html.matchAll(/\bid="([^"]+)"/g))nodes[match[1]]=new Element();
+const data={};
+const context={document:{getElementById:id=>nodes[id]||null,createElement:()=>new Element()},localStorage:{getItem:k=>data[k]||null,setItem:(k,v)=>{data[k]=v}}};
+vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+assert.equal(nodes['clear-wrap'].hidden,true);
+nodes['new-item'].value='Milk';nodes['add-form'].listeners.submit({preventDefault(){}});
+assert.equal(nodes.list.children.length,1);
+assert.equal(JSON.parse(data['micro-shopping-list'])[0].text,'Milk');
+nodes.list.children[0].children[0].listeners.click();
+assert.equal(nodes['clear-wrap'].hidden,false);
+nodes.clear.listeners.click();assert.equal(nodes.list.children.length,0);
+console.log('PASS Shopping List: startup, add, check, clear and persistence');
