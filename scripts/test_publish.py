@@ -1,6 +1,14 @@
-import unittest
+import unittest,tempfile,json
+from pathlib import Path
+from publish import main
 from publish import prepare,validate_url
 class PublisherTests(unittest.TestCase):
+ def test_browser_package(self):
+  with tempfile.TemporaryDirectory() as directory:
+   path=Path(directory)/"app.json"
+   self.assertEqual(main(["shopping-list","--server","http://localhost:8080","--output",str(path)]),0)
+   package=json.loads(path.read_text());self.assertTrue(package["private"]);self.assertFalse(package["public"])
+   self.assertIn("clear-wrap",package["html"])
  def test_create_private(self):
   p=prepare('fact-cards','create',False,None);self.assertTrue(p['private']);self.assertFalse(p['public'])
  def test_edit_preserves_visibility(self):

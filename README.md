@@ -19,6 +19,7 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
+| Shopping List | Personal list with add, check and clear | No |
 | Arabic Basics | 600 words and phrases, pronunciation and meaning practice | No |
 | Fact Cards | 4,000 source-linked questions, categories and review | No |
 | Phonics Play | Letter sounds and 24 blending words | No |
@@ -92,3 +93,17 @@ without an account where possible and declare external service dependencies.
 Code is [MIT licensed](LICENSE), including commercial use, modification and
 redistribution. Preserve [third-party notices](THIRD_PARTY.md) for included content
 and audio. Forks can change branding, content and servers; no Micro account is required.
+
+### Install a package in the browser
+
+On Mu versions with **Apps → Install app**, the operator can upload a private
+JSON app package. Prepare one without an API token:
+
+```sh
+python3 scripts/publish.py shopping-list --server https://your-mu.example \
+  --output shopping-list.json
+```
+
+Upload the resulting file on your server. Installation creates a new private
+copy; it does not overwrite apps or import anyone's data. Asset-dependent apps
+still require `--assets-base`; this is not yet an archive installer.
