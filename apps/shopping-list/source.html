@@ -21,7 +21,7 @@
   ul{list-style:none;}
   li{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #f0f0f0;}
   li.done .label{color:var(--muted);text-decoration:line-through;}
-  .check{width:20px;height:20px;flex:0 0 20px;border:1px solid #bbb;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .15s;}
+  .check{padding:0;width:20px;height:20px;flex:0 0 20px;border:1px solid #bbb;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .15s;}
   li.done .check{border-color:var(--ok);}
   li.done .check::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);}
   .label{flex:1;font-size:15px;word-break:break-word;}
@@ -73,11 +73,13 @@
       const li=document.createElement('li');
       if(it.done) li.className='done';
 
-      const check=document.createElement('span');
+      const check=document.createElement('button');
+      check.type='button';
+      check.setAttribute('aria-label',it.text);
       check.className='check';
       check.setAttribute('role','checkbox');
       check.setAttribute('aria-checked',it.done?'true':'false');
-      check.addEventListener('click',()=>{ items[idx].done=!items[idx].done; save(); render(); });
+      check.addEventListener('click',()=>{ items[idx].done=!items[idx].done; save(); render(); listEl.children[idx].children[0].focus(); });
 
       const label=document.createElement('span');
       label.className='label';
