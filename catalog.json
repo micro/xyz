@@ -6,7 +6,11 @@
     "tags": "kids,learning,arabic,languages",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">ع</text></svg>",
     "path": "apps/arabic-basics/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/arabic-basics-bf318d0e8ac1dc4b.json",
+    "sha256": "bf318d0e8ac1dc4b4493133c2cc41049fa2e9d02a4ca5d775e3f97371ca60703",
+    "version": "bf318d0e8ac1",
+    "requirements": "Uses externally hosted audio."
   },
   {
     "slug": "fact-cards",
@@ -15,7 +19,10 @@
     "tags": "kids,learning,facts,science,history",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">?</text></svg>",
     "path": "apps/fact-cards/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/fact-cards-9d0bad624f410e97.json",
+    "sha256": "9d0bad624f410e97b3d37596d6d0e9fbb74a036676b9d989f2c1107ccc9ac7ab",
+    "version": "9d0bad624f41"
   },
   {
     "slug": "pattern-play",
@@ -24,7 +31,10 @@
     "tags": "kids,learning,logic",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◇</text></svg>",
     "path": "apps/pattern-play/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/pattern-play-702ec3a2d6f95068.json",
+    "sha256": "702ec3a2d6f950681c784911513e0b9c66f816e006bccabae1e808c582663ddf",
+    "version": "702ec3a2d6f9"
   },
   {
     "slug": "phonics-play",
@@ -33,7 +43,10 @@
     "tags": "kids,learning,phonics",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">a</text></svg>",
     "path": "apps/phonics-play/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/phonics-play-02a8131e81dd7af8.json",
+    "sha256": "02a8131e81dd7af8df9b1e65892a195770a6b5ba8012edf3322d5237ac4a6e0d",
+    "version": "02a8131e81dd"
   },
   {
     "slug": "quiet-time",
@@ -42,7 +55,10 @@
     "tags": "adults,mindfulness,wellbeing",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◌</text></svg>",
     "path": "apps/quiet-time/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/quiet-time-7321d8a176d959e5.json",
+    "sha256": "7321d8a176d959e5e099d075e8b095cde23498b377991594328fe6136d658e3b",
+    "version": "7321d8a176d9"
   },
   {
     "slug": "rain-window",
@@ -51,7 +67,11 @@
     "tags": "weather,outdoors,everyday",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#346e8c\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">☂</text></svg>",
     "path": "apps/rain-window/index.html",
-    "requires_mu": true
+    "requires_mu": true,
+    "package": "packages/rain-window-a5669142c8298cd0.json",
+    "sha256": "a5669142c8298cd06e3447648468c3370a68a028b4db6fc2f9e67c90d8b2b7e5",
+    "version": "a5669142c829",
+    "requirements": "Uses Mu services; some requests may require sign-in or credits."
   },
   {
     "slug": "science-lab",
@@ -60,7 +80,10 @@
     "tags": "kids,learning,science",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">⚗</text></svg>",
     "path": "apps/science-lab/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/science-lab-57f1befbcf6a2b4f.json",
+    "sha256": "57f1befbcf6a2b4f6f418612c2c1c826dbd6477b22b9c1ff3c820da3040c0fa6",
+    "version": "57f1befbcf6a"
   },
   {
     "slug": "shopping-list",
@@ -69,7 +92,10 @@
     "tags": "shopping,list,everyday",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#4e7564\"/><path d=\"M19 21h26v30H19zM25 22v-5a7 7 0 0114 0v5\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/></svg>",
     "path": "apps/shopping-list/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/shopping-list-23feaa4b211b5141.json",
+    "sha256": "23feaa4b211b5141848e2d3ace1e3a7929106c6b54c6f67cb9556d054869ef97",
+    "version": "23feaa4b211b"
   },
   {
     "slug": "space-explorer",
@@ -78,7 +104,10 @@
     "tags": "kids,learning,science,space",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✦</text></svg>",
     "path": "apps/space-explorer/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/space-explorer-726ac1943a9438a7.json",
+    "sha256": "726ac1943a9438a709054b860c585ecda354ac63c2011f63bf142df47105aef8",
+    "version": "726ac1943a94"
   },
   {
     "slug": "story-time-library",
@@ -87,7 +116,11 @@
     "tags": "kids,stories,reading,video",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#e6b65a\"/><path d=\"M10 15q12-5 22 3q10-8 22-3v34q-12-5-22 2q-10-7-22-2z\" fill=\"#fff8e8\"/><path d=\"M32 18v33\" stroke=\"#285f47\" stroke-width=\"3\"/><path d=\"m25 27 14 8-14 8z\" fill=\"#285f47\"/></svg>",
     "path": "apps/story-time-library/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/story-time-library-7e72be9702f6fd7d.json",
+    "sha256": "7e72be9702f6fd7d4867ed5fc2b469693f32acccb7be8c984b7b0069a1675598",
+    "version": "7e72be9702f6",
+    "requirements": "Video playback uses Mu and third-party video providers."
   },
   {
     "slug": "weather-explorer",
@@ -96,7 +129,10 @@
     "tags": "kids,learning,science,weather",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#537c61\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">☁</text></svg>",
     "path": "apps/weather-explorer/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/weather-explorer-f606550090761f1a.json",
+    "sha256": "f606550090761f1a6e5228c3a1dc304ee0b0bee442527faf068e23106c6bfed5",
+    "version": "f60655009076"
   },
   {
     "slug": "wiki-explorer",
@@ -105,7 +141,11 @@
     "tags": "reference,learning,wikipedia",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
     "path": "apps/wiki-explorer/index.html",
-    "requires_mu": true
+    "requires_mu": true,
+    "package": "packages/wiki-explorer-5b5a66826939fbc8.json",
+    "sha256": "5b5a66826939fbc852747cbd79ba9af0dcc4cbc248b1150f72d8310dbfc81568",
+    "version": "5b5a66826939",
+    "requirements": "Uses Mu services; some requests may require sign-in or credits."
   },
   {
     "slug": "world-explorer",
@@ -114,6 +154,10 @@
     "tags": "kids,learning,nature,games",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#245c56\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#83bed0\"/><path d=\"m18 17 15-5 9 10-8 9 5 10-10 13-7-16-11-7z\" fill=\"#b8ce75\"/><path d=\"m43 15 5 18-15-6z\" fill=\"#fff5d7\"/></svg>",
     "path": "apps/world-explorer/index.html",
-    "requires_mu": false
+    "requires_mu": false,
+    "package": "packages/world-explorer-7aba6360f25c1bbf.json",
+    "sha256": "7aba6360f25c1bbfa0177f75f915fa24ccc0a38661b0d86be7fc02a9166d3e56",
+    "version": "7aba6360f25c",
+    "requirements": "Uses externally hosted images."
   }
 ]

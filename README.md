@@ -107,3 +107,27 @@ python3 scripts/publish.py shopping-list --server https://your-mu.example \
 Upload the resulting file on your server. Installation creates a new private
 copy; it does not overwrite apps or import anyone's data. Asset-dependent apps
 still require `--assets-base`; this is not yet an archive installer.
+
+## Live app catalogue
+
+Mu can read the index at
+`https://raw.githubusercontent.com/micro/xyz/main/catalog.json` to discover apps
+without a runtime update. `python3 scripts/build.py` generates the index and a
+JSON installation package for every app directory containing `app.json`.
+Commit the index and packages together when publishing an app.
+
+Each entry includes `package` (relative to the index), `sha256` (the exact package
+bytes), a content-derived `version`, and any `requirements`. Package filenames
+include a content hash. Keep previous packages available for installations with
+cached indexes; publishing a new version does not update installed apps.
+
+Mu downloads an app only when an administrator chooses Install. It verifies the
+checksum and uses its existing private app installation and sandbox. The index
+is metadata, not installed code. Forks can host the same index/package format
+and configure Mu's `APPS_CATALOG_URL` to point to it.
+
+Arabic audio and World Explorer images remain externally hosted. Package builds
+default to XYZ's jsDelivr asset URLs; set `XYZ_ASSETS_BASE` to an HTTPS copy of the
+repository to host those assets yourself. App code is installed on the Mu server;
+these media dependencies are listed in the catalogue. Story Time's fallback
+video links use the installing Mu server, not micro.mu.
