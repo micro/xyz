@@ -3,6 +3,7 @@
   "name": "Weather Explorer",
   "description": "Meet the clouds, make a prediction and discover the weather around you.",
   "tags": "kids,learning,science,weather",
-  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#537c61\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">\u2601</text></svg>",
-  "requires_mu": false
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#537c61\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">☁</text></svg>",
+  "requires_mu": false,
+  "requirements": "Learning works independently. Optional live forecasts require Mu and may cost credits."
 }

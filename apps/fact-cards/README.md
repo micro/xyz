@@ -10,3 +10,5 @@ source; edit it and any local content, then rebuild the checked-in `index.html`.
 The shared build helper is in `../../shared/`.
 
 See `content/README.md` for content provenance and rebuilding.
+
+Review marks use question/source identities, so they survive reload and catalogue reordering. Got it removes a review mark.

@@ -1,0 +1,9 @@
+{
+  "slug": "learning-companion",
+  "name": "Learning Companion",
+  "description": "Age-adjusted numbers, visual number bonds, words, story prompts and curiosity activities.",
+  "tags": "kids,learning,maths,words",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">+</text></svg>",
+  "requires_mu": false,
+  "requirements": "Built-in activities work independently. Optional online questions require Mu, adult confirmation and credits."
+}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shopping List</title>
-<style>
+<style>[hidden]{display:none!important}select{font:inherit;width:100%;min-height:44px;margin:8px 0 16px}label{display:block;margin-top:16px}.actions{gap:8px;flex-wrap:wrap} :focus-visible{outline:3px solid #9b5c10;outline-offset:3px}
   :root{--ink:#111;--muted:#6b6b6b;--line:#e4e4e4;--ok:#1a7f37;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);min-height:100vh;}
@@ -39,7 +39,7 @@
     <span class="count" id="count">0 items</span>
   </header>
 
-  <form id="add-form">
+  <label for="lists">Your lists</label><select id="lists"></select><div class="actions"><button id="rename-list" type="button">Rename</button><button id="delete-list" type="button">Delete list</button></div><label for="template">Start with a template</label><select id="template"><option value="empty">Empty list</option><option value="school">School bag</option><option value="trip">Overnight trip</option><option value="shopping">Shopping</option></select><button id="new-list" type="button">Create new list</button><p id="save-status" role="status"></p><form id="add-form">
     <input type="text" id="new-item" placeholder="Add an item…" autocomplete="off" autofocus>
     <button type="submit">Add</button>
   </form>
@@ -54,8 +54,15 @@
 
 <script>
   const KEY='micro-shopping-list';
-  let items = [];
-  try{ items = JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){}
+  let legacy=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))legacy=v.filter(x=>x&&typeof x.text==='string').map(x=>({text:x.text,done:!!x.done}))}catch(_){}
+  let data=xyzRead('lists',{selected:'shopping',lists:[{id:'shopping',name:'Shopping',items:legacy}]},v=>v&&Array.isArray(v.lists)&&v.lists.length>0&&v.lists.every(l=>l&&typeof l.id==='string'&&typeof l.name==='string'&&Array.isArray(l.items)&&l.items.every(x=>x&&typeof x.text==='string'&&typeof x.done==='boolean')));
+  let current=data.lists.find(l=>l.id===data.selected)||data.lists[0],items=current.items;
+  const templates={empty:[],school:['Water bottle','Lunch','Reading book','PE kit'],trip:['Clothes','Toothbrush','Charger','Travel documents'],shopping:['Fruit','Vegetables','Bread','Milk']};
+  function drawLists(){const select=document.getElementById('lists');select.replaceChildren();for(const list of data.lists){const option=document.createElement('option');option.value=list.id;option.textContent=list.name;select.append(option)}select.value=current.id}
+  document.getElementById('lists').onchange=e=>{current=data.lists.find(l=>l.id===e.target.value);items=current.items;save();render()};
+  document.getElementById('new-list').onclick=()=>{const name=prompt('List name');if(!name?.trim())return;const template=document.getElementById('template').value;current={id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:name.trim().slice(0,80),items:(templates[template]||[]).map(text=>({text,done:false}))};data.lists.push(current);items=current.items;save();drawLists();render()};
+  document.getElementById('rename-list').onclick=()=>{const name=prompt('List name',current.name);if(!name?.trim())return;current.name=name.trim().slice(0,80);save();drawLists()};
+  document.getElementById('delete-list').onclick=()=>{if(!confirm('Delete '+current.name+' and its items?'))return;data.lists=data.lists.filter(l=>l!==current);if(!data.lists.length)data.lists.push({id:'shopping',name:'Shopping',items:[]});current=data.lists[0];items=current.items;save();drawLists();render()};
 
   const listEl = document.getElementById('list');
   const countEl = document.getElementById('count');
@@ -65,7 +72,7 @@
   const clearWrap = document.getElementById('clear-wrap');
   const clearBtn = document.getElementById('clear');
 
-  function save(){ localStorage.setItem(KEY, JSON.stringify(items)); }
+  function save(){current.items=items;data.selected=current.id;xyzSave('lists',data)}
 
   function render(){
     listEl.innerHTML='';
@@ -115,7 +122,7 @@
     save(); render();
   });
 
-  render();
+  drawLists();render();
 </script>
 </body>
 </html>
