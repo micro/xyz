@@ -1,0 +1,20 @@
+import hashlib,json,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+class CatalogTests(unittest.TestCase):
+ def test_every_app_has_installable_package(self):
+  catalog=json.loads((ROOT/'catalog.json').read_text())
+  expected={json.loads(p.read_text())['slug'] for p in ROOT.glob('apps/*/app.json')}
+  self.assertEqual({a['slug'] for a in catalog},expected)
+  for entry in catalog:
+   with self.subTest(slug=entry['slug']):
+    body=(ROOT/entry['package']).read_bytes()
+    self.assertEqual(hashlib.sha256(body).hexdigest(),entry['sha256'])
+    package=json.loads(body)
+    self.assertEqual(package['slug'],entry['slug']);self.assertEqual(package['name'],entry['name'])
+    self.assertFalse(package['public']);self.assertTrue(package['private'])
+    self.assertLessEqual(len(package['html'].encode()),256*1024)
+    self.assertIn('MIT License',package['html'])
+    if entry['slug']=='story-time-library':self.assertIn('const runtimeBase="";',package['html'])
+    if entry['slug'] in ('arabic-basics','world-explorer'):self.assertIn('externally hosted',entry['requirements'])
+if __name__=='__main__':unittest.main()
