@@ -20,9 +20,47 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">?</text></svg>",
     "path": "apps/fact-cards/index.html",
     "requires_mu": false,
-    "package": "packages/fact-cards-9d0bad624f410e97.json",
-    "sha256": "9d0bad624f410e97b3d37596d6d0e9fbb74a036676b9d989f2c1107ccc9ac7ab",
-    "version": "9d0bad624f41"
+    "package": "packages/fact-cards-57ccd6bd3e1d426c.json",
+    "sha256": "57ccd6bd3e1d426c59f47230da70e259581c75515579f88235f9490059124dec",
+    "version": "57ccd6bd3e1d"
+  },
+  {
+    "slug": "learning-companion",
+    "name": "Learning Companion",
+    "description": "Age-adjusted numbers, visual number bonds, words, story prompts and curiosity activities.",
+    "tags": "kids,learning,maths,words",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">+</text></svg>",
+    "path": "apps/learning-companion/index.html",
+    "requires_mu": false,
+    "requirements": "Built-in activities work independently. Optional online questions require Mu, adult confirmation and credits.",
+    "package": "packages/learning-companion-39727b447b840abb.json",
+    "sha256": "39727b447b840abb062faec2346d3f9b33620ebd0ad38e4ca2f12142ad575318",
+    "version": "39727b447b84"
+  },
+  {
+    "slug": "meal-planner",
+    "name": "Meal Planner",
+    "description": "Plan seven days of meals and keep an ingredient checklist for the week.",
+    "tags": "food,planning,everyday",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"white\" stroke-width=\"4\"/><path d=\"M8 13v38M56 13v38\" stroke=\"white\" stroke-width=\"3\"/></svg>",
+    "path": "apps/meal-planner/index.html",
+    "requires_mu": false,
+    "package": "packages/meal-planner-b3ab01a432dff994.json",
+    "sha256": "b3ab01a432dff994eb13773abd35d60e1803cf50b1b93fb4867e233868ed0207",
+    "version": "b3ab01a432df"
+  },
+  {
+    "slug": "notes",
+    "name": "Notes",
+    "description": "Write and organise personal notes.",
+    "tags": "notes,writing,everyday",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">✎</text></svg>",
+    "path": "apps/notes/index.html",
+    "requires_mu": false,
+    "requirements": "Personal notes use Mu storage when available, or browser storage when hosted independently.",
+    "package": "packages/notes-075495bd04307466.json",
+    "sha256": "075495bd0430746680cddae8382fd5927f671a34722cb7a57f7958ecae2707f2",
+    "version": "075495bd0430"
   },
   {
     "slug": "pattern-play",
@@ -49,16 +87,28 @@
     "version": "02a8131e81dd"
   },
   {
+    "slug": "ping-pong",
+    "name": "Ping Pong",
+    "description": "Play a quick game against the computer.",
+    "tags": "games",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">●</text></svg>",
+    "path": "apps/ping-pong/index.html",
+    "requires_mu": false,
+    "package": "packages/ping-pong-32359bfa9d3dc25e.json",
+    "sha256": "32359bfa9d3dc25e6f78c92204663a3f274539300a45236d43158fe8ee976ea2",
+    "version": "32359bfa9d3d"
+  },
+  {
     "slug": "quiet-time",
     "name": "Quiet Time",
-    "description": "A small space to pause: gentle breathing, noticing your surroundings and quiet reflection.",
+    "description": "Timed breathing, noticing, reflection and focused work sessions.",
     "tags": "adults,mindfulness,wellbeing",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◌</text></svg>",
     "path": "apps/quiet-time/index.html",
     "requires_mu": false,
-    "package": "packages/quiet-time-7321d8a176d959e5.json",
-    "sha256": "7321d8a176d959e5e099d075e8b095cde23498b377991594328fe6136d658e3b",
-    "version": "7321d8a176d9"
+    "package": "packages/quiet-time-57d10ae3f6c6c6cb.json",
+    "sha256": "57d10ae3f6c6c6cbb94cc7f0104332dfe33cc35d53422fc438a6611e8e2601c7",
+    "version": "57d10ae3f6c6"
   },
   {
     "slug": "rain-window",
@@ -88,14 +138,14 @@
   {
     "slug": "shopping-list",
     "name": "Shopping List",
-    "description": "A personal shopping list: add items, tick them off and clear completed items.",
+    "description": "Personal named checklists with shopping, school bag and overnight-trip templates.",
     "tags": "shopping,list,everyday",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#4e7564\"/><path d=\"M19 21h26v30H19zM25 22v-5a7 7 0 0114 0v5\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/></svg>",
     "path": "apps/shopping-list/index.html",
     "requires_mu": false,
-    "package": "packages/shopping-list-23feaa4b211b5141.json",
-    "sha256": "23feaa4b211b5141848e2d3ace1e3a7929106c6b54c6f67cb9556d054869ef97",
-    "version": "23feaa4b211b"
+    "package": "packages/shopping-list-a81d011cfa87d395.json",
+    "sha256": "a81d011cfa87d395362a68d1486cd48a1f57bcc6d85eb0bfe4559f8990494be7",
+    "version": "a81d011cfa87"
   },
   {
     "slug": "space-explorer",
@@ -117,10 +167,23 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#e6b65a\"/><path d=\"M10 15q12-5 22 3q10-8 22-3v34q-12-5-22 2q-10-7-22-2z\" fill=\"#fff8e8\"/><path d=\"M32 18v33\" stroke=\"#285f47\" stroke-width=\"3\"/><path d=\"m25 27 14 8-14 8z\" fill=\"#285f47\"/></svg>",
     "path": "apps/story-time-library/index.html",
     "requires_mu": false,
-    "package": "packages/story-time-library-7e72be9702f6fd7d.json",
-    "sha256": "7e72be9702f6fd7d4867ed5fc2b469693f32acccb7be8c984b7b0069a1675598",
-    "version": "7e72be9702f6",
+    "package": "packages/story-time-library-5b8fa3325f994cd9.json",
+    "sha256": "5b8fa3325f994cd9353cd139358d201ccdd4f9f130b56a13849e4fbd3fa05294",
+    "version": "5b8fa3325f99",
     "requirements": "Video playback uses Mu and third-party video providers."
+  },
+  {
+    "slug": "video-playlists",
+    "name": "Video Playlists",
+    "description": "Save, organise, watch and listen to your video playlists.",
+    "tags": "video,audio,everyday",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">▶</text></svg>",
+    "path": "apps/video-playlists/index.html",
+    "requires_mu": true,
+    "requirements": "Search and playback require Mu video services; saved playlists also work in this browser.",
+    "package": "packages/video-playlists-2d13e8016441694a.json",
+    "sha256": "2d13e8016441694accb9057db804d60110280b353779e37f9443e5c1def24269",
+    "version": "2d13e8016441"
   },
   {
     "slug": "weather-explorer",
@@ -130,9 +193,10 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#537c61\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-size=\"42\" fill=\"white\">☁</text></svg>",
     "path": "apps/weather-explorer/index.html",
     "requires_mu": false,
-    "package": "packages/weather-explorer-f606550090761f1a.json",
-    "sha256": "f606550090761f1a6e5228c3a1dc304ee0b0bee442527faf068e23106c6bfed5",
-    "version": "f60655009076"
+    "requirements": "Learning works independently. Optional live forecasts require Mu and may cost credits.",
+    "package": "packages/weather-explorer-222c3bf3777524ed.json",
+    "sha256": "222c3bf3777524ed67e77719eff52ac6c660060fa32fa72e3fd20c942903e895",
+    "version": "222c3bf37775"
   },
   {
     "slug": "wiki-explorer",
@@ -142,9 +206,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">W</text></svg>",
     "path": "apps/wiki-explorer/index.html",
     "requires_mu": true,
-    "package": "packages/wiki-explorer-5b5a66826939fbc8.json",
-    "sha256": "5b5a66826939fbc852747cbd79ba9af0dcc4cbc248b1150f72d8310dbfc81568",
-    "version": "5b5a66826939",
+    "package": "packages/wiki-explorer-d038ca8723e1f048.json",
+    "sha256": "d038ca8723e1f04822240ebf482aedc452d6b5db5c36e4829154b193c23c3cc1",
+    "version": "d038ca8723e1",
     "requirements": "Uses Mu services; some requests may require sign-in or credits."
   },
   {
@@ -155,9 +219,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#245c56\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#83bed0\"/><path d=\"m18 17 15-5 9 10-8 9 5 10-10 13-7-16-11-7z\" fill=\"#b8ce75\"/><path d=\"m43 15 5 18-15-6z\" fill=\"#fff5d7\"/></svg>",
     "path": "apps/world-explorer/index.html",
     "requires_mu": false,
-    "package": "packages/world-explorer-7aba6360f25c1bbf.json",
-    "sha256": "7aba6360f25c1bbfa0177f75f915fa24ccc0a38661b0d86be7fc02a9166d3e56",
-    "version": "7aba6360f25c",
+    "package": "packages/world-explorer-20ba60e7770a9b22.json",
+    "sha256": "20ba60e7770a9b22f44c1b744a8931281171910766991eb1ad650d70730c60b4",
+    "version": "20ba60e7770a",
     "requirements": "Uses externally hosted images."
   }
 ]

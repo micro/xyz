@@ -1,0 +1,9 @@
+{
+  "slug": "notes",
+  "name": "Notes",
+  "description": "Write and organise personal notes.",
+  "tags": "notes,writing,everyday",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">✎</text></svg>",
+  "requires_mu": false,
+  "requirements": "Personal notes use Mu storage when available, or browser storage when hosted independently."
+}

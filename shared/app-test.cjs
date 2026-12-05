@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm');
+function load(dir,{store=new Map(),mu,prompt='New list',failStorage=false}={}){
+ const nodes={},events={};class E{constructor(tag='DIV'){this.tagName=tag.toUpperCase();this.children=[];this.value='';this.textContent='';this.hidden=false;this.dataset={};this.style={};this.checked=false;this.clientWidth=360;this.clientHeight=400;this.clientTop=0;this.classList={add(){},remove(){},toggle(){}}}append(...x){this.children.push(...x)}appendChild(x){this.append(x)}replaceChildren(...x){this.children=x}set innerHTML(x){this.children=[]}setAttribute(k,v){this[k]=v}addEventListener(k,f){this[k]=f}after(){}focus(){}select(){}showModal(){this.open=true}close(){this.open=false}getBoundingClientRect(){return{top:0}}querySelector(){return this.children[0]||new E('button')}}
+ const get=id=>nodes[id]??=new E();const html=fs.readFileSync(dir+'/index.html','utf8');for(const m of html.matchAll(/<(\w+)[^>]*\bid=["']([^"']+)["']/g))nodes[m[2]]=new E(m[1]);
+ const modes=[...html.matchAll(/data-mode="([^"]+)"/g)].map(m=>{const e=new E('button');e.dataset.mode=m[1];return e});
+ get('age').value='6';get('minutes').value='1';get('practice').value='breathe';get('topic').value='All topics';get('subtopic').value='All subjects';
+ const window={addEventListener:(k,f)=>events[k]=f,mu,innerWidth:390};const context={window,mu,console,TextEncoder,Blob,Response,DecompressionStream,Uint8Array,atob,URLSearchParams,Date,Math,performance:{now:()=>0},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},ResizeObserver:class{observe(){}},confirm:()=>true,prompt:()=>prompt,localStorage:{getItem:k=>{if(failStorage)throw Error('unavailable');return store.get(k)??null},setItem:(k,v)=>{if(failStorage)throw Error('unavailable');store.set(k,v)}},document:{getElementById:get,createElement:t=>new E(t),querySelectorAll:s=>s.includes('data-mode')?modes:[],addEventListener:(k,f)=>events[k]=f}};
+ vm.createContext(context);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+ return{get,store,modes,events,context,run:s=>vm.runInContext(s,context)};
+}
+module.exports={load,assert:require('node:assert/strict'),tick:()=>new Promise(setImmediate)};

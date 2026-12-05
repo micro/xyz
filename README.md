@@ -19,14 +19,19 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
-| Shopping List | Personal list with add, check and clear | No |
+| Shopping List | Multiple personal lists, school/trip templates, check and clear | No |
+| Notes | Write and organise personal notes | No; uses Mu storage when available |
+| Video Playlists | Save video lists, search, watch and listen | Search/playback require Mu |
+| Learning Companion | Age-adjusted arithmetic, visual number bonds, words and story prompts | Only for optional online questions |
+| Ping Pong | Play against the computer | No |
+| Meal Planner | Seven-day plan and an ingredient checklist | No |
 | Arabic Basics | 600 words and phrases, pronunciation and meaning practice | No |
 | Fact Cards | 4,000 source-linked questions, categories and review | No |
 | Phonics Play | Letter sounds and 24 blending words | No |
 | Pattern Play | Shapes and number patterns | No |
 | Science Lab | Interactive balance, shadows and circuits | No |
 | Space Explorer | Explore and compare the eight planets | No |
-| Quiet Time | Short breathing and noticing activities for adults | No |
+| Quiet Time | Breathing, noticing, reflection and 15/25/45-minute focus sessions | No |
 | World Explorer | Six illustrated scenes, branching paths and five habitat discoveries | No |
 | Story Time | Read 15 original stories; watch or listen to 12 selected videos | Video playback uses Mu |
 | Rain Window | Hourly dry-window planning through the weather service | Yes |
@@ -34,9 +39,18 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Wiki Explorer | Search Wikipedia and read introductions | Yes, for the public Wikipedia SDK |
 
 Wiki Explorer is for general readers, not a filtered children's resource. On a
-static host it clearly explains that live search needs the Mu Wikipedia SDK. Other apps do not use
-account data or AI. Optional English read-aloud uses the browser's speech engine.
-Review marks and practice progress are session-only.
+static host it clearly explains that live search needs the Mu Wikipedia SDK. Learning Companion has an optional adult-confirmed online question feature using Mu credits; its built-in activities run independently. Optional English read-aloud uses the browser's speech engine.
+Fact review marks, saved Wiki articles, expedition progress, weather observations,
+Story Time reading positions and imported videos now survive reload. Static hosts
+use this browser’s storage; signed-in Mu uses the viewer’s personal app storage.
+A public app link does not share personal data. Anonymous Mu persistence is not
+guaranteed. Clear/remove/start-again controls live in the relevant app.
+Arabic practice and short quiz rounds remain session-only.
+
+Meal Planner takes ingredients you enter; it does not infer recipes or read Shopping
+List’s data. Copy its remaining checklist into another app when needed.
+Installing these catalogue packages creates new private apps; it does not migrate
+data from differently named apps or automatically update existing installations.
 
 ## Change an app
 
@@ -131,3 +145,12 @@ default to XYZ's jsDelivr asset URLs; set `XYZ_ASSETS_BASE` to an HTTPS copy of 
 repository to host those assets yourself. App code is installed on the Mu server;
 these media dependencies are listed in the catalogue. Story Time's fallback
 video links use the installing Mu server, not micro.mu.
+
+## Browser checks
+
+With Playwright and its Chromium browser installed, run `node scripts/test_browser.cjs`. It starts a temporary local server;
+set `XYZ_TEST_URL` to test an already running server. `CHROMIUM_PATH` optionally
+selects an installed executable. The test checks every app at phone and desktop
+widths and exercises saving, reloads and the new activities. Wikipedia responses
+are stubbed for repeatability; it does not verify external providers or live Mu
+authorisation. Set `XYZ_SCREENSHOTS` to a temporary output directory for captures.

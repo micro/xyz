@@ -8,6 +8,7 @@ for app in sorted((ROOT/'apps').iterdir()):
  if not (app/'app.json').exists():continue
  subprocess.run(['node',str(app/'test.cjs')],check=True)
  if (app/'content/validate.py').exists():subprocess.run([sys.executable,str(app/'content/validate.py')],check=True)
+subprocess.run(['node','--test',str(ROOT/'scripts/test_progress.cjs')],check=True)
 # Verify the standalone catalogue and moved media actually resolve over HTTP.
 import functools,http.server,json,threading,urllib.request
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

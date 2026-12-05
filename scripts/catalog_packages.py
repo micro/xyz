@@ -27,6 +27,7 @@ def build():
   (ROOT/path).write_bytes(payload)
   entry.update(package=path,sha256=digest,version=digest[:12])
   if assets:entry['requirements']='Uses externally hosted '+('audio' if slug=='arabic-basics' else 'images')+'.'
+  elif entry.get('requirements'):pass
   elif entry['requires_mu']:entry['requirements']='Uses Mu services; some requests may require sign-in or credits.'
   elif slug=='story-time-library':entry['requirements']='Video playback uses Mu and third-party video providers.'
  (ROOT/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
