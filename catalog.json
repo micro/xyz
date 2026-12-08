@@ -181,9 +181,9 @@
     "path": "apps/video-playlists/index.html",
     "requires_mu": true,
     "requirements": "Search and playback require Mu video services; saved playlists also work in this browser.",
-    "package": "packages/video-playlists-a5cbbea73733f6bc.json",
-    "sha256": "a5cbbea73733f6bc37a78252a69c51aaf3f212b28689628aac04ed155c206d06",
-    "version": "a5cbbea73733"
+    "package": "packages/video-playlists-5a12272a4a8dae79.json",
+    "sha256": "5a12272a4a8dae797e5c0764f1e31658709f4ee3cc4f3ef617b5db36795e640a",
+    "version": "5a12272a4a8d"
   },
   {
     "slug": "weather-explorer",
