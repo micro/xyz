@@ -45,9 +45,10 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"white\" stroke-width=\"4\"/><path d=\"M8 13v38M56 13v38\" stroke=\"white\" stroke-width=\"3\"/></svg>",
     "path": "apps/meal-planner/index.html",
     "requires_mu": false,
-    "package": "packages/meal-planner-b3ab01a432dff994.json",
-    "sha256": "b3ab01a432dff994eb13773abd35d60e1803cf50b1b93fb4867e233868ed0207",
-    "version": "b3ab01a432df"
+    "requirements": "Planning and checklists work independently. Optional Help me plan uses Micro with your permission and may cost credits.",
+    "package": "packages/meal-planner-454824079a8e213f.json",
+    "sha256": "454824079a8e213f1881e755833e5e749104768896dc146dc2a4b7aa1e9d9a9a",
+    "version": "454824079a8e"
   },
   {
     "slug": "notes",
