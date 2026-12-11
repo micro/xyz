@@ -70,9 +70,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">◇</text></svg>",
     "path": "apps/pattern-play/index.html",
     "requires_mu": false,
-    "package": "packages/pattern-play-702ec3a2d6f95068.json",
-    "sha256": "702ec3a2d6f950681c784911513e0b9c66f816e006bccabae1e808c582663ddf",
-    "version": "702ec3a2d6f9"
+    "package": "packages/pattern-play-502c1c584caaee62.json",
+    "sha256": "502c1c584caaee62007e1febbb7e5c116ff7b3f52606d10ef63b42f8538f4180",
+    "version": "502c1c584caa"
   },
   {
     "slug": "phonics-play",
