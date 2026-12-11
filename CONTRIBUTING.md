@@ -9,6 +9,10 @@ Open an issue for a proposal or send a pull request with a focused change.
 - Do not add copied course content or recordings without redistribution rights.
 - Label dialect, speaker/listener gender and pronunciation conventions in language material.
 - Keep touch controls usable, labels visible, keyboard focus clear and text readable.
+- Try the app in a full page and a 320 × 360 frame. Keep the first useful action
+  visible, let choices wrap, and cap reading and play areas on wide screens.
+  Respond to the frame’s width and height with CSS media queries. Keep secondary
+  settings reachable below the activity when space is tight.
 - Keep learning apps free from ads, tracking, unexpected network calls and account requirements.
 - Declare any Mu service dependencies and show an understandable unavailable state outside Mu.
 - Run the checks in the README. For UI or audio changes, also try the app in a browser;
