@@ -18,6 +18,9 @@ p{margin:12px 0;line-height:1.4}
 #tools button.swatch{border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccc;color:#241b42;text-shadow:0 0 4px white}
 #tools button.swatch[aria-pressed=true]{box-shadow:0 0 0 3px #312552}
 #tools{gap:10px;padding:3px}
+#tools .sizes{display:flex;gap:5px;flex-wrap:wrap}
+.sizes button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 9px}
+.sizes button::before{content:"";width:var(--sample);height:var(--sample);border-radius:50%;background:currentColor}
 small{display:block;color:#655c78}
 [hidden]{display:none}
 /* The game uses the same coordinates in a compact player and a full page. */
@@ -63,7 +66,7 @@ function restore(){
   v=>v && /^[0-7]{21600}$/.test(v.drawing)&&/^[0-7]{96}$/.test(v.paint)&&
     Number.isSafeInteger(v.score)&&v.score>=0&&Number.isInteger(v.mode)&&v.mode>=0&&v.mode<4);
 }
-let state=restore(), ink=1, brush=2, undo=[], last=null, active=null, frame=0, sparks=[], balloons=[];
+let state=restore(), ink=1, brush=3, undo=[], last=null, active=null, frame=0, sparks=[], balloons=[];
 const save=()=>xyzSave(key(),state);
 let cursor=[330,210], keyboard=false;
 function button(parent,label,fn,pressed){
@@ -111,7 +114,20 @@ function controls(){
   },ink===i);
   b.className='swatch';b.style.backgroundColor=colours[i];b.setAttribute('aria-label',(paint?i+' ':'')+names[i]);
  }
- if(!paint)button(tools,brush===2?'Thin':'Thick',e=>{brush=brush===2?5:2;e.target.textContent=brush===2?'Thin':'Thick'});
+ if(!paint){
+  const sizes=document.createElement('div');
+  sizes.className='sizes';
+  sizes.setAttribute('role','group');
+  sizes.setAttribute('aria-label','Brush size');
+  tools.append(sizes);
+  for(const [label,radius] of [['Thin',1],['Medium',3],['Thick',7]]){
+   const choice=button(sizes,label,()=>{
+    brush=radius;
+    for(const option of sizes.children)option.setAttribute('aria-pressed',String(option===choice));
+   },brush===radius);
+   choice.style.setProperty('--sample',(2*radius+3)+'px');
+  }
+ }
  button(tools,'Undo',()=>{if(undo.length){state[field()]=undo.pop();render();message();save()}});
  button(tools,'Clear',()=>{snapshot();state[field()]='0'.repeat(state[field()].length);render();message();save()});
 }
