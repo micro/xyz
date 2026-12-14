@@ -1,0 +1,8 @@
+{
+  "slug": "colour-club",
+  "name": "Colour Club",
+  "description": "Draw, paint by numbers, launch fireworks and pop balloons. Pick an animal to keep your own pictures.",
+  "tags": "kids,art,games",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#7141ad\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✿</text></svg>",
+  "requires_mu": false
+}
