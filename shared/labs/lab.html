@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f6f8ff;background:#070c17;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
+main{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:350px}
+figure{margin:0;flex:1;min-height:170px;position:relative;overflow:hidden;background:#050916}
+canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%}
+canvas:active{cursor:grabbing}
+header,aside{position:absolute;left:0;right:0;padding:clamp(12px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+header{top:0;align-items:flex-start;background:linear-gradient(#030711a8,transparent)}
+aside{bottom:0;color:#d2deec;font-size:13px;padding-block:10px;background:linear-gradient(transparent,#040917ab)}
+h1{font-size:clamp(20px,3.6vw,42px);letter-spacing:-.04em;line-height:1.2;margin:3px 0;font-weight:550}
+small{color:var(--accent);font:600 11px monospace;text-transform:uppercase;letter-spacing:.17em}
+nav{display:flex;gap:6px;pointer-events:auto}
+button,input{cursor:pointer;accent-color:var(--accent);touch-action:manipulation}
+button{min-width:40px;height:40px;border-radius:50px;border:1px solid #dceaff45;background:#0b1221aa;color:white;font:500 15px system-ui}
+button:hover{border-color:var(--accent)}
+button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#play{background:var(--accent);color:#091120;border:0;min-width:78px}
+section{background:#0d1524;border-top:1px solid #223148}
+article{max-width:1080px;margin:auto;padding:18px 24px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:5%}
+#metric{font-size:clamp(21px,2.5vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+label{display:block;font-size:14px}output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:0;height:32px}
+summary{color:#dce9ff;cursor:pointer;padding:10px 0 2px}
+p{color:#c3d0e3;margin:10px 0;max-width:72ch}a{color:var(--accent)}
+@media(max-width:680px){
+article{padding:12px 16px}.controls{grid-template-columns:1fr 1fr;gap:10px 16px}
+.controls>div{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+small{font-size:10px;letter-spacing:.1em}label,summary{font-size:13px}header{padding:14px}aside{font-size:11px}
+}
+@media(max-height:520px){article{padding:7px 12px}header{padding:8px 12px}header small,aside span{display:none}h1{font-size:17px}aside{padding:4px 10px;justify-content:flex-end}button{height:34px;min-width:34px}summary{padding:2px 0}.controls{gap:5px 12px}}
+</style></head>
+<body><main>
+<figure><canvas tabindex="0" aria-label="@@TITLE@@. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+<header><div><small id="category"></small><h1>@@TITLE@@</h1></div>
+<nav><button id="reset" aria-label="Reset experiment" title="Reset experiment">↺</button><button id="play">Pause</button></nav></header>
+<aside><span id="hint">Drag to orbit · Pinch or scroll to zoom</span>
+<nav><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="full" aria-label="Toggle full screen">⛶</button></nav></aside></figure>
+<section><article><div class="controls">
+<div><small id="measure"></small><div id="metric"></div></div>
+<label><output for="a"></output><span></span><input type="range" id="a"></label>
+<label><output for="b"></output><span></span><input type="range" id="b"></label></div>
+<details><summary></summary><p></p><a target="_blank" rel="noopener">Explore the science ↗</a></details>
+</article></section></main>
+<script id="fragment" type="x-shader/x-fragment">
+@@SKY@@
+@@SHADER@@
+</script>
+<script>
+'use strict';
+@@SCENE@@
+@@ENGINE@@
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "slug": "pendulum-lab",
+  "name": "Pendulum Lab",
+  "description": "Swing a pendulum on Earth, Mars or the Moon. Experiment with length and time each swing.",
+  "tags": "kids,learning,science,physics,3d",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#71e4cf\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><path d=\"M15 10h34M32 10l14 34\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"44\" r=\"12\"/></svg>",
+  "requires_mu": false
+}
