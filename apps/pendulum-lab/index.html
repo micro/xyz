@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendulum Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f6f8ff;background:#070c17;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
+main{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:350px}
+figure{margin:0;flex:1;min-height:170px;position:relative;overflow:hidden;background:#050916}
+canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%}
+canvas:active{cursor:grabbing}
+header,aside{position:absolute;left:0;right:0;padding:clamp(12px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+header{top:0;align-items:flex-start;background:linear-gradient(#030711a8,transparent)}
+aside{bottom:0;color:#d2deec;font-size:13px;padding-block:10px;background:linear-gradient(transparent,#040917ab)}
+h1{font-size:clamp(20px,3.6vw,42px);letter-spacing:-.04em;line-height:1.2;margin:3px 0;font-weight:550}
+small{color:var(--accent);font:600 11px monospace;text-transform:uppercase;letter-spacing:.17em}
+nav{display:flex;gap:6px;pointer-events:auto}
+button,input{cursor:pointer;accent-color:var(--accent);touch-action:manipulation}
+button{min-width:40px;height:40px;border-radius:50px;border:1px solid #dceaff45;background:#0b1221aa;color:white;font:500 15px system-ui}
+button:hover{border-color:var(--accent)}
+button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#play{background:var(--accent);color:#091120;border:0;min-width:78px}
+section{background:#0d1524;border-top:1px solid #223148}
+article{max-width:1080px;margin:auto;padding:18px 24px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:5%}
+#metric{font-size:clamp(21px,2.5vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+label{display:block;font-size:14px}output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:0;height:32px}
+summary{color:#dce9ff;cursor:pointer;padding:10px 0 2px}
+p{color:#c3d0e3;margin:10px 0;max-width:72ch}a{color:var(--accent)}
+@media(max-width:680px){
+article{padding:12px 16px}.controls{grid-template-columns:1fr 1fr;gap:10px 16px}
+.controls>div{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+small{font-size:10px;letter-spacing:.1em}label,summary{font-size:13px}header{padding:14px}aside{font-size:11px}
+}
+@media(max-height:520px){article{padding:7px 12px}header{padding:8px 12px}header small,aside span{display:none}h1{font-size:17px}aside{padding:4px 10px;justify-content:flex-end}button{height:34px;min-width:34px}summary{padding:2px 0}.controls{gap:5px 12px}}
+</style></head>
+<body><main>
+<figure><canvas tabindex="0" aria-label="Pendulum Lab. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+<header><div><small id="category"></small><h1>Pendulum Lab</h1></div>
+<nav><button id="reset" aria-label="Reset experiment" title="Reset experiment">↺</button><button id="play">Pause</button></nav></header>
+<aside><span id="hint">Drag to orbit · Pinch or scroll to zoom</span>
+<nav><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="full" aria-label="Toggle full screen">⛶</button></nav></aside></figure>
+<section><article><div class="controls">
+<div><small id="measure"></small><div id="metric"></div></div>
+<label><output for="a"></output><span></span><input type="range" id="a"></label>
+<label><output for="b"></output><span></span><input type="range" id="b"></label></div>
+<details><summary></summary><p></p><a target="_blank" rel="noopener">Explore the science ↗</a></details>
+</article></section></main>
+<script id="fragment" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 size;
+uniform float scale,yaw,pitch,phase,a,b;
+const float PI=3.14159265;
+vec3 X,Y,Z,O;
+float hash(vec2 p){
+ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
+ q+=dot(q,q.yzx+33.33);
+ return fract((q.x+q.y)*q.z);
+}
+float noise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+}
+float fbm(vec2 p){
+ return .55*noise(p)+.27*noise(p*2.12)+.13*noise(p*4.32)+.05*noise(p*9.);
+}
+float stars(vec2 p,float r){
+ float h=hash(floor(p));
+ vec2 f=fract(p)-.2-.6*vec2(hash(floor(p)+3.),hash(floor(p)-9.));
+ return smoothstep(.86,1.,h)*exp(-dot(f,f)*r);
+}
+vec3 sky(){
+ X=vec3(cos(yaw),0.,-sin(yaw));
+ Z=vec3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));
+ Y=cross(Z,X);
+ vec2 uv=(gl_FragCoord.xy-.5*size)/min(size.x,size.y);
+ O=(uv.x*X+uv.y*Y)*scale;
+ vec2 p=uv+vec2(yaw,-pitch)*.26;
+ float dust=fbm(p*5.+fbm(p*3.));
+ float band=exp(-5.*abs(p.y-.46*p.x+.23+dust*.38));
+ vec3 c=vec3(.012,.022,.055)+band*dust*vec3(.20,.25,.41)+vec3(.024,.042,.076)*dust;
+ c+=vec3(.67,.81,1.)*(stars(p*65.,230.)+.58*stars(p*147.,125.))+stars(p*21.,300.)*vec3(1.,.88,.7);
+ return c;
+}
+// Nearest intersection with an orthographic ray pointing along -Z.
+float sphere(vec3 center,float r,out vec3 n){
+ vec3 d=O-center;
+ float t=dot(d,Z);
+ vec3 h=d-Z*t;
+ float k=r*r-dot(h,h);
+ n=(h+Z*sqrt(max(0.,k)))/r;
+ return k<0.?-100.:sqrt(k)-t;
+}
+
+vec3 col;
+float depth=-100.;
+void metal(vec3 p,float r,vec3 tint){
+ vec3 n;
+ float t=sphere(p,r,n);
+ if(t<=depth)return;
+ depth=t;
+ vec3 ref=reflect(-Z,n);
+ float rim=pow(1.-max(dot(n,Z),0.),2.);
+ float strip=smoothstep(.82,.96,sin(ref.x*4.+ref.y*2.));
+ col=tint*(.25+.37*ref.y+.55*strip+.25*abs(ref.z))+.16*tint;
+ col+=pow(max(dot(ref,normalize(vec3(-.4,.8,.55))),0.),18.)*vec3(1.,.93,.8)+rim*.64;
+}
+void rod(vec3 p,vec3 q,float r){
+ vec3 d=q-p,v=d-Z*dot(d,Z),w=O-p;
+ float t=clamp(dot(w,v)/max(.00001,dot(v,v)),0.,1.);
+ metal(p+d*t,r,vec3(.65,.81,.9));
+}
+void main(){
+ vec3 bg=sky();
+ col=bg*.13+vec3(.018,.055,.09)+vec3(.04,.14,.18)*exp(-length(O+Y*.8));
+ float angle=.244*cos(phase),len=a*.1;
+ vec3 top=vec3(0,.9,0),bob=top+len*vec3(sin(angle),-cos(angle),0.);
+ if(abs(Z.z)>.001){
+  vec3 p=O-Z*O.z/Z.z-top;
+  float d=length(p),t=atan(p.x,-p.y);
+  if(abs(t)<.25&&abs(d-len)<.009)col+=vec3(.09,.48,.48);
+  if(abs(t)<.255&&abs(d-len-.075)<.035&&cos(t*128.)>.88)col+=.37;
+  if(abs(p.x)<.004&&p.y<0.&&p.y>-2.2&&sin(p.y*55.)>.0)col+=.18;
+ }
+ if(abs(Z.y)>.01){
+  vec3 p=O-Z*(O.y+1.48)/Z.y;
+  vec2 grid=abs(fract(p.xz*2.+.5)-.5);
+  if(min(grid.x,grid.y)<.011)col+=vec3(.09,.33,.32)*exp(-.38*length(p));
+  col*=1.-.7*exp(-6.*length(p.xz-bob.xz));
+ }
+ rod(vec3(-1.,.9,0.),vec3(1.,.9,0.),.045);
+ rod(top,bob,.015);
+ metal(top,.084,vec3(.38,.94,.85));
+ metal(bob,.21,vec3(1.,.64,.23));
+ gl_FragColor=vec4(col,1.);
+}
+
+</script>
+<script>
+'use strict';
+const worlds=['Moon','Mars','Earth'], gravity=[1.62,3.71,9.81];
+const lab={
+ category:'Motion & gravity',color:'#80efd8',pitch:.08,scale:3.75,
+ controls:[['Length',4,20,15,v=>(v/10).toFixed(1)+' m'],['Gravity',0,2,2,v=>worlds[v]]],
+ measure:'One full swing',metric:(a,b)=>(2*Math.PI*Math.sqrt(a/10/gravity[b])).toFixed(2)+' s',
+ speed:(a,b)=>sqrt(gravity[b]/(a/10)),
+ question:'Can you make a two-second clock?',
+ lesson:'Try a one-metre pendulum on Earth. One full swing returns to the starting side. Switch to the Moon without changing the length and watch it slow down. This small-angle model uses a 14° release, a point mass and no friction. The time for one cycle is approximately 2π√(length ÷ gravity).',
+ source:'https://phet.colorado.edu/en/simulations/pendulum-lab',
+ draw(line,ball){
+  const t=.244*cos(phase),p=[a*.1*sin(t),.9-a*.1*cos(t),0];
+  line([[-1,.9,0],[1,.9,0]],'#88aab5',.05);
+  line([[0,.9,0],p],'#eaf2ff',.022);
+  ball([0,.9,0],.08,'#cbf8f2');ball(p,.21,'#e3a657');
+ }
+};
+
+const $=s=>document.querySelector(s);
+const canvas=$('canvas'), sliders=[$('#a'),$('#b')];
+const {sin,cos,PI,sqrt}=Math;
+document.body.style.setProperty('--accent',lab.color);
+$('#category').textContent=lab.category;
+$('#measure').textContent=lab.measure;
+$('summary').textContent=lab.question;
+$('details p').textContent=lab.lesson;
+$('details a').href=lab.source;
+let yaw,pitch,phase,zoom,a,b,scale,playing,dirty=true;
+function update(){
+ [a,b]=sliders.map((el,i)=>{
+  const v=Number(el.value);
+  el.parentNode.querySelector('output').textContent=lab.controls[i][4](v);
+  return v;
+ });
+ $('#metric').textContent=lab.metric(a,b);
+ dirty=true;
+}
+function play(on){
+ playing=on;
+ $('#play').textContent=on?'Pause':'Play';
+}
+function reset(){
+ yaw=0;pitch=lab.pitch;phase=0;zoom=1;
+ sliders.forEach((el,i)=>{
+  const [name,min,max,value]=lab.controls[i];
+  el.parentNode.querySelector('span').textContent=name;
+  Object.assign(el,{min,max,value});
+  el.oninput=update;
+ });
+ update();
+ play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+reset();
+$('#play').onclick=()=>play(!playing);
+$('#reset').onclick=reset;
+if(!document.fullscreenEnabled) $('#full').hidden=true;
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen().catch(()=>{});
+function move(x,y,z=1){
+ yaw+=x; pitch=Math.min(1.54,Math.max(-1.54,pitch+y));
+ zoom=Math.min(3,Math.max(.6,zoom*z));dirty=true;
+}
+$('#out').onclick=()=>move(0,0,.82);
+$('#in').onclick=()=>move(0,0,1.22);
+canvas.onkeydown=e=>{
+ const args={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1],'+':[0,0,1.1],'-':[0,0,.9]}[e.key];
+ if(args){e.preventDefault();move(...args)}
+};
+canvas.addEventListener('wheel',e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.001))},{passive:false});
+const pointers=new Map();
+function distance(){
+ const [p,q]=pointers.values();
+ return Math.max(1,Math.hypot(p.x-q.x,p.y-q.y));
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
+canvas.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);
+ if(!p)return;
+ const old=pointers.size===2?distance():0;
+ pointers.set(e.pointerId,e);
+ if(old)move(0,0,distance()/old);
+ else move((p.x-e.x)*.008,(e.y-p.y)*.008);
+};
+function webgl(g){
+ const program=g.createProgram();
+ function attach(type,src){
+  const shader=g.createShader(type);
+  g.shaderSource(shader,src);g.compileShader(shader);
+  if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader));
+  g.attachShader(program,shader);
+ }
+ attach(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+ attach(g.FRAGMENT_SHADER,$('#fragment').textContent);
+ g.linkProgram(program);
+ if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+ g.useProgram(program);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+ g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const pos=g.getAttribLocation(program,'p');
+ g.enableVertexAttribArray(pos);g.vertexAttribPointer(pos,2,g.FLOAT,false,0,0);
+ const loc=['size','scale','yaw','pitch','phase','a','b'].map(k=>g.getUniformLocation(program,k));
+ return (w,h)=>{
+  g.viewport(0,0,w,h);g.uniform2f(loc[0],w,h);
+  [scale,yaw,pitch,phase,a,b].forEach((v,i)=>g.uniform1f(loc[i+1],v));
+  g.drawArrays(g.TRIANGLES,0,3);
+ };
+}
+// Canvas projection for browsers without WebGL. Use the same simulated positions.
+function diagram(ctx){
+ $('#category').textContent='Diagram mode';
+ return (w,h)=>{
+  ctx.fillStyle='#070e20';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#99b7da';
+  for(let i=0;i<420;i++)ctx.fillRect((i*7919.37)%w,(i*i*77.87)%h,1.4,1.4);
+  const k=Math.min(w,h)/scale;
+  const project=([x,y,z])=>[w/2+k*(x*cos(yaw)-z*sin(yaw)),h/2-k*(y*cos(pitch)-(x*sin(yaw)+z*cos(yaw))*sin(pitch))];
+  function line(points,color,width){
+   ctx.beginPath();points.forEach(p=>ctx.lineTo(...project(p)));
+   ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,width*k);ctx.stroke();
+  }
+  function ball(pos,r,color){
+   const [x,y]=project(pos);r*=k;
+   const fill=ctx.createRadialGradient(x-r*.42,y-r*.4,0,x,y,r);
+   fill.addColorStop(0,'white');fill.addColorStop(.5,color);fill.addColorStop(1,'#22283d');
+   ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fillStyle=fill;ctx.fill();
+  }
+  lab.draw(line,ball);
+ };
+}
+let draw,layer;
+try{
+ const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
+ if(gl)draw=webgl(gl);
+}catch(error){console.warn(error)}
+if(!draw){
+  layer=document.createElement('canvas');
+ canvas.before(layer);layer.style.cssText='position:absolute;inset:0;pointer-events:none';
+ canvas.style.opacity=0;
+ draw=diagram(layer.getContext('2d'));
+}
+canvas.onwebglcontextlost=e=>e.preventDefault();
+canvas.onwebglcontextrestored=()=>{draw=webgl(canvas.getContext('webgl'));dirty=true};
+new ResizeObserver(()=>dirty=true).observe(canvas);
+let last=performance.now();
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!dirty && (!playing || now-last<32)){if(!playing)last=now;return}
+ if(playing)phase+=Math.min(.15,(now-last)/1000)*lab.speed(a,b);
+ last=now;dirty=false;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const ratio=Math.min(devicePixelRatio,2,sqrt(1250000/(w*h)));
+ const target=layer||canvas;
+ if(target.width!==Math.round(w*ratio)||target.height!==Math.round(h*ratio)){
+  target.width=Math.round(w*ratio);target.height=Math.round(h*ratio);
+ }
+ scale=lab.scale/zoom;
+ draw(target.width,target.height);
+}
+requestAnimationFrame(frame);
+
+</script></body></html>

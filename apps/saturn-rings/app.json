@@ -1,0 +1,8 @@
+{
+  "slug": "saturn-rings",
+  "name": "Saturn’s Rings",
+  "description": "Orbit a striped gas giant, change the sunlight and look for the shadow of its rings.",
+  "tags": "kids,learning,science,physics,3d,space",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#f3c48c\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><circle cx=\"32\" cy=\"32\" r=\"16\"/><ellipse cx=\"32\" cy=\"32\" rx=\"29\" ry=\"7\" transform=\"rotate(-25 32 32)\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/></svg>",
+  "requires_mu": false
+}

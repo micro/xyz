@@ -31,6 +31,9 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Phonics Play | Letter sounds and 24 blending words | No |
 | Pattern Play | Shapes and number patterns | No |
 | Science Lab | Interactive balance, shadows and circuits | No |
+| Saturn’s Rings | Orbit a gas giant and change the sunlight on its rings | No |
+| Binary Stars | Compare two stars’ masses, paths and orbital periods | No |
+| Pendulum Lab | Experiment with gravity on Earth, Mars and the Moon | No |
 | Space Explorer | Explore and compare the eight planets | No |
 | Quiet Time | Breathing, noticing, reflection and 15/25/45-minute focus sessions | No |
 | World Explorer | Six illustrated scenes, branching paths and five habitat discoveries | No |

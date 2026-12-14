@@ -1,0 +1,8 @@
+{
+  "slug": "binary-stars",
+  "name": "Binary Stars",
+  "description": "Change the masses and separation of two stars and trace their orbits around a shared centre.",
+  "tags": "kids,learning,science,physics,3d,space",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#90d7ff\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><circle cx=\"20\" cy=\"36\" r=\"12\"/><circle cx=\"46\" cy=\"25\" r=\"8\" fill=\"#ffba72\"/></svg>",
+  "requires_mu": false
+}

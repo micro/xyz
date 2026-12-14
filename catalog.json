@@ -13,6 +13,18 @@
     "requirements": "Uses externally hosted audio."
   },
   {
+    "slug": "binary-stars",
+    "name": "Binary Stars",
+    "description": "Change the masses and separation of two stars and trace their orbits around a shared centre.",
+    "tags": "kids,learning,science,physics,3d,space",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#90d7ff\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><circle cx=\"20\" cy=\"36\" r=\"12\"/><circle cx=\"46\" cy=\"25\" r=\"8\" fill=\"#ffba72\"/></svg>",
+    "path": "apps/binary-stars/index.html",
+    "requires_mu": false,
+    "package": "packages/binary-stars-46cbc855dee16345.json",
+    "sha256": "46cbc855dee163458d6bef8f552c41d415ef9f80d3b6f6cd3ffff537e55f0bf3",
+    "version": "46cbc855dee1"
+  },
+  {
     "slug": "colour-club",
     "name": "Colour Club",
     "description": "Draw, paint by numbers, launch fireworks and pop balloons. Pick an animal to keep your own pictures.",
@@ -87,6 +99,18 @@
     "version": "502c1c584caa"
   },
   {
+    "slug": "pendulum-lab",
+    "name": "Pendulum Lab",
+    "description": "Swing a pendulum on Earth, Mars or the Moon. Experiment with length and time each swing.",
+    "tags": "kids,learning,science,physics,3d",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#71e4cf\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><path d=\"M15 10h34M32 10l14 34\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"44\" r=\"12\"/></svg>",
+    "path": "apps/pendulum-lab/index.html",
+    "requires_mu": false,
+    "package": "packages/pendulum-lab-305d46609c7c4c69.json",
+    "sha256": "305d46609c7c4c69e21b922955a2c8a87fe247f339a2a8024b9e19bcc0c095df",
+    "version": "305d46609c7c"
+  },
+  {
     "slug": "phonics-play",
     "name": "Phonics Play",
     "description": "Hear recorded sounds, blend them and build words. Three small practice sets for early readers, with grown-up support.",
@@ -134,6 +158,18 @@
     "sha256": "a5669142c8298cd06e3447648468c3370a68a028b4db6fc2f9e67c90d8b2b7e5",
     "version": "a5669142c829",
     "requirements": "Uses Mu services; some requests may require sign-in or credits."
+  },
+  {
+    "slug": "saturn-rings",
+    "name": "Saturn’s Rings",
+    "description": "Orbit a striped gas giant, change the sunlight and look for the shadow of its rings.",
+    "tags": "kids,learning,science,physics,3d,space",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#f3c48c\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><circle cx=\"32\" cy=\"32\" r=\"16\"/><ellipse cx=\"32\" cy=\"32\" rx=\"29\" ry=\"7\" transform=\"rotate(-25 32 32)\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/></svg>",
+    "path": "apps/saturn-rings/index.html",
+    "requires_mu": false,
+    "package": "packages/saturn-rings-e4937c3a3dff8ad4.json",
+    "sha256": "e4937c3a3dff8ad4c148371fcc5fb7558ec68ff2d5279a67bc40daeccb6bbee4",
+    "version": "e4937c3a3dff"
   },
   {
     "slug": "science-lab",
