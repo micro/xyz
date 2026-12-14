@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanban</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#20243a;font:15px/1.45 system-ui,sans-serif;--accent:#4941bc;--edge:#dfe2ef}
+main{max-width:1650px;margin:auto;padding:clamp(12px,2vw,32px)}
+input,select,button,textarea{font:inherit;color:inherit;background:white;border:1px solid var(--edge);padding:9px 12px;border-radius:10px;min-width:0;min-height:42px}
+button,select,summary{cursor:pointer}
+button{font-size:14px;font-weight:550}
+button:hover,select:hover{border-color:#9996e7}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #9386ff;outline-offset:1px}
+.primary{background:var(--accent);border-color:transparent;color:white}
+header,.row,.actions,.heading,nav,.tags,.subtask{display:flex;align-items:center;gap:8px}
+header,.actions,.tags{flex-wrap:wrap}
+header{margin-bottom:16px}
+#boards{font-size:21px;font-weight:680;letter-spacing:-.5px;max-width:min(340px,65vw);background:transparent;border-color:transparent;padding-left:0}
+#rename,.edit{background:transparent;border-color:transparent;font-size:20px;padding:0;width:40px}
+#rename:hover,.edit:hover{background:#fff9}
+#search{margin-left:auto;width:195px}
+#status{font-size:13px;color:#55607b;margin:0}
+#feedback{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#lanes{display:flex;overflow-x:auto;align-items:stretch;gap:16px;padding-bottom:18px;scroll-snap-type:x proximity}
+.lane{flex:1 0 285px;min-width:0;border-radius:16px;background:#e9ecf5;padding:12px;scroll-snap-align:start}
+.heading{padding:0 2px 7px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+h2{font-size:16px;margin:0;overflow-wrap:anywhere}
+.count{font-size:12px;color:#59627c;background:#ffffff9c;min-width:24px;text-align:center;border-radius:20px;padding:2px 6px}
+.edit{margin-left:auto;flex:none}
+.card,.add{display:block;width:100%;text-align:left}
+.card{font-size:15px;margin-bottom:10px;box-shadow:0 2px 4px #23284c0c;padding:15px;overflow-wrap:anywhere;border-color:#0000;border-radius:12px;cursor:grab}
+.card strong{font-weight:600}
+.card .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#626c82;font-size:13px;font-weight:400;margin-top:5px;white-space:pre-line}
+.tags:not(:empty){margin-top:12px}
+.tags span{padding:3px 8px;border-radius:6px;background:#f0f3f8;font-size:12px;color:#535f77}
+.tags .high,.danger{background:#ffe7e4;color:#a32922}
+.tags .medium{background:#fff1cc;color:#865500}
+.tags .low{background:#dcf4ee;color:#14614c}
+progress{display:block;accent-color:#299579;width:100%;height:7px;margin-top:10px}
+.add{border:1px dashed #c3c9d9;background:transparent;color:#4f5972;text-align:center}
+.add:hover,.lane.over{background:#dedff8}
+.before{box-shadow:0 -4px var(--accent)}
+.after{box-shadow:0 4px var(--accent)}
+nav{display:none}
+dialog{color:inherit;width:min(480px,96vw);max-height:94dvh;overflow:auto;border:none;border-radius:18px;padding:20px;box-shadow:0 20px 80px #17203930}
+dialog::backdrop{background:#14193667}
+form{display:grid;gap:14px}
+form h2{font-size:21px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}
+label input,label select,textarea,.subtask input{font-weight:400;font-size:16px;width:100%}
+textarea{resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{justify-content:flex-end}
+.actions .danger{margin-right:auto;border:none}
+.subtask{margin-bottom:6px}
+.subtask input[type=checkbox]{width:21px;flex:none;accent-color:var(--accent)}
+.subtask input:checked+input{text-decoration:line-through;color:#626c82}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ header{margin-bottom:10px}#boards{flex:1;max-width:calc(100% - 158px);font-size:18px}
+ #search{flex:1 1 46%;font-size:16px}
+ #lanes{gap:10px;scroll-snap-type:x mandatory}
+ .lane{flex-basis:94%}
+ nav{display:flex;overflow:auto;margin-bottom:10px;padding:3px}
+ nav button{flex:none;max-width:175px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;border-radius:20px;min-height:36px;padding:5px 12px}
+ nav [aria-current]{background:#292e50;color:white}
+ dialog{padding:14px}
+}
+@media(max-width:450px){header>.row{width:100%}#boards{max-width:calc(100% - 150px)}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main inert>
+<header>
+<div class="row"><select id="boards" aria-label="Current board"></select>
+<button id="rename" aria-label="Board settings">•••</button><button id="newBoard">+ Board</button></div>
+<input type="search" id="search" placeholder="Search cards" aria-label="Search cards">
+<button id="newList">+ List</button><button class="primary" id="newCard">+ Card</button>
+</header>
+<nav aria-label="Jump to list"></nav>
+<div id="feedback"><p role="status" id="status">Loading boards…</p><button id="retry" hidden>Retry save</button></div>
+<div id="lanes"></div>
+</main>
+<dialog aria-labelledby="heading"><form>
+<h2 id="heading"></h2>
+<label><span id="field"></span><input id="title" required maxlength="120" pattern=".*\S.*" autofocus></label>
+<div id="extra" style="display:grid;gap:12px">
+<label>Description<textarea id="description" rows="3" maxlength="4000"></textarea></label>
+<div class="pair">
+<label>List<select id="list"></select></label>
+<label>Position<select id="position"></select></label>
+<label>Priority<select id="priority"><option value="">None</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+<label>Due date<input type="date" id="date"></label>
+</div>
+<div><div id="tasks"></div><button type="button" id="sub">+ Subtask</button></div>
+</div>
+<div class="actions"><button class="danger" type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div>
+</form></dialog>
+<script>
+/* APP */
+</script>
+</body></html>

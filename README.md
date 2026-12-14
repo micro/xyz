@@ -19,6 +19,9 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
+| Kanban | Personal boards with draggable cards, priorities, due dates and checklists | No |
+| Whiteboard | Sketch, arrange sticky notes and export a PNG | No |
+| Focus Queue | Time focus sessions and breaks alongside a task queue | No |
 | Shopping List | Multiple personal lists, school/trip templates, check and clear | No |
 | Notes | Write and organise personal notes | No; uses Mu storage when available |
 | Video Playlists | Save video lists, search, watch and listen | Search/playback require Mu |

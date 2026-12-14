@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus Queue</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf7f1;color:#332f2c;font:15px system-ui;margin:0}
+main{display:grid;gap:16px;max-width:900px;margin:auto;padding:clamp(10px,3vw,32px);grid-template-columns:1fr 1.2fr}
+section{min-width:0;background:white;border:1px solid #e8e2db;border-radius:20px;padding:clamp(12px,2vw,24px)}
+section:first-child{text-align:center}
+h2{margin:0 0 16px;font-size:20px}
+button,input,select{font:inherit;color:inherit;border-radius:10px;border:1px solid #e4ded7;background:white;padding:10px;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#af4829}
+#start,form button{background:#a64125;color:white;border:none;padding-inline:22px}
+#ring{margin:20px auto;width:min(205px,46vh);aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(#c45634 var(--progress,0%),#faeae3 0)}
+#clock{display:grid;place-items:center;background:white;border-radius:50%;height:100%;font-size:clamp(32px,10vh,48px);font-weight:620;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+form,li,.row{display:flex;align-items:center;gap:6px;justify-content:center}
+input[type=number]{width:66px}
+input[type=text],li button{flex:1}
+ul{padding:0;margin:14px 0}
+li{border-top:1px solid #eee8e1;padding:7px 0}
+li button{border:0;text-align:left;overflow-wrap:anywhere}
+li button[aria-pressed=true]{color:#96381b;background:#fff0e7;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:#a64125;flex:none}
+p{overflow-wrap:anywhere;color:#705f54}
+#status{grid-column:1/-1;text-align:center;margin:0;font-size:13px}
+@media(max-width:680px){main{grid-template-columns:1fr}#ring{margin:12px auto}}
+</style></head>
+<body><main inert>
+<section>
+<div class="row"><select id="mode" aria-label="Session"><option>Focus</option><option>Short break</option><option>Long break</option></select>
+<input id="minutes" aria-label="Minutes" type="number" min="1" max="180" value="25"> min</div>
+<div id="ring"><div id="clock" role="timer">25:00</div></div>
+<p id="active" aria-live="polite"></p>
+<button id="start">Start</button> <button id="reset">Reset</button>
+</section>
+<section><h2>Task queue</h2>
+<form><input id="task" type="text" aria-label="New task" placeholder="What needs doing?" required maxlength="150"><button>Add</button></form>
+<ul></ul><p id="counts"></p><button id="clear">Clear completed</button>
+</section></main><p id="status" role="status">Loading…</p>
+<script>
+/* APP */
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "slug": "whiteboard",
+  "name": "Whiteboard",
+  "description": "Sketch ideas, connect them with arrows and arrange sticky notes on a zoomable canvas.",
+  "tags": "productivity,planning,everyday,whiteboard",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#187564\"/><path d=\"M14 16H50V39H14ZM32 40V52M22 52H42M20 32L27 24L35 30L42 22\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "requires_mu": false
+}

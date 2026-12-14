@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const {board,move,valid}=vm.runInNewContext(fs.readFileSync(__dirname+'/app.js','utf8')+';({board,move,valid})');
+const b=board('My board');
+assert(valid({selected:0,boards:[b]}));
+assert(!valid({selected:1,boards:[b]}));
+b.lists[0].cards.push('A','B','C');
+move(b.lists,0,0,0,2);
+assert.equal(b.lists[0].cards.join(''),'BCA');
+move(b.lists,0,1,1,0);
+assert.equal(b.lists[1].cards[0],'C');
+assert.equal(b.lists[0].cards.join(''),'BA');
