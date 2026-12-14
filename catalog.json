@@ -13,6 +13,18 @@
     "requirements": "Uses externally hosted audio."
   },
   {
+    "slug": "colour-club",
+    "name": "Colour Club",
+    "description": "Draw, paint by numbers, launch fireworks and pop balloons. Pick an animal to keep your own pictures.",
+    "tags": "kids,art,games",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#7141ad\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">✿</text></svg>",
+    "path": "apps/colour-club/index.html",
+    "requires_mu": false,
+    "package": "packages/colour-club-f490097a342140fe.json",
+    "sha256": "f490097a342140fe32a23424fe486c1d778c98ec4f4d116ed51ad905aab44ff1",
+    "version": "f490097a3421"
+  },
+  {
     "slug": "fact-cards",
     "name": "Fact Cards",
     "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",

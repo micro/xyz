@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour Club</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8e9;color:#312552;font:16px system-ui}
+main{max-width:800px;margin:auto;padding:clamp(10px,3vw,24px)}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between;margin-bottom:16px}
+h1{margin:0;letter-spacing:-.05em;font-size:clamp(26px,5vw,42px)}
+button,select{background:white;border:2px solid #e2d9ed;color:inherit;font:600 16px system-ui;border-radius:14px;min-height:44px;min-width:44px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#523487;color:white;border-color:#523487}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #185ec3;outline-offset:2px}
+canvas{display:block;width:100%;aspect-ratio:3/2;background:white;border-radius:16px;box-shadow:0 3px 0 #e6dce5;touch-action:none;cursor:crosshair;margin:12px 0 16px}
+p{margin:12px 0;line-height:1.4}
+#tools button.swatch{border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccc;color:#241b42;text-shadow:0 0 4px white}
+#tools button.swatch[aria-pressed=true]{box-shadow:0 0 0 3px #312552}
+#tools{gap:10px;padding:3px}
+small{display:block;color:#655c78}
+[hidden]{display:none}
+/* The game uses the same coordinates in a compact player and a full page. */
+@media(max-height:540px){
+ main{padding:6px}
+ header{margin:0 0 6px}
+ h1{font-size:19px}
+ button,select{min-height:36px;padding:4px 7px;font-size:14px}
+ .row,#tools{gap:7px}
+ #modes{flex-wrap:nowrap;overflow-x:auto}
+ #modes button{white-space:nowrap;flex:none}
+ #hint{font-size:14px;margin:5px 0}
+ canvas{width:min(100%,max(195px,calc((100dvh - 215px)*1.5)));margin:5px auto 8px}
+ #tools button.swatch{min-width:33px;min-height:33px;padding:2px}
+ #save-status:empty{display:none}
+ small{font-size:12px;margin-top:8px}
+}
+</style>
+<main>
+<header><h1>Colour Club</h1><label>Player <select id="player"><option>🐇 Rabbit</option><option>🐼 Panda</option><option>🦊 Fox</option><option>🐯 Tiger</option></select></label></header>
+<div class="row" id="modes" role="group" aria-label="Activity"></div>
+<p id="hint" aria-live="polite"></p>
+<canvas width="720" height="480" tabindex="0" aria-label="Play area. Use arrow keys to move and space to draw or play."></canvas>
+<div id="tools" class="row"></div>
+<p id="save-status" role="status"></p>
+<small>Each animal keeps its own pictures and balloon score. Anyone using this account or local browser can switch players.</small>
+</main>
+<script>
+// Mu seeds localStorage with this viewer's app data before the app starts.
+// Use the acknowledged SDK for writes so server failures are visible.
+const xyzMemory=new Map();let xyzWrites=Promise.resolve();
+function xyzRead(key,fallback,valid){try{const raw=xyzMemory.has(key)?xyzMemory.get(key):localStorage.getItem('xyz:'+key);if(raw===null)return fallback;const value=JSON.parse(raw);return valid(value)?value:fallback}catch(_){return fallback}}
+function xyzStatus(message){const status=document.getElementById('save-status');if(status)status.textContent=message}
+function xyzSave(key,value){try{const raw=JSON.stringify(value);if(encodeURIComponent(raw).replace(/%[A-F\d]{2}|./g,'x').length>62000)throw Error('Storage limit');xyzMemory.set(key,raw);if(window.mu?.store){xyzStatus('Saving…');xyzWrites=xyzWrites.then(()=>window.mu.store.set('xyz:'+key,raw)).then(()=>xyzStatus('')).catch(()=>xyzStatus('Changes could not be saved. Keep this page open and try again.'));return xyzWrites}localStorage.setItem('xyz:'+key,raw);xyzStatus('');return true}catch(_){xyzStatus('Changes could not be saved. Storage may be full. Keep this page open and try again.');return false}}
+
+const el=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const player=el('player'), tools=el('tools'), hint=el('hint');
+const colours=['#ffffff','#ff766c','#ffd447','#52db9e','#65baff','#c48aff','#ff9ecf','#504a72'];
+const names=['Eraser','Coral','Yellow','Mint','Blue','Purple','Pink','Ink'];
+const activities=['Draw','Paint by numbers','Fireworks','Balloons'];
+const picture=[
+ '000020002000','000020002000','011002220110','111102201111',
+ '166614416661','016644446610','005533335500','000550055000'
+].join('');
+const key=()=> 'colour-club-'+player.selectedIndex;
+function restore(){
+ return xyzRead(key(),{drawing:'0'.repeat(21600),paint:'0'.repeat(96),score:0,mode:0},
+  v=>v && /^[0-7]{21600}$/.test(v.drawing)&&/^[0-7]{96}$/.test(v.paint)&&
+    Number.isSafeInteger(v.score)&&v.score>=0&&Number.isInteger(v.mode)&&v.mode>=0&&v.mode<4);
+}
+let state=restore(), ink=1, brush=2, undo=[], last=null, active=null, frame=0, sparks=[], balloons=[];
+const save=()=>xyzSave(key(),state);
+let cursor=[330,210], keyboard=false;
+function button(parent,label,fn,pressed){
+ const b=document.createElement('button');
+ b.textContent=label;b.onclick=fn;
+ if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));
+ parent.append(b);return b;
+}
+function dot(x,y,r,colour){
+ ctx.fillStyle=colour;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+}
+function render(){
+ ctx.fillStyle=['#fff','#fff','#191636','#dcf5ff'][state.mode];ctx.fillRect(0,0,720,480);
+ if(state.mode===0){
+  for(let i=0;i<21600;i++)if(state.drawing[i]!=='0'){
+   ctx.fillStyle=colours[state.drawing[i]];ctx.fillRect(i%180*4,Math.floor(i/180)*4,4,4);
+  }
+ }else if(state.mode===1){
+  ctx.font='bold 26px system-ui';ctx.textAlign='center';
+  for(let i=0;i<96;i++){
+   const x=i%12*60,y=Math.floor(i/12)*60;
+   if(picture[i]==='0')continue;
+   ctx.fillStyle=state.paint[i]==='0'?'#f0ecfc':colours[state.paint[i]];
+   ctx.fillRect(x+1,y+1,58,58);
+   if(state.paint[i]==='0'){ctx.fillStyle='#493c6b';ctx.fillText(picture[i],x+30,y+39)}
+  }
+ }else if(state.mode===2){
+  for(let i=1;i<52;i++)dot(i*89%720,i*137%480,1.6,'#fff7db');
+  for(const s of sparks)dot(s.x,s.y,s.life/8,s.colour);
+ }else{
+  balloons.forEach(({x,y,colour})=>{
+   ctx.strokeStyle='#648099';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-20,y+60,x,y+90);ctx.stroke();
+   dot(x,y,48,colour);dot(x-16,y-18,9,'#ffffffbb');
+  });
+ }
+ if(keyboard){ctx.lineWidth=4;ctx.strokeStyle=state.mode===2?'white':'#191636';ctx.strokeRect(cursor[0]-12,cursor[1]-12,24,24)}
+}
+function controls(){
+ tools.replaceChildren();
+ const paint=state.mode===1;
+ if(state.mode>1)return;
+ for(let i=paint?1:0;i<(paint?7:8);i++){
+  const b=button(tools,paint?String(i):i?'':'×',()=>{
+   ink=i;for(const swatch of tools.querySelectorAll('.swatch'))swatch.setAttribute('aria-pressed',String(swatch===b));
+  },ink===i);
+  b.className='swatch';b.style.backgroundColor=colours[i];b.setAttribute('aria-label',(paint?i+' ':'')+names[i]);
+ }
+ if(!paint)button(tools,brush===2?'Thin':'Thick',e=>{brush=brush===2?5:2;e.target.textContent=brush===2?'Thin':'Thick'});
+ button(tools,'Undo',()=>{if(undo.length){state[field()]=undo.pop();render();message();save()}});
+ button(tools,'Clear',()=>{snapshot();state[field()]='0'.repeat(state[field()].length);render();message();save()});
+}
+const field=()=>state.mode===0?'drawing':'paint';
+function snapshot(){undo.push(state[field()]);if(undo.length>24)undo.shift()}
+function message(){
+ hint.textContent=['Pick a colour and draw with your finger or mouse.',state.paint===picture?'You painted a butterfly!':'Match each number to its colour.','Tap the night sky to make a firework.','Pop the balloons! Popped so far: '+state.score][state.mode];
+}
+function start(){
+ cancelAnimationFrame(frame);sparks=[];undo=[];active=null;last=null;keyboard=false;ink=1;cursor=[330,210];
+ balloons=Array.from({length:12},(_,i)=>({x:90+i%4*180,y:70+Math.floor(i/4)*150,colour:colours[i%6+1]}));
+ Array.from(el('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(state.mode===i)));
+ message();controls();render();
+}
+function burst(x,y){
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let i=0;i<36;i++){
+  const a=i*Math.PI/18,d=3+Math.random()*6,dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+  sparks.push({x:x+(still?dx*14:0),y:y+(still?dy*14:0),dx,dy,life:44,colour:colours[i%6+1]});
+ }
+ sparks=sparks.slice(-288);cancelAnimationFrame(frame);
+ function tick(){
+  render();if(still)return;
+  for(const s of sparks){s.x+=s.dx;s.y+=s.dy;s.dy+=.16;s.life--}
+  sparks=sparks.filter(s=>s.life>0);
+  if(sparks.length)frame=requestAnimationFrame(tick);else render();
+ }
+ tick();
+}
+function play(x,y){
+ if(state.mode===0){
+  const pixels=state.drawing.split(''),[a,b]=last||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/4));
+  for(let i=0;i<=n;i++){
+   const cx=Math.floor((a+(x-a)*i/n)/4),cy=Math.floor((b+(y-b)*i/n)/4);
+   for(let u=-brush;u<=brush;u++)for(let v=-brush;v<=brush;v++){
+    if(u*u+v*v<=brush*brush&&cx+u>=0&&cx+u<180&&cy+v>=0&&cy+v<120)pixels[(cy+v)*180+cx+u]=ink;
+   }
+  }
+  state.drawing=pixels.join('');last=[x,y];
+ }else if(state.mode===1){
+  const i=Math.floor(y/60)*12+Math.floor(x/60);
+  if(picture[i]==='0')return;
+  if(+picture[i]!==ink){hint.textContent='Try colour '+picture[i]+'.';return}
+  state.paint=state.paint.slice(0,i)+ink+state.paint.slice(i+1);message();
+ }else if(state.mode===2){burst(x,y);return}
+ else{
+  const hit=balloons.findIndex(b=>Math.hypot(x-b.x,y-b.y)<=48);
+  if(hit<0)return;
+  balloons.splice(hit,1);state.score++;message();if(!balloons.length){start();save()}
+ }
+ render();
+}
+function point(e){
+ const r=canvas.getBoundingClientRect();
+ play(Math.max(0,Math.min(719,(e.clientX-r.left)*720/r.width)),Math.max(0,Math.min(479,(e.clientY-r.top)*480/r.height)));
+}
+canvas.onpointerdown=e=>{
+ if(active!==null)return;
+ keyboard=false;active=e.pointerId;canvas.setPointerCapture(active);
+ if(state.mode<2)snapshot();point(e);
+};
+canvas.onpointermove=e=>{if(e.pointerId===active&&state.mode===0)point(e)};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+ if(active===e.pointerId){active=null;last=null;if(state.mode!==2)save()}
+};
+canvas.onkeydown=e=>{
+ const step=state.mode===1?60:12;
+ const move={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+ if(!move&&e.key!==' ')return;
+ e.preventDefault();keyboard=true;
+ if(move){cursor=cursor.map((p,i)=>Math.max(1,Math.min(i?479:719,p+move[i])));render()}
+ else{if(state.mode<2)snapshot();play(...cursor);last=null;if(state.mode!==2)save()}
+};
+activities.forEach((name,i)=>button(el('modes'),name,()=>{if(i!==state.mode){state.mode=i;start();save()}}));
+player.onchange=()=>{state=restore();start()};
+start();
+</script>
+</html>
