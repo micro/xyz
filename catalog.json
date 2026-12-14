@@ -167,9 +167,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"#f3c48c\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#101e35\"/><circle cx=\"32\" cy=\"32\" r=\"16\"/><ellipse cx=\"32\" cy=\"32\" rx=\"29\" ry=\"7\" transform=\"rotate(-25 32 32)\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/></svg>",
     "path": "apps/saturn-rings/index.html",
     "requires_mu": false,
-    "package": "packages/saturn-rings-e4937c3a3dff8ad4.json",
-    "sha256": "e4937c3a3dff8ad4c148371fcc5fb7558ec68ff2d5279a67bc40daeccb6bbee4",
-    "version": "e4937c3a3dff"
+    "package": "packages/saturn-rings-4d96d4bfd82201e9.json",
+    "sha256": "4d96d4bfd82201e9596e10fb6570a4557c19d0f6a7b8d65f70b585cbf12a9b81",
+    "version": "4d96d4bfd822"
   },
   {
     "slug": "science-lab",

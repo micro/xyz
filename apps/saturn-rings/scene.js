@@ -12,7 +12,7 @@ const lab={
     if(i===20||i===21)continue;
     const r=1.24+i*.035;
     line(Array.from({length:81},(_,j)=>{
-     const t=sign*j*PI/80+yaw;
+     const t=sign*j*PI/80-yaw;
      return [r*cos(t),0,r*sin(t)];
     }),'hsla(36,60%,74%,'+((i%3?.6:.98)*(.13+sqrt(Math.abs(sin(a*PI/180)))))+')',.024);
    }
