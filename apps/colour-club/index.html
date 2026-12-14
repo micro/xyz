@@ -20,6 +20,21 @@ p{margin:12px 0;line-height:1.4}
 #tools{gap:10px;padding:3px}
 small{display:block;color:#655c78}
 [hidden]{display:none}
+/* The game uses the same coordinates in a compact player and a full page. */
+@media(max-height:540px){
+ main{padding:6px}
+ header{margin:0 0 6px}
+ h1{font-size:19px}
+ button,select{min-height:36px;padding:4px 7px;font-size:14px}
+ .row,#tools{gap:7px}
+ #modes{flex-wrap:nowrap;overflow-x:auto}
+ #modes button{white-space:nowrap;flex:none}
+ #hint{font-size:14px;margin:5px 0}
+ canvas{width:min(100%,max(195px,calc((100dvh - 215px)*1.5)));margin:5px auto 8px}
+ #tools button.swatch{min-width:33px;min-height:33px;padding:2px}
+ #save-status:empty{display:none}
+ small{font-size:12px;margin-top:8px}
+}
 </style>
 <main>
 <header><h1>Colour Club</h1><label>Player <select id="player"><option>🐇 Rabbit</option><option>🐼 Panda</option><option>🦊 Fox</option><option>🐯 Tiger</option></select></label></header>
