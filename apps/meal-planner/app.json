@@ -4,5 +4,6 @@
   "description": "Plan seven days of meals and keep an ingredient checklist for the week.",
   "tags": "food,planning,everyday",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"white\" stroke-width=\"4\"/><path d=\"M8 13v38M56 13v38\" stroke=\"white\" stroke-width=\"3\"/></svg>",
-  "requires_mu": false
+  "requires_mu": false,
+  "requirements": "Planning and checklists work independently. Optional Help me plan uses Micro with your permission and may cost credits."
 }
