@@ -26,6 +26,7 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Ping Pong | Play against the computer | No |
 | Meal Planner | Seven-day plan and an ingredient checklist | No |
 | Arabic Basics | 600 words and phrases, pronunciation and meaning practice | No |
+| Colour Club | Draw, paint a butterfly by numbers, launch fireworks and pop balloons. Four animal slots keep separate pictures and scores. | No |
 | Fact Cards | 4,000 source-linked questions, categories and review | No |
 | Phonics Play | Letter sounds and 24 blending words | No |
 | Pattern Play | Shapes and number patterns | No |
