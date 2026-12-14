@@ -51,8 +51,7 @@ A public app link does not share personal data. Anonymous Mu persistence is not
 guaranteed. Clear/remove/start-again controls live in the relevant app.
 Arabic practice and short quiz rounds remain session-only.
 
-Meal Planner takes ingredients you enter; it does not infer recipes or read Shopping
-List’s data. Copy its remaining checklist into another app when needed.
+Meal Planner can ask Micro for meal and ingredient suggestions. Review the plan before saving. It does not read Shopping List data. Notes offers summaries and action items for the current note. Learning Companion uses the separate child-focused learning model for hints and practice with a grown-up. These optional features require Mu and may use credits.
 Installing these catalogue packages creates new private apps; it does not migrate
 data from differently named apps or automatically update existing installations.
 
