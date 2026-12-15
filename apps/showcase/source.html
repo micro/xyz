@@ -37,10 +37,10 @@ small{display:block;color:#63756a}
 <header><h1>This week’s apps</h1><button id="submit" aria-expanded="false" aria-controls="entry">Submit app</button></header>
 <p>Try an app, then upvote it if you’d use it again.</p>
 <form hidden id="entry">
-<label for="slug">Your public app link or slug</label>
-<div class="line"><input id="slug" placeholder="/apps/my-app" required maxlength="512" autocapitalize="none" spellcheck="false"><button>Submit</button></div>
-<p>One free public app you created per week. <a href="/studio" target="_blank" rel="noopener">Open Studio ↗</a></p>
-</form>
+<label for="slug">App link or Micro slug</label>
+<div class="line"><input id="slug" placeholder="https://example.com/my-app" required maxlength="512" autocapitalize="none" spellcheck="false"><button>Submit</button></div>
+<p>Share your free Micro app or an external HTTPS link. One submission per week. <a href="/studio" target="_blank" rel="noopener">Open Studio ↗</a></p>
+<p id="feedback" role="alert"></p></form>
 <nav aria-label="Rankings"><button id="top" aria-pressed="true">Top</button><button id="new" aria-pressed="false">New</button><button id="refresh">Refresh</button></nav>
 <p id="status" role="status">Loading this week’s apps…</p>
 <ol hidden id="list"></ol>
