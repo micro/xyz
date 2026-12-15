@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showcase</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f8f2;color:#203b32;font:15px/1.5 system-ui,sans-serif}
+main{max-width:810px;margin:auto;padding:clamp(14px,4vw,32px)}
+header,nav,.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{justify-content:space-between}
+h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.04em}
+a{color:#145646}
+button,input{background:white;color:inherit;border:1px solid #dce2da;border-radius:10px;font:inherit;padding:9px 13px;min-height:44px}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.55}
+#submit,form button{background:#1a493c;color:white}
+nav{margin-top:20px}
+nav button{border-color:transparent;background:none}
+button[aria-pressed=true]{background:#e0efce;border-color:#c3d9a9}
+#refresh{margin-left:auto}
+p{margin:6px 0;color:#53665e}
+form,ol{background:white;border:1px solid #e0e6dd;border-radius:14px;padding:0;margin:12px 0}
+form{padding:16px}
+input{min-width:0;flex:1 1 180px}
+label{display:block;font-weight:650;margin-bottom:8px}
+ol{list-style:none}
+li{display:grid;grid-template-columns:2ch 50px minmax(0,1fr);align-items:start;gap:clamp(8px,2vw,16px);padding:16px clamp(10px,2vw,20px);overflow-wrap:anywhere}
+li+li{border-top:1px solid #e5eae4}
+li>span{color:#63756a;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums}
+li button{display:flex;flex-direction:column;align-items:center;padding:6px 2px}
+li a{font-size:17px;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+small{display:block;color:#63756a}
+#status{margin:12px 0}
+#empty{padding:28px 14px;text-align:center;border:1px dashed #bdcfc1;border-radius:12px;margin:16px 0}
+</style></head>
+<body><main>
+<header><h1>This week’s apps</h1><button id="submit" aria-expanded="false" aria-controls="entry">Submit app</button></header>
+<p>Try an app, then upvote it if you’d use it again.</p>
+<form hidden id="entry">
+<label for="slug">Your public app link or slug</label>
+<div class="line"><input id="slug" placeholder="/apps/my-app" required maxlength="512" autocapitalize="none" spellcheck="false"><button>Submit</button></div>
+<p>One free public app you created per week. <a href="/studio" target="_blank" rel="noopener">Open Studio ↗</a></p>
+</form>
+<nav aria-label="Rankings"><button id="top" aria-pressed="true">Top</button><button id="new" aria-pressed="false">New</button><button id="refresh">Refresh</button></nav>
+<p id="status" role="status">Loading this week’s apps…</p>
+<ol hidden id="list"></ol>
+<section hidden id="empty"><strong>Be the first to share an app this week.</strong><p>Published something on Micro? Submit it above.</p></section>
+<small>One vote per account per app. Ties favour newer entries. A new round starts every Monday at 00:00 UTC.</small>
+</main><script>
+/* APP */
+</script></body></html>

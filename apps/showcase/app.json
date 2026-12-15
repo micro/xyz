@@ -1,0 +1,9 @@
+{
+ "slug":"showcase",
+ "name":"Showcase",
+ "description":"Discover what people are building on Micro. Submit your app and upvote your favourites each week.",
+ "tags":"community,showcase,apps,leaderboard",
+ "requires_mu":true,
+ "requirements":"Uses the Micro Apps service. Browse without an account. Sign in to submit or vote.",
+ "icon":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#263e37'/><path d='M32 12 13 33h12v17h14V33h12z' fill='#d5ef95'/></svg>"
+}

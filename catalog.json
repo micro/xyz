@@ -235,6 +235,19 @@
     "version": "a81d011cfa87"
   },
   {
+    "slug": "showcase",
+    "name": "Showcase",
+    "description": "Discover what people are building on Micro. Submit your app and upvote your favourites each week.",
+    "tags": "community,showcase,apps,leaderboard",
+    "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#263e37'/><path d='M32 12 13 33h12v17h14V33h12z' fill='#d5ef95'/></svg>",
+    "path": "apps/showcase/index.html",
+    "requires_mu": true,
+    "requirements": "Uses the Micro Apps service. Browse without an account. Sign in to submit or vote.",
+    "package": "packages/showcase-6f1ebbf180eb2813.json",
+    "sha256": "6f1ebbf180eb2813a291b0ce0f28e2ae618653d4f77a5a41772c6996c1c21b6e",
+    "version": "6f1ebbf180eb"
+  },
+  {
     "slug": "space-explorer",
     "name": "Space Explorer",
     "description": "Explore eight planets, compare their sizes and discover how far they are from the Sun. Ages 5+ with read-aloud.",
