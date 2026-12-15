@@ -19,6 +19,7 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
+| Showcase | Submit a free public app and upvote weekly favourites | Yes |
 | Inbox Zero | Review unread Micro mail one message at a time | Yes |
 | Kanban | Personal boards with draggable cards, priorities, due dates and checklists | No |
 | Whiteboard | Sketch, arrange sticky notes and export a PNG | No |

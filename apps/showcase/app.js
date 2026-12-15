@@ -1,0 +1,93 @@
+function appSlug(value,origin){
+ const name=value.trim();
+ const valid=/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
+ if(valid.test(name))return name;
+ try{
+  const url=new URL(name,origin);
+  const slug=url.pathname.match(/^\/apps\/([^/]+)\/?$/)?.[1];
+  if(url.origin===origin&&slug&&valid.test(slug))return slug;
+ }catch{}
+ throw Error('Use a public app link from this server or its slug.');
+}
+function ranked(items,newest){
+ return [...items].sort((a,b)=>(newest?0:b.votes-a.votes)||b.submitted-a.submitted||a.slug.localeCompare(b.slug));
+}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);
+ const votes=new Set();
+ let newest=false,busy=false,items=[],week='';
+ function element(tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  return node;
+ }
+ function render(){
+  $('top').setAttribute('aria-pressed',String(!newest));
+  $('new').setAttribute('aria-pressed',String(newest));
+  $('empty').hidden=items.length>0;
+  $('list').hidden=!items.length;
+  $('list').replaceChildren();
+  ranked(items,newest).forEach((app,index)=>{
+   const row=document.createElement('li'),details=document.createElement('div');
+   const link=element('a',app.name+' ↗');
+   link.href='/apps/'+encodeURIComponent(app.slug);
+   link.target='_blank';link.rel='noopener noreferrer';
+   details.append(link);
+   if(app.description)details.append(element('p',app.description));
+   if(app.author)details.append(element('small','By '+app.author));
+   const voted=votes.has(app.slug);
+   const button=document.createElement('button');
+   button.setAttribute('aria-label',(voted?'Remove vote for ':'Upvote ')+app.name+', '+app.votes+' votes');
+   button.setAttribute('aria-pressed',String(voted));
+   button.append(element('span',voted?'✓':'▲'),element('span',app.votes));
+   button.onclick=()=>request('Upvote',{slug:app.slug,remove:voted});
+   row.append(element('span',index+1),button,details);
+   $('list').append(row);
+  });
+ }
+ function toggle(show){
+  $('entry').hidden=!show;
+  $('submit').setAttribute('aria-expanded',String(show));
+  if(show)$('slug').focus();
+ }
+ async function request(method,args={}){
+  if(busy)return;
+  busy=true;
+  const status=$('status');
+  status.textContent=method==='Showcase'?'Loading…':'Waiting for Micro…';
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+   const result=await window.mu.service('apps',method,args);
+   if(!result.week)throw Error('Showcase is unavailable on this server.');
+   if(week!==result.week)votes.clear();
+   week=result.week;
+   items=result.items||[];
+   if(method==='Submit'){toggle(false);$('slug').value=''}
+   if(method==='Upvote'){
+    if(args.remove)votes.delete(args.slug);else votes.add(args.slug);
+   }
+   render();
+   status.textContent=method==='Submit'?'Your app is in this week’s showcase.':method==='Upvote'?(args.remove?'Vote removed.':'Upvoted.'):'';
+  }catch(err){
+   status.textContent=err.message||'Unable to reach Showcase. Please try again.';
+  }finally{
+   busy=false;
+   document.querySelectorAll('button').forEach(b=>b.disabled=false);
+  }
+ }
+ if(!window.mu?.service){
+  $('status').textContent='Open Showcase on Micro to browse, submit and vote.';
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ }else{
+  $('submit').onclick=()=>toggle($('entry').hidden);
+  $('entry').onsubmit=e=>{
+   e.preventDefault();
+   try{request('Submit',{slug:appSlug($('slug').value,location.origin)})}
+   catch(err){$('status').textContent=err.message}
+  };
+  $('new').onclick=()=>{newest=true;render()};
+  $('top').onclick=()=>{newest=false;render()};
+  $('refresh').onclick=()=>request('Showcase');
+  request('Showcase');
+ }
+}
