@@ -1,6 +1,6 @@
-# Notes
+# Notebook
 
-Write and organise personal notes.
+Write and organise personal notes. Notebook stores its own entries separately from the Notes service. The original `notes` slug keeps existing links and saved entries working.
 
 Maintained from the existing Mu example. Edit `source.html`, then run
 `python3 scripts/build.py notes`.

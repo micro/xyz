@@ -76,16 +76,16 @@
   },
   {
     "slug": "notes",
-    "name": "Notes",
-    "description": "Write personal notes, summarise a note or find action items with Micro.",
+    "name": "Notebook",
+    "description": "Collect personal notes in one place. Ask Micro for summaries and action items.",
     "tags": "notes,writing,everyday",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"34\" fill=\"white\">✎</text></svg>",
     "path": "apps/notes/index.html",
     "requires_mu": false,
     "requirements": "Personal notes use Mu storage when available, or browser storage when hosted independently. Optional AI suggestions use credits and send the current note text to the model with approval.",
-    "package": "packages/notes-4f6d8c510bf41d0c.json",
-    "sha256": "4f6d8c510bf41d0c50ee76f57a3c3a72b6fde43450f24ff5780d2ed80105aec8",
-    "version": "4f6d8c510bf4"
+    "package": "packages/notes-04385fe302da59ec.json",
+    "sha256": "04385fe302da59ecfd6e515d244b26c392504142ec87273fd8bf187a08809094",
+    "version": "04385fe302da"
   },
   {
     "slug": "pattern-play",
