@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const tick=vm.runInNewContext(fs.readFileSync(__dirname+'/app.js','utf8')+';tick');
+const s={end:9000,sessions:0,mode:0};
+assert(!tick(s,7001));
+assert.equal(s.left,2);
+assert(tick(s,10000));
+assert(!tick(s,12000));
+assert.equal(s.sessions,1);
+s.mode=1;s.end=15000;
+assert(tick(s,15000));
+assert.equal(s.sessions,1);

@@ -49,6 +49,44 @@
     "version": "57ccd6bd3e1d"
   },
   {
+    "slug": "focus-queue",
+    "name": "Focus Queue",
+    "description": "Pick a task, run a focus session and take a short break. Track completed sessions and tasks.",
+    "tags": "productivity,planning,everyday,focus-queue",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#ae5034\"/><path d=\"M26 10H38M32 11V16M32 24V35L39 39M32 17A18 18 0 1 0 32.01 17\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/focus-queue/index.html",
+    "requires_mu": false,
+    "package": "packages/focus-queue-56300a1369c23d23.json",
+    "sha256": "56300a1369c23d2365aca09b05177f53adfb9243a1bd2db7238e1d39d97d96d1",
+    "version": "56300a1369c2"
+  },
+  {
+    "slug": "inbox-zero",
+    "name": "Inbox Zero",
+    "description": "Work through unread Micro mail one message at a time. Skip for later, reply or mark it read.",
+    "tags": "productivity,mail,email,inbox",
+    "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#185f58'/><path d='M12 20h40v26H12zM12 20l20 15 20-15' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='48' cy='44' r='12' fill='#c9f39d'/><path d='M42 44l4 4 8-9' stroke='#185f58' stroke-width='3' fill='none'/></svg>",
+    "path": "apps/inbox-zero/index.html",
+    "requires_mu": true,
+    "requirements": "Requires sign-in and permission to preview unread Micro mail. Each mark-read action needs approval.",
+    "package": "packages/inbox-zero-7fd2a1873c10ed80.json",
+    "sha256": "7fd2a1873c10ed8096e27be8621d53ee445558fa5af38ab7a7c5554059f0b028",
+    "version": "7fd2a1873c10"
+  },
+  {
+    "slug": "kanban",
+    "name": "Kanban",
+    "description": "Organise projects on personal boards. Move cards between lists, set priorities and due dates, and tick off subtasks.",
+    "tags": "productivity,planning,tasks,projects,boards",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#4941bc\"/><path d=\"M14 16h9v31h-9zM28 16h9v20h-9zM42 16h9v26h-9z\" fill=\"white\"/></svg>",
+    "path": "apps/kanban/index.html",
+    "requires_mu": false,
+    "requirements": "Personal boards save to your Micro account when signed in or to browser storage when hosted independently.",
+    "package": "packages/kanban-4f983d97e5ca5680.json",
+    "sha256": "4f983d97e5ca568099158e9f5640dedf94985c7335b2a38e554cded9c446c101",
+    "version": "4f983d97e5ca"
+  },
+  {
     "slug": "learning-companion",
     "name": "Learning Companion",
     "description": "Practise numbers, words and stories. Ask for a hint or a new challenge with a grown-up.",
@@ -246,6 +284,18 @@
     "package": "packages/weather-explorer-222c3bf3777524ed.json",
     "sha256": "222c3bf3777524ed67e77719eff52ac6c660060fa32fa72e3fd20c942903e895",
     "version": "222c3bf37775"
+  },
+  {
+    "slug": "whiteboard",
+    "name": "Whiteboard",
+    "description": "Sketch ideas, connect them with arrows and arrange sticky notes on a zoomable canvas.",
+    "tags": "productivity,planning,everyday,whiteboard",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#187564\"/><path d=\"M14 16H50V39H14ZM32 40V52M22 52H42M20 32L27 24L35 30L42 22\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/whiteboard/index.html",
+    "requires_mu": false,
+    "package": "packages/whiteboard-be3d00ba1a77f7c2.json",
+    "sha256": "be3d00ba1a77f7c205731ed8a815e55bccf945754a19881c316b7ca358f49fa8",
+    "version": "be3d00ba1a77"
   },
   {
     "slug": "wiki-explorer",
