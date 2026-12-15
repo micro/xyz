@@ -69,9 +69,9 @@
     "path": "apps/inbox-zero/index.html",
     "requires_mu": true,
     "requirements": "Requires sign-in and permission to preview unread Micro mail. Each mark-read action needs approval.",
-    "package": "packages/inbox-zero-94a848c471aa8604.json",
-    "sha256": "94a848c471aa8604fe123694307302602f3e0415b8f47c3e0e5dd68989114825",
-    "version": "94a848c471aa"
+    "package": "packages/inbox-zero-7fd2a1873c10ed80.json",
+    "sha256": "7fd2a1873c10ed8096e27be8621d53ee445558fa5af38ab7a7c5554059f0b028",
+    "version": "7fd2a1873c10"
   },
   {
     "slug": "kanban",

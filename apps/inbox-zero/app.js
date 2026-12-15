@@ -3,11 +3,11 @@ function messageLink(id){
 }
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);
- const mail=window.mu?.inbox;
+ const mu=window.mu;
  let item=null,next='',busy=false;
  function show(page){
   item=page.message;
-  next=page.next;
+  next=page.next||'';
   $('count').textContent=page.count+' unread';
   $('open').hidden=!!item;
   $('open').textContent='Check again';
@@ -26,8 +26,8 @@ if(typeof document!=='undefined'){
   buttons.forEach(b=>b.disabled=true);
   $('status').textContent='Waiting for Micro…';
   try{
-   if(mark){await mail.markRead(item.id);show({count:"…"});$("subject").textContent="Marked read";$("sender").textContent="Check again to continue."}
-   const page=await mail.unread(next);
+   if(mark){await mu.service('mail','MarkRead',{ids:[item.id]});show({count:"…"});$("subject").textContent="Marked read";$("sender").textContent="Check again to continue."}
+   const page=await mu.service('mail','Unread',{id:next});
    show(page);
    $('status').textContent=mark?'Marked read.':'';
   }catch(error){
@@ -37,7 +37,7 @@ if(typeof document!=='undefined'){
    buttons.forEach(b=>b.disabled=false);
   }
  }
- if(!mail){
+ if(!mu?.service){
   $('compose').hidden=$('open').hidden=true;
   $('subject').textContent='Open in Micro';
   $('sender').textContent='Inbox Zero needs a signed-in Micro workspace with mail access enabled.';
