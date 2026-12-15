@@ -19,11 +19,12 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
+| Inbox Zero | Review unread Micro mail one message at a time | Yes |
 | Kanban | Personal boards with draggable cards, priorities, due dates and checklists | No |
 | Whiteboard | Sketch, arrange sticky notes and export a PNG | No |
 | Focus Queue | Time focus sessions and breaks alongside a task queue | No |
 | Shopping List | Multiple personal lists, school/trip templates, check and clear | No |
-| Notes | Write and organise personal notes | No; uses Mu storage when available |
+| Notebook | Write and organise personal notes | No; uses Mu storage when available |
 | Video Playlists | Save video lists, search, watch and listen | Search/playback require Mu |
 | Learning Companion | Age-adjusted arithmetic, visual number bonds, words and story prompts | Only for optional online questions |
 | Ping Pong | Play against the computer | No |
@@ -54,7 +55,7 @@ A public app link does not share personal data. Anonymous Mu persistence is not
 guaranteed. Clear/remove/start-again controls live in the relevant app.
 Arabic practice and short quiz rounds remain session-only.
 
-Meal Planner can ask Micro for meal and ingredient suggestions. Review the plan before saving. It does not read Shopping List data. Notes offers summaries and action items for the current note. Learning Companion uses the separate child-focused learning model for hints and practice with a grown-up. These optional features require Mu and may use credits.
+Meal Planner can ask Micro for meal and ingredient suggestions. Review the plan before saving. It does not read Shopping List data. Notebook offers summaries and action items for the current note. Learning Companion uses the separate child-focused learning model for hints and practice with a grown-up. These optional features require Mu and may use credits.
 Installing these catalogue packages creates new private apps; it does not migrate
 data from differently named apps or automatically update existing installations.
 

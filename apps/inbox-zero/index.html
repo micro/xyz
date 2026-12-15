@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox Zero</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:#20332f;font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(10px,3vw,28px)}
+nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:14px}
+a{color:#165d54;font-weight:600;text-underline-offset:4px}
+section{background:white;border:1px solid #e0e3dd;border-radius:18px;padding:clamp(16px,4vw,30px);overflow-wrap:anywhere}
+h2{font-size:clamp(21px,4vw,28px);line-height:1.25;margin:0 0 12px}
+p{color:#53665f;margin:6px 0 18px}
+button{padding:11px 16px;border:1px solid #d8e0dc;border-radius:12px;font:inherit;font-weight:600;background:white;color:#1c544a;cursor:pointer}
+#open,#mark{background:#165d54;color:white;border-color:#165d54}
+button:disabled{opacity:.55}
+button:hover{box-shadow:0 2px 5px #173f3522}
+#count{background:#e0f1e9;color:#155749;padding:5px 12px;border-radius:20px;font-size:14px}
+#body{white-space:pre-wrap;margin-top:18px;border-top:1px solid #e0e3dd;padding-top:18px}
+#status{font-size:14px;text-align:center}
+</style></head><body>
+<main>
+<nav><strong id="count">Micro Mail</strong><a id="compose" href="/mail?compose=true" target="_blank" rel="noopener noreferrer">Compose ↗</a></nav>
+<section>
+<h2 id="subject">Clear your inbox</h2>
+<p id="sender">Review one unread message at a time. Skipping keeps it unread.</p>
+<footer>
+<button id="open">Review mail</button>
+<button hidden id="mark">Mark read &amp; next</button>
+<button hidden id="skip">Skip</button>
+<a hidden id="reply" target="_blank" rel="noopener noreferrer">Open &amp; reply ↗</a>
+</footer>
+<div id="body" hidden></div>
+</section>
+<p id="status" role="status"></p>
+</main><script>
+function messageLink(id){
+ return '/mail?id='+encodeURIComponent(id);
+}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);
+ const mail=window.mu?.inbox;
+ let item=null,next='',busy=false;
+ function show(page){
+  item=page.message;
+  next=page.next;
+  $('count').textContent=page.count+' unread';
+  $('open').hidden=!!item;
+  $('open').textContent='Check again';
+  $('mark').hidden=$('reply').hidden=$('body').hidden=!item;
+  $('skip').hidden=!next;
+  $('subject').textContent=item?(item.subject||'No subject'):'All caught up';
+  $('sender').textContent=item?item.from+' · '+new Date(item.created).toLocaleString():'No unread messages in your Micro inbox.';
+  $('body').textContent=item?.body||'';
+  if(item)$('reply').href=messageLink(item.id);
+  else $('reply').removeAttribute('href');
+ }
+ async function review(mark=false){
+  if(busy)return;
+  busy=true;
+  const buttons=document.querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  $('status').textContent='Waiting for Micro…';
+  try{
+   if(mark){await mail.markRead(item.id);show({count:"…"});$("subject").textContent="Marked read";$("sender").textContent="Check again to continue."}
+   const page=await mail.unread(next);
+   show(page);
+   $('status').textContent=mark?'Marked read.':'';
+  }catch(error){
+   $('status').textContent=String(error.message||'Unable to connect to Micro. Please try again.');
+  }finally{
+   busy=false;
+   buttons.forEach(b=>b.disabled=false);
+  }
+ }
+ if(!mail){
+  $('compose').hidden=$('open').hidden=true;
+  $('subject').textContent='Open in Micro';
+  $('sender').textContent='Inbox Zero needs a signed-in Micro workspace with mail access enabled.';
+ }else{
+  $('open').onclick=$('skip').onclick=()=>review();
+  $('mark').onclick=()=>review(true);
+ }
+}
+
+</script></body></html>
