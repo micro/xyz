@@ -243,9 +243,9 @@
     "path": "apps/showcase/index.html",
     "requires_mu": true,
     "requirements": "Uses the Micro Apps service. Browse without an account. Sign in to submit or vote.",
-    "package": "packages/showcase-6f1ebbf180eb2813.json",
-    "sha256": "6f1ebbf180eb2813a291b0ce0f28e2ae618653d4f77a5a41772c6996c1c21b6e",
-    "version": "6f1ebbf180eb"
+    "package": "packages/showcase-10e37d8d4b5f67fe.json",
+    "sha256": "10e37d8d4b5f67feaabd4c2531aa4da2ec7d20a207801cc94d17398167afae09",
+    "version": "10e37d8d4b5f"
   },
   {
     "slug": "space-explorer",

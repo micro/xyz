@@ -4,10 +4,11 @@ function appSlug(value,origin){
  if(valid.test(name))return name;
  try{
   const url=new URL(name,origin);
+  if(/^https:\/\//i.test(name)&&url.origin!==origin&&!url.username&&!url.password&&!url.port&&url.hostname.includes('.')&&!/^[0-9.]+$/.test(url.hostname))return url.href;
   const slug=url.pathname.match(/^\/apps\/([^/]+)\/?$/)?.[1];
   if(url.origin===origin&&slug&&valid.test(slug))return slug;
  }catch{}
- throw Error('Use a public app link from this server or its slug.');
+ throw Error('Enter a Micro app slug or a public HTTPS link.');
 }
 function ranked(items,newest){
  return [...items].sort((a,b)=>(newest?0:b.votes-a.votes)||b.submitted-a.submitted||a.slug.localeCompare(b.slug));
@@ -30,10 +31,12 @@ if(typeof document!=='undefined'){
   ranked(items,newest).forEach((app,index)=>{
    const row=document.createElement('li'),details=document.createElement('div');
    const link=element('a',app.name+' ↗');
-   link.href='/apps/'+encodeURIComponent(app.slug);
+   const external=app.slug.startsWith('https://');
+   link.href=external?app.slug:'/apps/'+encodeURIComponent(app.slug);
    link.target='_blank';link.rel='noopener noreferrer';
    details.append(link);
-   if(app.description)details.append(element('p',app.description));
+   if(external)details.append(element('small','External · '+new URL(app.slug).hostname));
+   else if(app.description)details.append(element('p',app.description));
    if(app.author)details.append(element('small','By '+app.author));
    const voted=votes.has(app.slug);
    const button=document.createElement('button');
@@ -48,12 +51,12 @@ if(typeof document!=='undefined'){
  function toggle(show){
   $('entry').hidden=!show;
   $('submit').setAttribute('aria-expanded',String(show));
-  if(show)$('slug').focus();
+  $('feedback').textContent='';if(show)$('slug').focus();
  }
  async function request(method,args={}){
   if(busy)return;
   busy=true;
-  const status=$('status');
+  const status=method==='Submit'?$('feedback'):$('status');
   status.textContent=method==='Showcase'?'Loading…':'Waiting for Micro…';
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
@@ -67,7 +70,7 @@ if(typeof document!=='undefined'){
     if(args.remove)votes.delete(args.slug);else votes.add(args.slug);
    }
    render();
-   status.textContent=method==='Submit'?'Your app is in this week’s showcase.':method==='Upvote'?(args.remove?'Vote removed.':'Upvoted.'):'';
+   $('status').textContent=method==='Submit'?'Your app is in this week’s showcase.':method==='Upvote'?(args.remove?'Vote removed.':'Upvoted.'):'';
   }catch(err){
    status.textContent=err.message||'Unable to reach Showcase. Please try again.';
   }finally{
@@ -83,7 +86,7 @@ if(typeof document!=='undefined'){
   $('entry').onsubmit=e=>{
    e.preventDefault();
    try{request('Submit',{slug:appSlug($('slug').value,location.origin)})}
-   catch(err){$('status').textContent=err.message}
+   catch(err){$('feedback').textContent=err.message}
   };
   $('new').onclick=()=>{newest=true;render()};
   $('top').onclick=()=>{newest=false;render()};
