@@ -1543,14 +1543,17 @@
   {
     "slug": "unix-time",
     "name": "Unix Time",
-    "description": "Convert between a timestamp in seconds and a UTC date.",
+    "description": "See the live Unix timestamp and convert between seconds and UTC dates.",
     "tags": "utilities,time",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/unix-time/index.html",
     "requires_mu": false,
-    "package": "packages/unix-time-69d1dad9649a0a25.json",
-    "sha256": "69d1dad9649a0a25df545b5665b69ebfb112994a21e9ddf02f5f9a2bb599da64",
-    "version": "69d1dad9649a"
+    "package": "packages/unix-time-576fb4771eea5275.json",
+    "sha256": "576fb4771eea52759e7b4e762598a40a719ff4b21d9f3a89b3dffe4a81fd6f81",
+    "version": "576fb4771eea",
+    "prior_fingerprints": [
+      "40a3c1d7fffa4d9d464762fbfc440e1644348238ed53d02e7253e31a4ff3e942"
+    ]
   },
   {
     "slug": "url-encoder",
