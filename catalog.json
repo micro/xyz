@@ -45,9 +45,9 @@
     "path": "apps/community/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/community-1705575ed2366e36.json",
-    "sha256": "1705575ed2366e363197dad6d9df870f9e77c9d02cacd6132cab9d06a79fd323",
-    "version": "1705575ed236"
+    "package": "packages/community-e2c1c40093854102.json",
+    "sha256": "e2c1c400938541024d83bbc2118c44bef96e55039421f7ce1bf029b7abee7175",
+    "version": "e2c1c4009385"
   },
   {
     "slug": "creators",
@@ -58,9 +58,9 @@
     "path": "apps/creators/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/creators-2b12fd8f16ffa218.json",
-    "sha256": "2b12fd8f16ffa218018218f6b02c5a42b138eabf523667b5a51397c443b4a451",
-    "version": "2b12fd8f16ff"
+    "package": "packages/creators-758dce01dec9a141.json",
+    "sha256": "758dce01dec9a1417045147a364356af22418ee55ef0920e5663dd6173166143",
+    "version": "758dce01dec9"
   },
   {
     "slug": "fact-cards",
@@ -83,9 +83,9 @@
     "path": "apps/feedback/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/feedback-3546f75be2cae37e.json",
-    "sha256": "3546f75be2cae37e0402ea7e1c913be4b9f6847c7cd99d5857c9d7a0b4a7b692",
-    "version": "3546f75be2ca"
+    "package": "packages/feedback-c0dea967305307cd.json",
+    "sha256": "c0dea967305307cd0d664264b149ec8f93a0aea536341849713d8bd0d87173c0",
+    "version": "c0dea9673053"
   },
   {
     "slug": "focus-queue",
@@ -134,9 +134,9 @@
     "path": "apps/leaderboard/index.html",
     "requires_mu": true,
     "requirements": "Uses the Mu Apps service. No Showcase installation required.",
-    "package": "packages/leaderboard-c095d1257db3d364.json",
-    "sha256": "c095d1257db3d364e666fcf3aa109d42a92bd4d1dd9930a5776b5d15f919b4c9",
-    "version": "c095d1257db3"
+    "package": "packages/leaderboard-8d6092bd073e8034.json",
+    "sha256": "8d6092bd073e80341654293dcc847a2044ce455dcacea41056de4be59e67c370",
+    "version": "8d6092bd073e"
   },
   {
     "slug": "learning-companion",
@@ -259,9 +259,9 @@
     "path": "apps/requests/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/requests-6deeca57a4a84418.json",
-    "sha256": "6deeca57a4a8441869804ceb733037bf7d1adc269f75919ab2718825dab05353",
-    "version": "6deeca57a4a8"
+    "package": "packages/requests-a3d6fa3102add204.json",
+    "sha256": "a3d6fa3102add204a3df4319679c7716e6b12c56b5b8915853d1d8da32a1659e",
+    "version": "a3d6fa3102ad"
   },
   {
     "slug": "saturn-rings",

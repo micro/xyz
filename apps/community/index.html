@@ -72,9 +72,9 @@ async function remember(record){
  try{await mu.store.set('author',owner)}catch{}
 }
 function mine(r){return owner&&owner===r.owner}
-function remove(parent,collection,r,after){
+function remove(parent,collection,r,after,schedule=run){
  if(!mine(r))return;
- button('Delete',parent,()=>run(async()=>{
+ button('Delete',parent,()=>schedule(async()=>{
   if(!confirm('Delete your entry? Replies are separate public records.')){$('status').textContent='';return}
   await db.del(collection,r.id); await after();
  }));
@@ -87,7 +87,19 @@ function discussion(card,r){
  const label=element('label','Public reply · includes your account ID',f);
  const input=element('textarea','',label);
  input.rows=2; input.required=true; input.maxLength=600;
- element('button','Reply',f);
+ const submit=element('button','Reply',f);
+ const status=element('p','',d);
+ status.setAttribute('role','status');
+ // Serialize reads and writes within this discussion only.
+ let pending=Promise.resolve();
+ function enqueue(fn){
+  pending=pending.then(async()=>{
+   status.textContent='Working…';
+   try{await fn();status.textContent=''}
+   catch(e){status.textContent=e.message||'Unable to connect. Try again.'}
+  });
+  return pending;
+ }
  async function read(){
   const replies=await db.list('replies',{scope:'public',where:{post:r.id},limit:100});
   thread.replaceChildren();
@@ -96,16 +108,21 @@ function discussion(card,r){
    const box=element('aside','',thread);
    element('small',author(a)+(a.owner===r.owner?' · original poster':''),box);
    element('p',a.data.text,box);
-   remove(box,'replies',a,read);
+   remove(box,'replies',a,read,enqueue);
   }
-  $('status').textContent='';
  }
- d.ontoggle=()=>{if(d.open)run(read)};
- f.onsubmit=e=>{e.preventDefault();run(async()=>{
-  const text=input.value.trim(); if(!text)throw Error('Write a reply first.');
-  const record=await db.create('replies',{post:r.id,text},{public:true});
-  input.value=''; await remember(record); await read();
- })};
+ d.ontoggle=()=>{if(d.open)enqueue(read)};
+ f.onsubmit=e=>{
+  e.preventDefault();
+  if(submit.disabled)return;
+  const text=input.value.trim();
+  if(!text){status.textContent='Write a reply first.';return}
+  submit.disabled=input.disabled=true;
+  enqueue(async()=>{
+   const record=await db.create('replies',{post:r.id,text},{public:true});
+   input.value=''; await remember(record); await read();
+  }).finally(()=>{submit.disabled=input.disabled=false});
+ };
 }
 function author(r){return (mine(r)?'You':'Member '+String(r.owner).slice(0,8))+' · '+new Date(r.created).toLocaleDateString()}
 function render(){
