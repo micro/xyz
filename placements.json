@@ -1,0 +1,9 @@
+{
+  "home": ["shopping-list", "meal-planner", "learning-companion", "quiet-time"],
+  "kids-feature": ["pattern-play"],
+  "studio-board": ["showcase"],
+  "featured": [
+    "binary-stars", "colour-club", "kanban", "meal-planner", "pattern-play",
+    "pendulum-lab", "ping-pong", "saturn-rings", "whiteboard", "world-explorer"
+  ]
+}

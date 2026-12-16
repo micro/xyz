@@ -1,0 +1,8 @@
+{
+  "slug": "grid-calculator",
+  "name": "Grid Calculator",
+  "description": "Calculate responsive column widths, gutters and margins.",
+  "tags": "utilities,design",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
+  "requires_mu": false
+}

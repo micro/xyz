@@ -1,0 +1,8 @@
+{
+  "slug": "aspect-ratio",
+  "name": "Aspect Ratio",
+  "description": "Calculate the matching height for a resized image.",
+  "tags": "utilities,measure",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
+  "requires_mu": false
+}

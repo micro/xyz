@@ -1,0 +1,93 @@
+<!doctype html><html lang="en" data-mu-theme="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UUID Maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1a292a;font:16px/1.55 system-ui,sans-serif;--a:#185666;--t:color-mix(in srgb,var(--a) 9%,white)}
+main{max-width:760px;padding:clamp(16px,5vw,44px) 16px;margin:auto}header{display:flex;align-items:center;gap:14px;margin-bottom:26px}header svg{width:56px;flex:none}small{font-size:12px;color:var(--a);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(26px,5vw,39px);letter-spacing:-.046em;line-height:1.1;margin:4px 0}p{margin:6px 0 18px;color:#52605e}section{background:white;border:1px solid #dce2df;border-radius:22px;padding:clamp(15px,4vw,30px);box-shadow:0 5px 20px #152a2906}
+#fields{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}label{font-size:14px;font-weight:600;display:block;min-width:0}input,textarea,select,button{border:1px solid #c9d4cf;border-radius:10px;font:inherit;font-size:16px;padding:10px 12px;color:inherit;background:#fff;max-width:100%;min-height:46px}input,textarea,select{display:block;width:100%;font-weight:400;margin-top:5px;background:#fafbf9}textarea{min-height:128px;resize:vertical}input[type=file]{padding:22px 12px;border:2px dashed var(--a);background:var(--t)}input[type=color]{height:56px;padding:4px}button,::file-selector-button{cursor:pointer;font-weight:600;color:var(--a);background:var(--t);border:none}::file-selector-button{padding:8px;margin-right:10px;background:white;border-radius:8px}
+button:first-child,#save{background:var(--a);color:white}button:hover{filter:brightness(.94)}button:disabled{opacity:.5}#buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}#buttons:empty{margin:0}
+#view{margin-top:20px;overflow:auto}canvas,video,audio{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:8px;touch-action:none}canvas{background:#f1f3f0}pre{font:500 16px/1.6 ui-monospace,monospace;white-space:pre-wrap;background:var(--t);border-radius:14px;padding:18px;margin:12px 0;overflow-wrap:anywhere;max-height:55vh;overflow:auto}pre:empty,#view:empty{display:none}#msg{color:#8f321d;overflow-wrap:anywhere;margin-top:10px}footer{font-size:13px;color:#566562;padding:16px 6px}table{border-collapse:collapse}td,th{border:1px solid #dbe1de;padding:6px}button:focus-visible,input:focus-visible{outline:3px solid #eea93c;outline-offset:2px}
+</style></head><body><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#185666"/><path d="M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="58" r="2" fill="#ffd696"/></svg><div><small>Data</small><h1>UUID Maker</h1></div></header><section><p>Generate random version 4 identifiers for test data.</p><div id="fields"></div><div id="buttons"></div><div id="view"></div><pre id="out"></pre><div id="msg" role="status"></div><button hidden id="save">Save</button></section><footer>Runs in this browser. Your input stays on this device.</footer></main>
+<script>
+'use strict'
+const n=9, $=id=>document.getElementById(id), box=$('view'),out=$('out'),msg=$('msg'),save=$('save')
+function el(tag,parent,text=''){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+function field(label,value='',type='text',options=[]){
+ const row=el('label',$('fields'),label),x=el(type==='area'?'textarea':type==='select'?'select':'input',row)
+ if(x.tagName==='INPUT')x.type=type
+ for(const item of options)el('option',x,item)
+ if(type!=='file')x.value=value
+ if(['area','file'].includes(type))row.style.gridColumn='1/-1'
+ return x
+}
+function num(label,value){const f=field(label,value,'number');f.step='any';return f}
+function read(f,min=0,max=1e9){const v=f.valueAsNumber;if(!Number.isFinite(v)||v<min||v>max)throw Error('Check '+f.parentNode.firstChild.textContent);return v}
+function safe(fn){return async e=>{msg.textContent='';try{await fn(e)}catch(err){save.hidden=true;out.textContent='';msg.textContent=err.message||'Check your input.'}}}
+function btn(label,fn){const b=el('button',$('buttons'),label);b.onclick=safe(fn);return b}
+function show(value){out.textContent=String(value)}
+function ready(blob,name){
+ if(!blob)throw Error('Could not create file.')
+ save.hidden=false;save.textContent='Save '+name
+ save.onclick=safe(async()=>{
+  if(window.mu?.saveFile){if(!await mu.saveFile(name,blob))msg.textContent='Save cancelled.';return}
+  if(window.mu)throw Error('Update Mu to enable file downloads.')
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ })
+}
+function textFile(s,ext='txt'){show(s);ready(new Blob([s],{type:'text/plain;charset=utf-8'}),'uuid-maker.'+ext)}
+const round=x=>Number(x.toFixed(5)),pad=x=>String(x).padStart(2,'0')
+function live(fn){const update=safe(fn);$('fields').oninput=update;update()}
+function canvas(w,h){if(w<1||h<1||w*h>18000000||w>12000||h>12000)throw Error('Choose dimensions under 18 megapixels and 12,000 per side.');box.replaceChildren();const c=el('canvas',box);c.width=w;c.height=h;return c.getContext('2d')}
+function png(g){g.canvas.toBlob(b=>ready(b,'uuid-maker.png'))}
+$('fields').addEventListener('input',()=>{save.hidden=true},true);
+function csv(s){
+ let rows=[],row=[],value='',quote=false
+ for(let i=0;i<s.length;i++){
+ const ch=s[i]
+ if(ch==='"'){if(quote&&s[i+1]==='"'){value+='"';i++}else quote=!quote}
+ else if(!quote&&[',','\n','\r'].includes(ch)){
+ row.push(value);value=''
+ if(ch!==','){rows.push(row);row=[];if(ch==='\r'&&s[i+1]==='\n')i++}
+ }else value+=ch
+ }
+ if(quote)throw Error('Missing closing quote.')
+ if(row.length||value.length)rows.push([...row,value])
+ return rows
+}
+const t='name,score\nAva,8\nNoah,12'
+const file=[0,3,4,5].includes(n)?field('Optional input file','','file'):null
+const a=n===9?num('Quantity',5):field('Input',['{"name":"Micro","ready":true}','Hello world!','Hello world!',t,'[{"name":"Ava","score":8}]',t,'<a href="example">Link</a>','255','Café ☀'][n],'area')
+const mode=[0,1,2,5,7].includes(n)?n===5?field('Filter rows'):n===7?field('Input base','10','select',['2','8','10','16']):field('Mode',n===0?'Indent':'Encode','select',n===0?['Indent','Compact']:['Encode','Decode']):null
+if(file)file.onchange=safe(async()=>{if(file.files[0].size>2e6)throw Error('Choose a file under 2 MB.');a.value=await file.files[0].text();a.dispatchEvent(new Event('input'))})
+function render(){
+ let s=a.value,result,ext='txt'
+ switch(n){
+ case 0:result=JSON.stringify(JSON.parse(s),null,mode.selectedIndex?0:2);ext='json';break
+ case 1:result=mode.selectedIndex?decodeURIComponent(s):encodeURIComponent(s);break
+ case 2:result=mode.selectedIndex?new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),v=>v.charCodeAt(0))):btoa(Array.from(new TextEncoder().encode(s),v=>String.fromCharCode(v)).join(''));break
+ case 3:{const [keys,...data]=csv(s)
+ if(!keys||new Set(keys).size!==keys.length||keys.includes('')||data.some(row=>row.length!==keys.length))throw Error('Use unique column names and the same number of fields in each row.')
+ result=JSON.stringify(data.map(row=>Object.fromEntries(keys.map((k,i)=>[k,row[i]]))),null,2);ext='json';break}
+ case 4:{const rows=JSON.parse(s)
+ if(!Array.isArray(rows)||!rows.length||rows.some(x=>!x||Array.isArray(x)||typeof x!=='object'||Object.values(x).some(y=>y!==null&&typeof y==='object')))throw Error('Enter a list of flat objects.')
+ const keys=[...new Set(rows.flatMap(Object.keys))]
+ function quote(x){let v=String(x??'');if(typeof x==='string'&&/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
+ result=[keys,...rows.map(r=>keys.map(k=>Object.hasOwn(r,k)?r[k]:''))].map(row=>row.map(quote).join(',')).join('\r\n');ext='csv';break}
+ case 5:{box.replaceChildren();const table=el('table',box)
+ const rows=csv(s).filter((r,i)=>!i||r.join(' ').toLowerCase().includes(mode.value.toLowerCase()))
+ rows.slice(0,201).forEach((r,i)=>{const line=el('tr',table);for(const cell of r)el(i?'td':'th',line,cell)})
+ show(Math.max(0,rows.length-1)+' rows · showing up to 200');return}
+ case 6:result=s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');break
+ case 7:{s=s.trim()
+ const base=Number(mode.value)
+ if(!s||!Array.from(s).every(c=>/[a-f0-9]/i.test(c)&&parseInt(c,16)<base))throw Error('Invalid digits for base '+base)
+ const val=BigInt(({2:'0b',8:'0o',10:'',16:'0x'})[base]+s)
+ result=[2,8,10,16].map(b=>'Base '+b+'   '+val.toString(b)).join('\n');break}
+ case 8:result=Array.from(s,c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')+'   '+c).join('\n');break
+ case 9:result=Array.from({length:read(a,1,1000)},()=>crypto.randomUUID()).join('\n')
+ }
+ textFile(result,ext)
+}
+if(n===9)btn('Generate again',render)
+live(render)
+
+</script></body></html>
