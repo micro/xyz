@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator directory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#203931;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100%,760px);margin:auto;padding:clamp(14px,4vw,34px)}
+header{border-top:5px solid #684688;padding-top:18px}
+h1,h2,p{margin:0 0 .55rem}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;letter-spacing:-.045em}h2{font-size:1.18rem}
+small,label,#status{font-size:.88rem;color:#466057}label{display:block;font-weight:600;margin-bottom:10px}
+nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{margin:20px 0 10px}
+button,input,textarea{font:inherit;font-size:1rem;border:1px solid #c9d4cd;border-radius:10px;background:white;color:inherit;padding:9px 13px;max-width:100%}
+input,textarea{display:block;width:100%;margin-top:4px;font-weight:400}input[type=search]{flex:1;min-width:120px;margin:0}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#684688}button.primary{background:#684688;color:white}button:disabled{opacity:.55}
+article,#compose{background:white;border:1px solid #dce2da;border-radius:16px;margin:14px 0;padding:clamp(14px,3vw,22px)}
+article p{white-space:pre-wrap}a{color:#684688;font-weight:650}
+details{border-top:1px solid #e1e7e2;margin-top:14px;padding-top:12px}summary{cursor:pointer;font-weight:600}
+aside{border-left:3px solid #c2d4c7;padding-left:12px;margin:14px 0}strong{color:#684688}
+:focus-visible{outline:3px solid #ba7017;outline-offset:3px}
+</style>
+<main><header><h1>Creator directory</h1><p>Find collaborators by skill or project. Introduce yourself with an app you’ve worked on.</p></header>
+<nav><button id="add" class="primary" hidden></button><input type="search" aria-label="Search" placeholder="Search" id="search"><button id="refresh">Refresh</button></nav>
+<form id="compose" hidden>
+<label><span id="titleLabel"></span><input id="title" required maxlength="90"></label>
+<label id="appLabel">Public app slug or /apps/ path<input id="slug" maxlength="160" placeholder="/apps/my-app"></label>
+<label><span id="prompt"></span><textarea id="body" rows="4" maxlength="800" required></textarea></label>
+<p><small>Public on this server. Your account ID accompanies posts and replies. Keep private details out. Sign in to contribute.</small></p>
+<button class="primary">Publish</button> <button id="cancel" type="button">Cancel</button>
+</form>
+<p id="status" role="status"></p><section id="list" aria-label="Results"></section></main>
+<script>
+const config={"action": "Add a profile", "label": "Display name \u00b7 self-reported", "prompt": "What do you make and who would you like to meet?", "empty": "No profiles yet. Be the first to share your work.", "app": true, "accent": "#684688", "slug": "creators", "name": "Creator directory"};
+const $=id=>document.getElementById(id);
+const db=window.mu?.db, ranking=config.slug==='leaderboard';
+const connected=ranking?window.mu?.service:db;
+let rows=[],owner='',busy=false;
+function element(tag,text,parent){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ parent.append(el);
+ return el;
+}
+function button(label,parent,click){
+ const b=element('button',label,parent);
+ b.type='button'; b.onclick=click; return b;
+}
+function appPath(value){
+ const slug=String(value).trim().replace(/^\/apps\//,'');
+ if(!/^[a-z0-9][a-z0-9_-]*$/i.test(slug))throw Error('Enter an app slug from this server, such as my-app.');
+ return '/apps/'+slug;
+}
+function link(parent,slug,external=false){
+ if(!slug)return;
+ let url;
+ try{
+  if(external&&slug.startsWith('https://')){
+   const u=new URL(slug);
+   if(u.username||u.password)return;
+   url=u.href;
+  }else url=appPath(slug);
+ }catch{return}
+ const a=element('a',url.startsWith('/')?'Open '+url+' ↗':'Visit '+new URL(url).hostname+' ↗',parent);
+ a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+}
+async function run(fn){
+ if(busy)return;
+ busy=true; $('status').textContent='Working…';
+ try{await fn()}catch(e){$('status').textContent=e.message||'Unable to connect. Try again.'}
+ finally{busy=false}
+}
+async function remember(record){
+ owner=record.owner;
+ try{await mu.store.set('author',owner)}catch{}
+}
+function mine(r){return owner&&owner===r.owner}
+function remove(parent,collection,r,after){
+ if(!mine(r))return;
+ button('Delete',parent,()=>run(async()=>{
+  if(!confirm('Delete your entry? Replies are separate public records.')){$('status').textContent='';return}
+  await db.del(collection,r.id); await after();
+ }));
+}
+function discussion(card,r){
+ const d=element('details','',card);
+ element('summary','Discussion',d);
+ const thread=element('div','',d);
+ const f=element('form','',d);
+ const label=element('label','Public reply · includes your account ID',f);
+ const input=element('textarea','',label);
+ input.rows=2; input.required=true; input.maxLength=600;
+ element('button','Reply',f);
+ async function read(){
+  const replies=await db.list('replies',{scope:'public',where:{post:r.id},limit:100});
+  thread.replaceChildren();
+  if(!replies.length)element('p','No replies yet.',thread);
+  for(const a of replies.reverse()){
+   const box=element('aside','',thread);
+   element('small',author(a)+(a.owner===r.owner?' · original poster':''),box);
+   element('p',a.data.text,box);
+   remove(box,'replies',a,read);
+  }
+  $('status').textContent='';
+ }
+ d.ontoggle=()=>{if(d.open)run(read)};
+ f.onsubmit=e=>{e.preventDefault();run(async()=>{
+  const text=input.value.trim(); if(!text)throw Error('Write a reply first.');
+  const record=await db.create('replies',{post:r.id,text},{public:true});
+  input.value=''; await remember(record); await read();
+ })};
+}
+function author(r){return (mine(r)?'You':'Member '+String(r.owner).slice(0,8))+' · '+new Date(r.created).toLocaleDateString()}
+function render(){
+ $('list').replaceChildren();
+ const q=$('search').value.trim().toLowerCase();
+ let found=0;
+ rows.forEach((r,i)=>{
+  const data=ranking?r:r.data;
+  if(!data||!JSON.stringify(data).toLowerCase().includes(q))return;
+  found++;
+  const card=element('article','',$('list'));
+  if(ranking){
+   element('strong','#'+(i+1)+'  ·  '+r.votes+(r.votes===1?' vote':' votes'),card);
+   element('h2',r.name,card);
+   if(r.author)element('small','By '+r.author,card);
+   if(r.description)element('p',r.description,card);
+   link(card,r.slug,true);return;
+  }
+  element('small',author(r)+(data.closed?' · Closed':''),card);
+  element('h2',data.title,card);
+  element('p',data.body,card);
+  const line=element('div','',card);line.className='line';
+  link(line,data.slug);
+  if(mine(r)&&['feedback','requests'].includes(config.slug)){
+   button(data.closed?'Reopen':'Close',line,()=>run(async()=>{
+    await db.update('posts',r.id,{...data,closed:!data.closed},{public:true});await load();
+   }));
+  }
+  remove(line,'posts',r,load);
+  discussion(card,r);
+ });
+ $('status').textContent=found?found+' shown':q?'No matches.':config.empty;
+}
+async function load(){
+ if(ranking){
+  const result=await mu.service('apps','Showcase',{});
+  rows=(result.items||[]).slice().sort((a,b)=>b.votes-a.votes||b.submitted-a.submitted||a.slug.localeCompare(b.slug));
+ }else{
+  try{owner=await mu.store.get('author')||''}catch{}
+  rows=await db.list('posts',{scope:'public',limit:200});
+ }
+ render();
+}
+if(!connected){
+ $('status').textContent='Open '+config.name+' on a Mu server to use this app.';
+ $('refresh').disabled=$('search').disabled=true;
+}else{
+ $('search').oninput=render;
+ $('refresh').onclick=()=>run(load);
+ if(!ranking){
+  $('add').hidden=false; $('add').textContent=config.action;
+  $('titleLabel').textContent=config.label; $('prompt').textContent=config.prompt;
+  $('appLabel').hidden=!config.app; $('slug').required=!!config.app;
+  $('add').onclick=()=>{$('compose').hidden=false;$('title').focus()};
+  $('cancel').onclick=()=>{$('compose').hidden=true};
+  $('compose').onsubmit=e=>{e.preventDefault();run(async()=>{
+   const title=$('title').value.trim(),body=$('body').value.trim();
+   if(!title||!body)throw Error('Complete both fields.');
+   const slug=config.app?appPath($('slug').value).slice(6):'';
+   const record=await db.create('posts',{title,body,slug},{public:true});
+   $('compose').reset();$('compose').hidden=true;$('search').value='';
+   await remember(record);await load();
+  })};
+ }
+ run(load);
+}
+</script></html>

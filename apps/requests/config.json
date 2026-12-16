@@ -1,0 +1,8 @@
+{
+  "action": "Request an app",
+  "label": "What do you need?",
+  "prompt": "Who would use it and what should it do?",
+  "empty": "No open ideas yet. Describe a problem worth solving.",
+  "app": false,
+  "accent": "#754725"
+}

@@ -1,0 +1,8 @@
+{
+  "action": "Add a profile",
+  "label": "Display name · self-reported",
+  "prompt": "What do you make and who would you like to meet?",
+  "empty": "No profiles yet. Be the first to share your work.",
+  "app": true,
+  "accent": "#684688"
+}

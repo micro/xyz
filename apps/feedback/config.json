@@ -1,0 +1,8 @@
+{
+  "action": "Ask for feedback",
+  "label": "App name",
+  "prompt": "What should people try?",
+  "empty": "No tests yet. Share an app and one question.",
+  "app": true,
+  "accent": "#176355"
+}

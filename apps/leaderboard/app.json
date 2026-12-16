@@ -1,0 +1,9 @@
+{
+  "slug": "leaderboard",
+  "name": "Leaderboard",
+  "description": "This week’s Showcase entries ranked by votes. Ties favour newer submissions. Resets Monday at 00:00 UTC.",
+  "tags": "community,creators,leaderboard",
+  "requires_mu": true,
+  "requirements": "Uses the Mu Apps service. No Showcase installation required.",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#24556c\"/><path d=\"M12 48V32h12v16M26 48V14h12v34M40 48V24h12v24M10 49h44\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}

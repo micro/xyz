@@ -1,0 +1,8 @@
+{
+  "action": "Start a discussion",
+  "label": "Topic",
+  "prompt": "What’s on your mind?",
+  "empty": "No discussions yet. Introduce yourself or ask a question.",
+  "app": false,
+  "accent": "#345483"
+}

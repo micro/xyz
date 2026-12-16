@@ -162,3 +162,28 @@ selects an installed executable. The test checks every app at phone and desktop
 widths and exercises saving, reloads and the new activities. Wikipedia responses
 are stubbed for repeatability; it does not verify external providers or live Mu
 authorisation. Set `XYZ_SCREENSHOTS` to a temporary output directory for captures.
+
+## Creator apps
+
+Install any of these independently through Mu's catalogue. A self-hosted server
+doesn't need a community or a specific app slug to run Studio.
+
+| App | What you can do |
+| --- | --- |
+| Showcase | Submit a project and vote in the weekly round. |
+| Leaderboard | Follow this week's rankings using the Apps service, even without the Showcase app installed. |
+| Feedback | Link to a local app, ask a test question and close or reopen the request. |
+| Requests | Discuss public ideas and offer to help. Orders, payments and private customer briefs stay outside this board. |
+| Community | Start a topic and reply to other people. Refresh for new posts. |
+| Creator directory | Introduce yourself with a project and search for people with relevant skills. |
+
+Feedback, Requests, Community and Creator directory use separate `mu.db`
+namespaces. Posts and replies are public and include the posting account ID.
+Titles, profiles and links are self-reported. A link grants no access to a private
+app. Deleting a post does not erase other people's public replies. The boards
+show the latest 200 posts and up to 100 replies per discussion. Search filters
+the loaded records. Use the same installation to access the same conversations.
+
+The five apps built with `shared/creator.py` include their own configuration and
+ship as standalone HTML files. They need the Mu SDK at runtime. Rebuild with
+`python3 scripts/build.py feedback requests community creators leaderboard`.

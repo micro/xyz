@@ -37,6 +37,32 @@
     "version": "30b9a17c7319"
   },
   {
+    "slug": "community",
+    "name": "Community",
+    "description": "Share a build update, ask a question or start a conversation with other creators.",
+    "tags": "community,creators,community",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#345483\"/><path d=\"M11 20h27v18H23l-7 7v-7h-5z M27 16v-4h26v20h-6l-4 5\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/community/index.html",
+    "requires_mu": true,
+    "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+    "package": "packages/community-1705575ed2366e36.json",
+    "sha256": "1705575ed2366e363197dad6d9df870f9e77c9d02cacd6132cab9d06a79fd323",
+    "version": "1705575ed236"
+  },
+  {
+    "slug": "creators",
+    "name": "Creator directory",
+    "description": "Find collaborators by skill or project. Introduce yourself with an app you’ve worked on.",
+    "tags": "community,creators,creators",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#684688\"/><path d=\"M16 50a16 16 0 0 1 32 0 M32 13a9 9 0 1 0 .01 0\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/creators/index.html",
+    "requires_mu": true,
+    "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+    "package": "packages/creators-2b12fd8f16ffa218.json",
+    "sha256": "2b12fd8f16ffa218018218f6b02c5a42b138eabf523667b5a51397c443b4a451",
+    "version": "2b12fd8f16ff"
+  },
+  {
     "slug": "fact-cards",
     "name": "Fact Cards",
     "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",
@@ -47,6 +73,19 @@
     "package": "packages/fact-cards-57ccd6bd3e1d426c.json",
     "sha256": "57ccd6bd3e1d426c59f47230da70e259581c75515579f88235f9490059124dec",
     "version": "57ccd6bd3e1d"
+  },
+  {
+    "slug": "feedback",
+    "name": "Feedback",
+    "description": "Try a public app and tell its creator where you got stuck.",
+    "tags": "community,creators,feedback",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#176355\"/><path d=\"M15 16h34v25H29l-9 8v-8h-5z M23 25h18M23 32h11\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/feedback/index.html",
+    "requires_mu": true,
+    "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+    "package": "packages/feedback-3546f75be2cae37e.json",
+    "sha256": "3546f75be2cae37e0402ea7e1c913be4b9f6847c7cd99d5857c9d7a0b4a7b692",
+    "version": "3546f75be2ca"
   },
   {
     "slug": "focus-queue",
@@ -85,6 +124,19 @@
     "package": "packages/kanban-4f983d97e5ca5680.json",
     "sha256": "4f983d97e5ca568099158e9f5640dedf94985c7335b2a38e554cded9c446c101",
     "version": "4f983d97e5ca"
+  },
+  {
+    "slug": "leaderboard",
+    "name": "Leaderboard",
+    "description": "This week’s Showcase entries ranked by votes. Ties favour newer submissions. Resets Monday at 00:00 UTC.",
+    "tags": "community,creators,leaderboard",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#24556c\"/><path d=\"M12 48V32h12v16M26 48V14h12v34M40 48V24h12v24M10 49h44\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/leaderboard/index.html",
+    "requires_mu": true,
+    "requirements": "Uses the Mu Apps service. No Showcase installation required.",
+    "package": "packages/leaderboard-c095d1257db3d364.json",
+    "sha256": "c095d1257db3d364e666fcf3aa109d42a92bd4d1dd9930a5776b5d15f919b4c9",
+    "version": "c095d1257db3"
   },
   {
     "slug": "learning-companion",
@@ -197,6 +249,19 @@
     "sha256": "a5669142c8298cd06e3447648468c3370a68a028b4db6fc2f9e67c90d8b2b7e5",
     "version": "a5669142c829",
     "requirements": "Uses Mu services; some requests may require sign-in or credits."
+  },
+  {
+    "slug": "requests",
+    "name": "Requests",
+    "description": "Suggest an app you need or offer to build one. This public board takes no payments.",
+    "tags": "community,creators,requests",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#754725\"/><path d=\"M17 12h30v40H17z M24 24h16M32 32v12M26 38h12\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/requests/index.html",
+    "requires_mu": true,
+    "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+    "package": "packages/requests-6deeca57a4a84418.json",
+    "sha256": "6deeca57a4a8441869804ceb733037bf7d1adc269f75919ab2718825dab05353",
+    "version": "6deeca57a4a8"
   },
   {
     "slug": "saturn-rings",
