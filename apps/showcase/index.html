@@ -47,6 +47,29 @@ small{display:block;color:#63756a}
 <section hidden id="empty"><strong>Be the first to share an app this week.</strong><p>Published something on Micro? Submit it above.</p></section>
 <small>One vote per account per app. Ties favour newer entries. A new round starts every Monday at 00:00 UTC.</small>
 </main><script>
+// One availability check per destination per page, even on a long list.
+const destinations=new Map();
+async function optionalApp(parent,slug,label,params={}){
+ const apps=window.mu?.apps;
+ if(!apps?.resolve||!apps.open)return;
+ try{
+  if(!destinations.has(slug))destinations.set(slug,apps.resolve(slug));
+  if(!await destinations.get(slug))return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.onclick=async()=>{
+   try{
+    if(!await apps.open(slug,params))button.remove();
+   }catch{
+    document.getElementById('status').textContent='Could not open '+label+'. Please try again.';
+   }
+  };
+  parent.append(button);
+ }catch{
+  destinations.delete(slug);
+ }
+}
 function appSlug(value,origin){
  const name=value.trim();
  const valid=/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
@@ -84,6 +107,7 @@ if(typeof document!=='undefined'){
    link.href=external?app.slug:'/apps/'+encodeURIComponent(app.slug);
    link.target='_blank';link.rel='noopener noreferrer';
    details.append(link);
+   if(!external)optionalApp(details,'feedback','Feedback',{app:app.slug});
    if(external)details.append(element('small','External · '+new URL(app.slug).hostname));
    else if(app.description)details.append(element('p',app.description));
    if(app.author)details.append(element('small','By '+app.author));
@@ -147,6 +171,7 @@ if(typeof document!=='undefined'){
   $('new').onclick=()=>{newest=true;render()};
   $('top').onclick=()=>{newest=false;render()};
   $('refresh').onclick=()=>request('Showcase');
+  optionalApp(document.querySelector('nav'),'leaderboard','Leaderboard');
   request('Showcase');
  }
 }

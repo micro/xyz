@@ -187,3 +187,14 @@ the loaded records. Use the same installation to access the same conversations.
 The five apps built with `shared/creator.py` include their own configuration and
 ship as standalone HTML files. They need the Mu SDK at runtime. Rebuild with
 `python3 scripts/build.py feedback requests community creators leaderboard`.
+
+On Mu hosts with app links, these apps look up optional public destinations
+without starting them. Showcase, Leaderboard and Creators can open Feedback
+for a particular local app. Community links to Requests, Requests to Creators,
+and Feedback and Creators to Community. Showcase and Leaderboard link to each
+other. Private installations stay hidden. Publish each destination under its
+catalogue slug to make these shortcuts available. Older hosts omit them.
+
+After editing `shared/app-links.js`, rebuild all six apps including Showcase.
+Run `node scripts/test_app_links.cjs http://localhost:8080` against a disposable
+Mu server with all six public apps and Playwright installed locally.
