@@ -1,0 +1,8 @@
+{
+  "slug": "invoice-maker",
+  "name": "Invoice Maker",
+  "description": "Itemise work and export a simple PDF invoice.",
+  "tags": "utilities,documents",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
+  "requires_mu": false
+}

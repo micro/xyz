@@ -198,3 +198,22 @@ catalogue slug to make these shortcuts available. Older hosts omit them.
 After editing `shared/app-links.js`, rebuild all six apps including Showcase.
 Run `node scripts/test_app_links.cjs http://localhost:8080` against a disposable
 Mu server with all six public apps and Playwright installed locally.
+
+## Utilities
+
+[Explore 100 utilities and their market references](UTILITIES.md).
+The ten families share source in `shared/pocket`. Each generated document
+runs independently. Edit the family module and rebuild the collection with
+`python3 shared/pocket/build.py`, then run `python3 scripts/build.py` to
+refresh the full catalogue and packages. The [placement file](placements.json)
+contains optional Home, Kids and Studio curation for managed installations.
+
+PDF tools include a compressed offline build of pdf-lib and its dependencies.
+See [third-party notices](shared/pocket/NOTICES.txt). The checked-in engine
+requires no dependency installation. To regenerate it, install pdf-lib 1.17.1
+and esbuild locally and run `node shared/pocket/bundle.cjs`. The bundle keeps
+Helvetica metrics and text encodings. The browser expands the bundled script
+with DecompressionStream. No code or document is fetched from a CDN.
+
+Run `node scripts/test_utilities.cjs` with Playwright, pdf-lib and FFmpeg.
+Set CHROMIUM_PATH to use an installed executable.
