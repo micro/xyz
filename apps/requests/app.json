@@ -1,0 +1,9 @@
+{
+  "slug": "requests",
+  "name": "Requests",
+  "description": "Suggest an app you need or offer to build one. This public board takes no payments.",
+  "tags": "community,creators,requests",
+  "requires_mu": true,
+  "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#754725\"/><path d=\"M17 12h30v40H17z M24 24h16M32 32v12M26 38h12\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}

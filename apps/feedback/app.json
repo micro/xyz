@@ -1,0 +1,9 @@
+{
+  "slug": "feedback",
+  "name": "Feedback",
+  "description": "Try a public app and tell its creator where you got stuck.",
+  "tags": "community,creators,feedback",
+  "requires_mu": true,
+  "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#176355\"/><path d=\"M15 16h34v25H29l-9 8v-8h-5z M23 25h18M23 32h11\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}

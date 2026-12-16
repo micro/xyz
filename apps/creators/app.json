@@ -1,0 +1,9 @@
+{
+  "slug": "creators",
+  "name": "Creator directory",
+  "description": "Find collaborators by skill or project. Introduce yourself with an app you’ve worked on.",
+  "tags": "community,creators,creators",
+  "requires_mu": true,
+  "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#684688\"/><path d=\"M16 50a16 16 0 0 1 32 0 M32 13a9 9 0 1 0 .01 0\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}

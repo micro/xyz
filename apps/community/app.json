@@ -1,0 +1,9 @@
+{
+  "slug": "community",
+  "name": "Community",
+  "description": "Share a build update, ask a question or start a conversation with other creators.",
+  "tags": "community,creators,community",
+  "requires_mu": true,
+  "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#345483\"/><path d=\"M11 20h27v18H23l-7 7v-7h-5z M27 16v-4h26v20h-6l-4 5\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}
