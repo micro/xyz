@@ -108,13 +108,13 @@ if(n===1){
  if(file)file.onchange=safe(async()=>{input.value=await file.files[0].text();input.dispatchEvent(new Event('input'))})
  const opt=[6,7,9].includes(n)?num(n===6?'Font size':n===7?'Pixels per second':'Words per page',n===6?22:n===7?36:300):null
  const spacing=n===6?num('Line height',1.6):null
- let timer
+ let timer,pos
  if(n===7){
  box.style.cssText='height:46vh;white-space:pre-wrap;overflow-wrap:anywhere;font-size:30px;padding-block:16vh'
  btn('Play / pause',()=>{if(timer){clearInterval(timer);timer=null;return}
- const speed=read(opt,1,400);let pos=box.scrollTop
+ const speed=read(opt,1,400);pos=box.scrollTop
  timer=setInterval(()=>{box.scrollTop=pos+=speed/30;if(box.scrollHeight<=box.clientHeight+box.scrollTop+1){clearInterval(timer);timer=null}},1000/30)})
- btn('Rewind',()=>box.scrollTop=0)
+ btn('Rewind',()=>pos=box.scrollTop=0)
  }
  live(()=>{
  const s=input.value

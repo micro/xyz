@@ -26,6 +26,17 @@ assert.equal(new Set(slugs).size,100)
  const [file]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()])
  return fs.readFileSync(await file.path())
  }
+ await p.goto('file://'+path.join(root,'index.html'))
+ await p.fill('input[type=search]','unmatchedxyz')
+ assert.equal(await p.locator('.card:visible').count(),0)
+ await p.fill('input[type=search]','teleprompter')
+ assert.equal(await p.locator('.card:visible').count(),1)
+ await p.goto('file://'+path.join(root,'apps/teleprompter/index.html'))
+ await p.fill('textarea','A long line of text. '.repeat(500))
+ await p.getByText('Play / pause',{exact:true}).click()
+ await p.waitForFunction(()=>document.querySelector('#view').scrollTop>24)
+ await p.getByText('Rewind',{exact:true}).click()
+ await p.waitForFunction(()=>{const y=document.querySelector('#view').scrollTop;return y>0&&y<20})
  for(const width of [360,1280]){
  await p.setViewportSize({width,height:850})
  for(const [i,slug] of slugs.entries()){
