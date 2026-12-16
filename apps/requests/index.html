@@ -28,9 +28,35 @@ aside{border-left:3px solid #c2d4c7;padding-left:12px;margin:14px 0}strong{color
 </form>
 <p id="status" role="status"></p><section id="list" aria-label="Results"></section></main>
 <script>
+// One availability check per destination per page, even on a long list.
+const destinations=new Map();
+async function optionalApp(parent,slug,label,params={}){
+ const apps=window.mu?.apps;
+ if(!apps?.resolve||!apps.open)return;
+ try{
+  if(!destinations.has(slug))destinations.set(slug,apps.resolve(slug));
+  if(!await destinations.get(slug))return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.onclick=async()=>{
+   try{
+    if(!await apps.open(slug,params))button.remove();
+   }catch{
+    document.getElementById('status').textContent='Could not open '+label+'. Please try again.';
+   }
+  };
+  parent.append(button);
+ }catch{
+  destinations.delete(slug);
+ }
+}
+
 const config={"action": "Request an app", "label": "What do you need?", "prompt": "Who would use it and what should it do?", "empty": "No open ideas yet. Describe a problem worth solving.", "app": false, "accent": "#754725", "slug": "requests", "name": "Requests"};
 const $=id=>document.getElementById(id);
 const db=window.mu?.db, ranking=config.slug==='leaderboard';
+const requested=window.mu?.apps?.params?.app;
+let subject=config.slug==='feedback'&&/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/.test(requested||'')?requested:'';
 const connected=ranking?window.mu?.service:db;
 let rows=[],owner='',busy=false;
 function element(tag,text,parent){
@@ -131,7 +157,7 @@ function render(){
  let found=0;
  rows.forEach((r,i)=>{
   const data=ranking?r:r.data;
-  if(!data||!JSON.stringify(data).toLowerCase().includes(q))return;
+  if(!data||(subject&&data.slug!==subject)||!JSON.stringify(data).toLowerCase().includes(q))return;
   found++;
   const card=element('article','',$('list'));
   if(ranking){
@@ -139,13 +165,17 @@ function render(){
    element('h2',r.name,card);
    if(r.author)element('small','By '+r.author,card);
    if(r.description)element('p',r.description,card);
-   link(card,r.slug,true);return;
+   const line=element('div','',card);line.className='line';
+   link(line,r.slug,true);
+   if(!r.slug.startsWith('https://'))optionalApp(line,'feedback','Feedback',{app:r.slug});
+   return;
   }
   element('small',author(r)+(data.closed?' · Closed':''),card);
   element('h2',data.title,card);
   element('p',data.body,card);
   const line=element('div','',card);line.className='line';
   link(line,data.slug);
+  if(config.slug==='creators'&&data.slug)optionalApp(line,'feedback','Feedback',{app:data.slug});
   if(mine(r)&&['feedback','requests'].includes(config.slug)){
    button(data.closed?'Reopen':'Close',line,()=>run(async()=>{
     await db.update('posts',r.id,{...data,closed:!data.closed},{public:true});await load();
@@ -154,7 +184,7 @@ function render(){
   remove(line,'posts',r,load);
   discussion(card,r);
  });
- $('status').textContent=found?found+' shown':q?'No matches.':config.empty;
+ $('status').textContent=found?found+' shown':q?'No matches.':subject?'No feedback requests for this app yet.':config.empty;
 }
 async function load(){
  if(ranking){
@@ -170,13 +200,26 @@ if(!connected){
  $('status').textContent='Open '+config.name+' on a Mu server to use this app.';
  $('refresh').disabled=$('search').disabled=true;
 }else{
+ const related={
+  leaderboard:['showcase','Showcase'], feedback:['community','Community'],
+  community:['requests','Requests'], requests:['creators','Creators'], creators:['community','Community']
+ };
+ optionalApp(document.querySelector('nav'),...related[config.slug]);
+ if(subject){
+  const filter=element('div','Feedback for '+subject+' ',document.querySelector('nav'));
+  $('slug').value=subject;
+  button('Show all',filter,()=>{
+   if($('slug').value===subject)$('slug').value='';
+   subject='';filter.remove();render();
+  });
+ }
  $('search').oninput=render;
  $('refresh').onclick=()=>run(load);
  if(!ranking){
   $('add').hidden=false; $('add').textContent=config.action;
   $('titleLabel').textContent=config.label; $('prompt').textContent=config.prompt;
   $('appLabel').hidden=!config.app; $('slug').required=!!config.app;
-  $('add').onclick=()=>{$('compose').hidden=false;$('title').focus()};
+  $('add').onclick=()=>{if(subject&&!$('slug').value)$('slug').value=subject;$('compose').hidden=false;$('title').focus()};
   $('cancel').onclick=()=>{$('compose').hidden=true};
   $('compose').onsubmit=e=>{e.preventDefault();run(async()=>{
    const title=$('title').value.trim(),body=$('body').value.trim();

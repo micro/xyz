@@ -35,6 +35,7 @@ if(typeof document!=='undefined'){
    link.href=external?app.slug:'/apps/'+encodeURIComponent(app.slug);
    link.target='_blank';link.rel='noopener noreferrer';
    details.append(link);
+   if(!external)optionalApp(details,'feedback','Feedback',{app:app.slug});
    if(external)details.append(element('small','External · '+new URL(app.slug).hostname));
    else if(app.description)details.append(element('p',app.description));
    if(app.author)details.append(element('small','By '+app.author));
@@ -56,23 +57,24 @@ if(typeof document!=='undefined'){
  async function request(method,args={}){
   if(busy)return;
   busy=true;
-  const status=method==='Submit'?$('feedback'):$('status');
+  const hostSubmit=method==='Submit'&&typeof window.mu.submitShowcase==='function';
+  const status=method==='Submit'&&!hostSubmit?$('feedback'):$('status');
   status.textContent=method==='Showcase'?'Loading…':'Waiting for Micro…';
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
-   const result=await window.mu.service('apps',method,args);
+   const result=hostSubmit?await window.mu.submitShowcase():await window.mu.service('apps',method,args);
    if(!result.week)throw Error('Showcase is unavailable on this server.');
    if(week!==result.week)votes.clear();
    week=result.week;
    items=result.items||[];
-   if(method==='Submit'){toggle(false);$('slug').value=''}
+   if(method==='Submit'&&!hostSubmit){toggle(false);$('slug').value=''}
    if(method==='Upvote'){
     if(args.remove)votes.delete(args.slug);else votes.add(args.slug);
    }
    render();
    $('status').textContent=method==='Submit'?'Your app is in this week’s showcase.':method==='Upvote'?(args.remove?'Vote removed.':'Upvoted.'):'';
   }catch(err){
-   status.textContent=err.message||'Unable to reach Showcase. Please try again.';
+   status.textContent=err.message==='Submission cancelled'?'':(err.message||'Unable to reach Showcase. Please try again.').replace(/^Error: /,'');
   }finally{
    busy=false;
    document.querySelectorAll('button').forEach(b=>b.disabled=false);
@@ -82,7 +84,13 @@ if(typeof document!=='undefined'){
   $('status').textContent='Open Showcase on Micro to browse, submit and vote.';
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
  }else{
-  $('submit').onclick=()=>toggle($('entry').hidden);
+  if(typeof window.mu.submitShowcase==='function'){
+   $('submit').removeAttribute('aria-expanded');
+   $('submit').removeAttribute('aria-controls');
+   $('submit').onclick=()=>request('Submit');
+  }else{
+   $('submit').onclick=()=>toggle($('entry').hidden);
+  }
   $('entry').onsubmit=e=>{
    e.preventDefault();
    try{request('Submit',{slug:appSlug($('slug').value,location.origin)})}
@@ -91,6 +99,7 @@ if(typeof document!=='undefined'){
   $('new').onclick=()=>{newest=true;render()};
   $('top').onclick=()=>{newest=false;render()};
   $('refresh').onclick=()=>request('Showcase');
+  optionalApp(document.querySelector('nav'),'leaderboard','Leaderboard');
   request('Showcase');
  }
 }

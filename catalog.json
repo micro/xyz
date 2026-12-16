@@ -45,9 +45,9 @@
     "path": "apps/community/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/community-e2c1c40093854102.json",
-    "sha256": "e2c1c400938541024d83bbc2118c44bef96e55039421f7ce1bf029b7abee7175",
-    "version": "e2c1c4009385"
+    "package": "packages/community-b733d0b54ea0adc9.json",
+    "sha256": "b733d0b54ea0adc9bbebe78cac79269ea4d1607abec7b3d0750f708527a7718f",
+    "version": "b733d0b54ea0"
   },
   {
     "slug": "creators",
@@ -58,9 +58,9 @@
     "path": "apps/creators/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/creators-758dce01dec9a141.json",
-    "sha256": "758dce01dec9a1417045147a364356af22418ee55ef0920e5663dd6173166143",
-    "version": "758dce01dec9"
+    "package": "packages/creators-91d2c761e9c334df.json",
+    "sha256": "91d2c761e9c334df2ae3d86449f04e0881d250aff1c06edeff101dbdbacafd55",
+    "version": "91d2c761e9c3"
   },
   {
     "slug": "fact-cards",
@@ -83,9 +83,9 @@
     "path": "apps/feedback/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/feedback-c0dea967305307cd.json",
-    "sha256": "c0dea967305307cd0d664264b149ec8f93a0aea536341849713d8bd0d87173c0",
-    "version": "c0dea9673053"
+    "package": "packages/feedback-506ea8c7c0b93e63.json",
+    "sha256": "506ea8c7c0b93e63bf1343a38ff7d7e941c7acb985abee0f97c628e1d91c5a21",
+    "version": "506ea8c7c0b9"
   },
   {
     "slug": "focus-queue",
@@ -134,9 +134,9 @@
     "path": "apps/leaderboard/index.html",
     "requires_mu": true,
     "requirements": "Uses the Mu Apps service. No Showcase installation required.",
-    "package": "packages/leaderboard-8d6092bd073e8034.json",
-    "sha256": "8d6092bd073e80341654293dcc847a2044ce455dcacea41056de4be59e67c370",
-    "version": "8d6092bd073e"
+    "package": "packages/leaderboard-b1a08e6b1d15e14f.json",
+    "sha256": "b1a08e6b1d15e14f6eb43b8cfda79dd5305bf28425d2ec134da424b9c6f2fdbb",
+    "version": "b1a08e6b1d15"
   },
   {
     "slug": "learning-companion",
@@ -259,9 +259,9 @@
     "path": "apps/requests/index.html",
     "requires_mu": true,
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
-    "package": "packages/requests-a3d6fa3102add204.json",
-    "sha256": "a3d6fa3102add204a3df4319679c7716e6b12c56b5b8915853d1d8da32a1659e",
-    "version": "a3d6fa3102ad"
+    "package": "packages/requests-0e3d1cf4d6fd6096.json",
+    "sha256": "0e3d1cf4d6fd6096f108f7aca823edceafb90a26fd77952dd1aa41934c67806c",
+    "version": "0e3d1cf4d6fd"
   },
   {
     "slug": "saturn-rings",
@@ -308,9 +308,9 @@
     "path": "apps/showcase/index.html",
     "requires_mu": true,
     "requirements": "Uses the Micro Apps service. Browse without an account. Sign in to submit or vote.",
-    "package": "packages/showcase-1d385b697dafada0.json",
-    "sha256": "1d385b697dafada0c0f6a5ec323fb0145d7835336c34da58b0f630ab3f0cab07",
-    "version": "1d385b697daf"
+    "package": "packages/showcase-dbe025bd47d09039.json",
+    "sha256": "dbe025bd47d09039d14d04fd5cf92efb5307523ebf7c593929588c7051c69492",
+    "version": "dbe025bd47d0"
   },
   {
     "slug": "space-explorer",
