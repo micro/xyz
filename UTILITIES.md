@@ -63,7 +63,7 @@ Market reference — [iLovePDF](https://www.ilovepdf.com/)
 
 Market reference — [Browserling](https://www.browserling.com/tools)
 
-31. [Word Counter](apps/word-counter/index.html) — Count words, letters, spaces and reading time.
+31. [Word Counter](apps/word-counter/index.html) — Count words, characters, reading time and the most frequent words.
 32. [Case Converter](apps/case-converter/index.html) — Switch between title, sentence, upper and lower case.
 33. [Duplicate Remover](apps/duplicate-remover/index.html) — Keep only the first occurrence of each line.
 34. [Slug Maker](apps/slug-maker/index.html) — Turn each title into a web address segment.
@@ -71,7 +71,7 @@ Market reference — [Browserling](https://www.browserling.com/tools)
 36. [Find and Replace](apps/find-and-replace/index.html) — Replace literal text throughout a document.
 37. [Whitespace Cleaner](apps/whitespace-cleaner/index.html) — Tidy indentation, repeated spaces and blank lines.
 38. [Line Numbering](apps/line-numbering/index.html) — Add line numbers from a custom starting point.
-39. [Word Frequency](apps/word-frequency/index.html) — Rank the most common words in a passage.
+39. Word Frequency has been combined into [Word Counter](apps/word-counter/index.html); its legacy link remains available.
 40. [Text Compare](apps/text-compare/index.html) — See which lines changed between two versions.
 
 ## Data

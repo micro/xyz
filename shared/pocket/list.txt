@@ -32,7 +32,7 @@ Teleprompter|Scroll a script at a speed you control.
 Markdown Preview|Preview headings, lists and paragraphs and save the source.
 Page Planner|Estimate how many pages a draft will fill.
 # Text
-Word Counter|Count words, letters, spaces and reading time.
+Word Counter|Count words, characters, reading time and the most frequent words.
 Case Converter|Switch between title, sentence, upper and lower case.
 Duplicate Remover|Keep only the first occurrence of each line.
 Slug Maker|Turn each title into a web address segment.
