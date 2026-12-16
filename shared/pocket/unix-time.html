@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-mu-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mu-widget-size" content="compact">
+<title>Unix Time</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#85491c;--surface:#fff;--ink:#1a292a;--muted:#52605e;--line:#dce2df;--bg:#f5f5ef}
+@media(prefers-color-scheme:dark){:root{--accent:#ffc080;--surface:#202725;--ink:#f0f2ee;--muted:#b4c0b9;--line:#404b46;--bg:#161c19}}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 system-ui,sans-serif}
+main{max-width:620px;padding:24px 16px;margin:auto}
+h1{font-size:30px;letter-spacing:-.04em;margin:0 0 16px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+nav{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:15px}
+button,input{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:38px;padding:6px 14px;font-weight:600}
+nav button{flex:1;border-color:transparent;background:transparent}
+nav button[aria-pressed=true]{background:var(--surface);border-color:var(--line);color:var(--accent)}
+label{display:block;font-weight:600;font-size:13px}
+#number-row{display:flex;gap:8px;align-items:center;margin:5px 0 9px}
+#epoch{font:700 clamp(21px,6vw,32px)/1.2 ui-monospace,monospace;width:100%;padding:6px 0;border:0;background:transparent;font-variant-numeric:tabular-nums}
+#copy{flex:none}
+#utc{color:var(--muted);font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+#status{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:19px}
+#convert-panel label+label{margin-top:9px}
+#convert-panel input{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:39px;margin-top:4px}
+#conversion-error{color:var(--accent);font-size:13px;margin:5px 0 0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{color:var(--muted);font-size:12px;margin:12px 0}
+@media(max-height:340px){body{background:var(--surface)}main{padding:10px}h1,footer{display:none}section{border:0;padding:4px}nav{margin-bottom:12px}}
+</style>
+</head>
+<body><main><h1>Unix Time</h1><section>
+<nav aria-label="Time tools"><button type="button" id="now-tab" aria-pressed="true">Now</button><button type="button" id="convert-tab" aria-pressed="false">Convert</button></nav>
+<div id="now-panel"><label for="epoch">Seconds since 1 January 1970</label><div id="number-row"><input id="epoch" readonly aria-live="off"><button id="copy" type="button">Copy</button></div><div id="utc"></div><p role="status" id="status"></p></div>
+<div id="convert-panel" hidden><label for="seconds">Unix seconds<input id="seconds" type="number" step="1" min="-62135596800" max="253402300799"></label><label for="date">UTC date and time<input id="date" type="datetime-local" step="1" min="0001-01-01T00:00:00" max="9999-12-31T23:59:59"></label><p id="conversion-error" role="status"></p></div>
+</section><footer>Calculated on your device · UTC · seconds</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),epoch=$('epoch'),utc=$('utc'),seconds=$('seconds'),date=$('date'),error=$('conversion-error');
+const min=-62135596800,max=253402300799;
+function showNow(){const instant=new Date();epoch.value=String(Math.floor(+instant/1000));utc.textContent=instant.toISOString().slice(0,19).replace('T',' ')+' UTC'}
+function fromSeconds(){const n=seconds.valueAsNumber;if(!Number.isInteger(n)||n<min||n>max){date.value='';error.textContent='Enter whole seconds within years 1–9999.';return}date.value=new Date(n*1000).toISOString().slice(0,19);error.textContent=''}
+function fromDate(){const n=date.valueAsNumber/1000;if(!Number.isInteger(n)||n<min||n>max){seconds.value='';error.textContent='Enter a valid UTC date and time.';return}seconds.value=String(n);error.textContent=''}
+function mode(convert){$('now-tab').setAttribute('aria-pressed',String(!convert));$('convert-tab').setAttribute('aria-pressed',String(convert));$('now-panel').hidden=convert;$('convert-panel').hidden=!convert;if(convert&&seconds.value===''){seconds.value=epoch.value;fromSeconds()}}
+$('now-tab').onclick=()=>mode(false);$('convert-tab').onclick=()=>mode(true);
+seconds.oninput=fromSeconds;date.oninput=fromDate;
+$('copy').onclick=async()=>{const value=epoch.value;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);$('status').textContent='Copied '+value;return}}catch(_){}epoch.focus();epoch.select();try{if(document.execCommand('copy')){$('status').textContent='Copied '+value;return}}catch(_){}$('status').textContent='Timestamp selected. Copy it from the field.'};
+showNow();setInterval(showNow,250);
+</script></body></html>
