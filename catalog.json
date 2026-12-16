@@ -280,9 +280,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/csv-to-json/index.html",
     "requires_mu": false,
-    "package": "packages/csv-to-json-21c10f42b7f59e35.json",
-    "sha256": "21c10f42b7f59e3568a36b03a7f88e584e1148abc1a07767b84c70faab08b503",
-    "version": "21c10f42b7f5"
+    "package": "packages/csv-to-json-955c973484ebca0a.json",
+    "sha256": "955c973484ebca0a9a7db7967c3a2ca163a1bce4cf058de70653721bb5157797",
+    "version": "955c973484eb"
   },
   {
     "slug": "csv-viewer",
@@ -292,9 +292,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/csv-viewer/index.html",
     "requires_mu": false,
-    "package": "packages/csv-viewer-2e9d54e9a468a410.json",
-    "sha256": "2e9d54e9a468a410e927c6874b55fa06e9ede3f12f5a65209a5dcc2600611a8b",
-    "version": "2e9d54e9a468"
+    "package": "packages/csv-viewer-f8b56e2cea6d6367.json",
+    "sha256": "f8b56e2cea6d6367923981b05ae7f70d845caaa3eb9f5087d22a103233acbe52",
+    "version": "f8b56e2cea6d"
   },
   {
     "slug": "date-shift",
@@ -534,9 +534,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/invoice-maker/index.html",
     "requires_mu": false,
-    "package": "packages/invoice-maker-2480a52ac89f74dd.json",
-    "sha256": "2480a52ac89f74ddcba7dabf8a8ae30952b3ba8cfe77a9cd757b96854d19a46f",
-    "version": "2480a52ac89f"
+    "package": "packages/invoice-maker-7c549e56e63872cf.json",
+    "sha256": "7c549e56e63872cf56ad47778aec39c6eea12a24b86b7c9e243169ec47b469c1",
+    "version": "7c549e56e638"
   },
   {
     "slug": "json-formatter",
@@ -546,9 +546,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/json-formatter/index.html",
     "requires_mu": false,
-    "package": "packages/json-formatter-60afe250124ad460.json",
-    "sha256": "60afe250124ad46061ee0fe9fb3efc0c3d79691f2c784f1ba1865641cecb9253",
-    "version": "60afe250124a"
+    "package": "packages/json-formatter-84cf1427d7d8229b.json",
+    "sha256": "84cf1427d7d8229b763ec02b5f05436d272a5bc949ff4ce8669da53690abeb52",
+    "version": "84cf1427d7d8"
   },
   {
     "slug": "json-to-csv",
@@ -639,9 +639,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/letter-writer/index.html",
     "requires_mu": false,
-    "package": "packages/letter-writer-c51cd368a21c52d8.json",
-    "sha256": "c51cd368a21c52d84c5c9d7e8b119bc4de31ce65aff5b30ec92aa2f79c943c0a",
-    "version": "c51cd368a21c"
+    "package": "packages/letter-writer-9ff267bc7f6d6c9e.json",
+    "sha256": "9ff267bc7f6d6c9e5c34151c705e2f0db19b71ccc528e41b87327b3cc6d16553",
+    "version": "9ff267bc7f6d"
   },
   {
     "slug": "line-numbering",
@@ -688,9 +688,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/markdown-preview/index.html",
     "requires_mu": false,
-    "package": "packages/markdown-preview-1a0fda6fb6778492.json",
-    "sha256": "1a0fda6fb67784928be525ed577c13e3bd4a1df560ad68a1498b317958a4e371",
-    "version": "1a0fda6fb677"
+    "package": "packages/markdown-preview-a901b59fd232677d.json",
+    "sha256": "a901b59fd232677dfd855931e441d1445bf489cef4cf2f875d7b4e649102228d",
+    "version": "a901b59fd232"
   },
   {
     "slug": "meal-planner",
@@ -717,9 +717,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28636b\"/><path d=\"M14 16H50V50H14ZM21 32L29 40L44 24\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/meeting-notes/index.html",
     "requires_mu": false,
-    "package": "packages/meeting-notes-f9be5b52959144a9.json",
-    "sha256": "f9be5b52959144a961952146278f8d6e4e72f327cccb88f2fa4c63594d9cf7df",
-    "version": "f9be5b529591"
+    "package": "packages/meeting-notes-4994baf7084bf6aa.json",
+    "sha256": "4994baf7084bf6aadb1678d0d999f906c957a06bf43c44eb232569d381048d5b",
+    "version": "4994baf7084b"
   },
   {
     "slug": "meeting-slots",
@@ -1016,9 +1016,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/plain-text-editor/index.html",
     "requires_mu": false,
-    "package": "packages/plain-text-editor-ffeff25f55fb48d3.json",
-    "sha256": "ffeff25f55fb48d3ed3c9652752b3c870ee9d69b53939b522a68b760e863e4a3",
-    "version": "ffeff25f55fb"
+    "package": "packages/plain-text-editor-ff184a48383f2f7e.json",
+    "sha256": "ff184a48383f2f7eaeb688a9ddf442e7f9c0dc4f102af3a4295ee2be2d1e9b85",
+    "version": "ff184a48383f"
   },
   {
     "slug": "quiet-time",
@@ -1068,9 +1068,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/reading-view/index.html",
     "requires_mu": false,
-    "package": "packages/reading-view-08553309f4800325.json",
-    "sha256": "08553309f4800325a93573854542aa2a643413ea3b185f071a1f6c9b8d6bb77b",
-    "version": "08553309f480"
+    "package": "packages/reading-view-d6cf0e0cd4d55a15.json",
+    "sha256": "d6cf0e0cd4d55a15e7b936bf9285d00e5f8c80ec81ae19dd3613d0ee746999d5",
+    "version": "d6cf0e0cd4d5"
   },
   {
     "slug": "recipe-scale",
@@ -1264,6 +1264,19 @@
     "version": "f840e21ed050"
   },
   {
+    "slug": "specialists",
+    "name": "Specialists",
+    "description": "Choose a specialist or a workflow installed on this server and review a result.",
+    "tags": "productivity,agents,workflows",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#184d41\"/><path d=\"M16 22h18m-18 10h28M16 42h12\" stroke=\"white\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"22\" r=\"5\" fill=\"#f5ca7a\"/></svg>",
+    "path": "apps/specialists/index.html",
+    "requires_mu": true,
+    "requirements": "Needs an installed specialist catalogue and a signed-in account to run.",
+    "package": "packages/specialists-0a274b596ce8c2b9.json",
+    "sha256": "0a274b596ce8c2b9d273d3440bfa4d3f2b0975046d6a5516c579353482019b68",
+    "version": "0a274b596ce8"
+  },
+  {
     "slug": "srt-to-vtt",
     "name": "SRT to VTT",
     "description": "Convert SubRip subtitles to WebVTT for a web player.",
@@ -1320,9 +1333,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/teleprompter/index.html",
     "requires_mu": false,
-    "package": "packages/teleprompter-64f0cef5c2bd4ade.json",
-    "sha256": "64f0cef5c2bd4ade7a41654ff77f64e3e726936468515d81312b79580f622dc6",
-    "version": "64f0cef5c2bd"
+    "package": "packages/teleprompter-fe9727ff82d3ae64.json",
+    "sha256": "fe9727ff82d3ae645ec7b9d79bc32205fbc2c9bf074ba3239334d0fcab5ef9f8",
+    "version": "fe9727ff82d3"
   },
   {
     "slug": "temperature-converter",
@@ -1344,9 +1357,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/text-compare/index.html",
     "requires_mu": false,
-    "package": "packages/text-compare-8b49e6eb7f02908a.json",
-    "sha256": "8b49e6eb7f02908ad8691214fcddc5b0305e2798c0a484c368a821311413530e",
-    "version": "8b49e6eb7f02"
+    "package": "packages/text-compare-e89dd2743eac9b97.json",
+    "sha256": "e89dd2743eac9b97a7f4fbc1ba9bc04a497fd83e305b5c8548cdd198957c2ea2",
+    "version": "e89dd2743eac"
   },
   {
     "slug": "tile-calculator",
@@ -1602,9 +1615,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/word-counter/index.html",
     "requires_mu": false,
-    "package": "packages/word-counter-e2b98e0c54fc80bd.json",
-    "sha256": "e2b98e0c54fc80bd99a5d4dad04f3d3dafe5cff9c7de0181ebf34c4d56d3049b",
-    "version": "e2b98e0c54fc"
+    "package": "packages/word-counter-6f854ac61451f352.json",
+    "sha256": "6f854ac61451f3524f6cc8185eaf710753fcf8cdfb202959a9b338ccf3a8f8b3",
+    "version": "6f854ac61451"
   },
   {
     "slug": "word-frequency",

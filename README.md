@@ -2,6 +2,8 @@
 
 Open apps for learning and everyday life. Run them yourself, change them, contribute
 improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
+[Browse 100 agents and 10 workflows](SPECIALISTS.md). Use the Specialists app to run the catalogue installed on your Mu server.
+
 
 ## Run locally
 

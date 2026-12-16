@@ -58,6 +58,17 @@ const {PDFDocument,degrees}=window.PDFLib
 """+logic+"""
 })().catch(err=>msg.textContent='Unable to load PDF tools. '+err.message)
 """
+    specialist={
+        'meeting-notes':'meeting-follow-up','csv-viewer':'dataset-brief','text-compare':'document-analyst',
+        'plain-text-editor':'document-review','markdown-preview':'documentation-writer',
+        'word-counter':'writing-tutor','teleprompter':'script-writer','reading-view':'reading-tutor',
+        'csv-to-json':'csv-analyst','json-formatter':'data-analyst','invoice-maker':'invoicing-assistant',
+        'letter-writer':'copywriter'
+    }.get(slug)
+    if specialist:
+        kind='workflows' if specialist in ('meeting-follow-up','dataset-brief','document-review') else 'agents'
+        note='Local until you choose to send input to a specialist.'
+        logic+='\n'+(HERE/'specialist.js').read_text().replace('__KIND__',kind).replace('__SPECIALIST__',specialist)
     page=(HERE/'page.html').read_text()
     for key,value in dict(N=str(n),COLOUR=colours[families.index(family)],ICON=a['icon'],FAMILY=family,TITLE=html.escape(a['name']),DESC=html.escape(a['description']),NOTE=note,SLUG=slug,LOGIC=logic).items():
         page=page.replace('__'+key+'__',value)

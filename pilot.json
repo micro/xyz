@@ -1,0 +1,12 @@
+{
+  "app-builder":{"cents":100,"publish":true},
+  "company-researcher":{"cents":10},
+  "competitor-analyst":{"cents":25},
+  "market-researcher":{"cents":50},
+  "document-analyst":{"cents":5},
+  "travel-planner":{"cents":15},
+  "news-analyst":{"cents":5},
+  "product-researcher":{"cents":10},
+  "feedback-analyst":{"cents":5},
+  "data-analyst":{"cents":10}
+}
