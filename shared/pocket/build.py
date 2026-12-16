@@ -32,6 +32,7 @@ def metadata(item):
     colour=colours[j]
     art=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="{colour}"/><path d="{paths[j]}" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{12+n*4}" cy="58" r="2" fill="#ffd696"/></svg>'
     data=dict(slug=slug,name=name,description=desc,tags='utilities,'+family.lower(),icon=art,requires_mu=slug=='live-poll')
+    if slug=='word-frequency':data['superseded_by']='word-counter'
     if data['requires_mu']:data['requirements']='Uses public records on this Mu server. Sign in to vote.'
     return data
 def build(root):
@@ -41,7 +42,7 @@ def build(root):
     group=family.lower()
     if group=='graphics':group='images';n+=10
     if slug=='pdf-editor':group='pdf'
-    logic=(HERE/(group+'.js')).read_text()
+    logic=(HERE/('word-counter.js' if slug=='word-counter' else group+'.js')).read_text()
     note='Runs in this browser. Your input stays on this device.'
     if slug=='meeting-notes':note='Local unless you choose to send your notes to Micro.'
     if slug=='live-poll':note='Shared on your Mu server. No private polls.'
