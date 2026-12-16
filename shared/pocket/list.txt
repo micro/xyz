@@ -60,7 +60,7 @@ Working Days|Count weekdays between two dates, including both ends.
 Time Sum|Add durations expressed as hours and minutes.
 Time Difference|Measure a shift that may cross midnight.
 Time Zone Buddy|See one instant in cities around the world.
-Unix Time|Convert between a timestamp in seconds and a UTC date.
+Unix Time|See the live Unix timestamp and convert between seconds and UTC dates.
 Calendar Invite|Create a downloadable calendar event with a start and end.
 Countdown Clock|See how long is left until an event.
 Meeting Slots|Divide a block of time into appointments with breaks.
