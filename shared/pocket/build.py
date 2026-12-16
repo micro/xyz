@@ -38,6 +38,9 @@ def metadata(item):
 def build(root):
     a=json.loads((root/'app.json').read_text())
     slug=a['slug']
+    if slug=='unix-time':
+        (root/'index.html').write_text((HERE/'unix-time.html').read_text())
+        return
     _,_,_,family,n=next(x for x in entries() if x[0]==slug)
     group=family.lower()
     if group=='graphics':group='images';n+=10
