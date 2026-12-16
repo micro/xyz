@@ -172,7 +172,10 @@
     ],
     "package": "packages/colour-club-30b9a17c73195234.json",
     "sha256": "30b9a17c7319523435e0ade90259be34be841845f12bed34782c2fc33d88a43e",
-    "version": "30b9a17c7319"
+    "version": "30b9a17c7319",
+    "prior_fingerprints": [
+      "daa500e145684b87746d9f8a02b37dd14e23f43bdeae26e3e49a4beb17a43e05"
+    ]
   },
   {
     "slug": "colour-picker",
@@ -209,7 +212,10 @@
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
     "package": "packages/community-b733d0b54ea0adc9.json",
     "sha256": "b733d0b54ea0adc9bbebe78cac79269ea4d1607abec7b3d0750f708527a7718f",
-    "version": "b733d0b54ea0"
+    "version": "b733d0b54ea0",
+    "prior_fingerprints": [
+      "307316118283a022d2102bf490866154a4b6c6fad95749d631091d06f3cecccf"
+    ]
   },
   {
     "slug": "contact-sheet",
@@ -270,7 +276,10 @@
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
     "package": "packages/creators-91d2c761e9c334df.json",
     "sha256": "91d2c761e9c334df2ae3d86449f04e0881d250aff1c06edeff101dbdbacafd55",
-    "version": "91d2c761e9c3"
+    "version": "91d2c761e9c3",
+    "prior_fingerprints": [
+      "0632706c09070243d6051777b13ba5ea50bb70ebbbdf48e55c6b506b7a2a2207"
+    ]
   },
   {
     "slug": "csv-to-json",
@@ -282,7 +291,10 @@
     "requires_mu": false,
     "package": "packages/csv-to-json-955c973484ebca0a.json",
     "sha256": "955c973484ebca0a9a7db7967c3a2ca163a1bce4cf058de70653721bb5157797",
-    "version": "955c973484eb"
+    "version": "955c973484eb",
+    "prior_fingerprints": [
+      "6d256480dbb9a03adcf203ce41c26ba75688c593c92096fbe95991910963aa62"
+    ]
   },
   {
     "slug": "csv-viewer",
@@ -294,7 +306,10 @@
     "requires_mu": false,
     "package": "packages/csv-viewer-f8b56e2cea6d6367.json",
     "sha256": "f8b56e2cea6d6367923981b05ae7f70d845caaa3eb9f5087d22a103233acbe52",
-    "version": "f8b56e2cea6d"
+    "version": "f8b56e2cea6d",
+    "prior_fingerprints": [
+      "824007abfe39b92f6724eb68e4c7795f82d2fca5ba8e2e6679199d51ac110efd"
+    ]
   },
   {
     "slug": "date-shift",
@@ -354,7 +369,10 @@
     "requires_mu": false,
     "package": "packages/fact-cards-57ccd6bd3e1d426c.json",
     "sha256": "57ccd6bd3e1d426c59f47230da70e259581c75515579f88235f9490059124dec",
-    "version": "57ccd6bd3e1d"
+    "version": "57ccd6bd3e1d",
+    "prior_fingerprints": [
+      "b946259d46a3f311fd9118f2e15cbb1802302a1d7b04170f09d2c414c32a4e37"
+    ]
   },
   {
     "slug": "favicon-maker",
@@ -379,7 +397,10 @@
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
     "package": "packages/feedback-506ea8c7c0b93e63.json",
     "sha256": "506ea8c7c0b93e63bf1343a38ff7d7e941c7acb985abee0f97c628e1d91c5a21",
-    "version": "506ea8c7c0b9"
+    "version": "506ea8c7c0b9",
+    "prior_fingerprints": [
+      "5514946f475be2bc6553287ea3c2fe51824a3fd0e734b02e49531057dc7e2018"
+    ]
   },
   {
     "slug": "find-and-replace",
@@ -536,7 +557,10 @@
     "requires_mu": false,
     "package": "packages/invoice-maker-7c549e56e63872cf.json",
     "sha256": "7c549e56e63872cf56ad47778aec39c6eea12a24b86b7c9e243169ec47b469c1",
-    "version": "7c549e56e638"
+    "version": "7c549e56e638",
+    "prior_fingerprints": [
+      "1b9d3520ec27c8b3774b8ba9ec54cac7b827833e795e6dbb52bc4aeae34de755"
+    ]
   },
   {
     "slug": "json-formatter",
@@ -548,7 +572,10 @@
     "requires_mu": false,
     "package": "packages/json-formatter-84cf1427d7d8229b.json",
     "sha256": "84cf1427d7d8229b763ec02b5f05436d272a5bc949ff4ce8669da53690abeb52",
-    "version": "84cf1427d7d8"
+    "version": "84cf1427d7d8",
+    "prior_fingerprints": [
+      "a6dbbda2dd03a10b36299814b1792d45488af8e9e0b47a0301b2ce49a9db7cb2"
+    ]
   },
   {
     "slug": "json-to-csv",
@@ -601,7 +628,10 @@
     "requirements": "Uses the Mu Apps service. No Showcase installation required.",
     "package": "packages/leaderboard-b1a08e6b1d15e14f.json",
     "sha256": "b1a08e6b1d15e14f6eb43b8cfda79dd5305bf28425d2ec134da424b9c6f2fdbb",
-    "version": "b1a08e6b1d15"
+    "version": "b1a08e6b1d15",
+    "prior_fingerprints": [
+      "f437e714698bf160b67da94f19b23f70ffac1ae8d3378430d92eee9a4e2c628d"
+    ]
   },
   {
     "slug": "learning-companion",
@@ -617,7 +647,10 @@
     ],
     "package": "packages/learning-companion-e8d8c141abbe4066.json",
     "sha256": "e8d8c141abbe4066e692e65a1d81bf5404e79bcd31749b392eacf1700821a60a",
-    "version": "e8d8c141abbe"
+    "version": "e8d8c141abbe",
+    "prior_fingerprints": [
+      "64b3d9d88e493042f954e46f16cd84eba6d2f701d76107c07b151e42e4428ff4"
+    ]
   },
   {
     "slug": "length-converter",
@@ -641,7 +674,10 @@
     "requires_mu": false,
     "package": "packages/letter-writer-9ff267bc7f6d6c9e.json",
     "sha256": "9ff267bc7f6d6c9e5c34151c705e2f0db19b71ccc528e41b87327b3cc6d16553",
-    "version": "9ff267bc7f6d"
+    "version": "9ff267bc7f6d",
+    "prior_fingerprints": [
+      "d61fde38a9904ee3ead1dadb4b06aa09a8bc973f4144891bf540111218284ef4"
+    ]
   },
   {
     "slug": "line-numbering",
@@ -690,7 +726,10 @@
     "requires_mu": false,
     "package": "packages/markdown-preview-a901b59fd232677d.json",
     "sha256": "a901b59fd232677dfd855931e441d1445bf489cef4cf2f875d7b4e649102228d",
-    "version": "a901b59fd232"
+    "version": "a901b59fd232",
+    "prior_fingerprints": [
+      "1815179838288510dcfb1ef9e61bc4c9b5c5ab926861af53be972eb0780672ec"
+    ]
   },
   {
     "slug": "meal-planner",
@@ -707,7 +746,11 @@
     ],
     "package": "packages/meal-planner-1ac2942df78bc014.json",
     "sha256": "1ac2942df78bc01481e1b9ef6eb4a38e6da69f3e64c7b6fc1ef87c3a73ad89b4",
-    "version": "1ac2942df78b"
+    "version": "1ac2942df78b",
+    "prior_fingerprints": [
+      "626e811cae763c42ccc42feb194d5fbba4ab6d93170af099a67241ce05b7404b",
+      "dc9771f13e8d6ad4c5d01d5e753065a26d57f9a365909e4251216b68353290e4"
+    ]
   },
   {
     "slug": "meeting-notes",
@@ -719,7 +762,10 @@
     "requires_mu": false,
     "package": "packages/meeting-notes-4994baf7084bf6aa.json",
     "sha256": "4994baf7084bf6aadb1678d0d999f906c957a06bf43c44eb232569d381048d5b",
-    "version": "4994baf7084b"
+    "version": "4994baf7084b",
+    "prior_fingerprints": [
+      "11ba26b7787ef875d862639356d28fbb66b7f324fd2510ff32cda14985f3bb5c"
+    ]
   },
   {
     "slug": "meeting-slots",
@@ -756,7 +802,11 @@
     "requirements": "Personal notes use Mu storage when available, or browser storage when hosted independently. Optional AI suggestions use credits and send the current note text to the model with approval.",
     "package": "packages/notes-04385fe302da59ec.json",
     "sha256": "04385fe302da59ecfd6e515d244b26c392504142ec87273fd8bf187a08809094",
-    "version": "04385fe302da"
+    "version": "04385fe302da",
+    "prior_fingerprints": [
+      "ca7f59a975aa89e7c0b9164f1d6307195a3925351ffaf17bd41128b4c072261c",
+      "cff628b09c8a911e6ff97b260b57ef2c2a1b8a6546e5b5441ad1494cc80e08d0"
+    ]
   },
   {
     "slug": "number-base",
@@ -844,7 +894,10 @@
     ],
     "package": "packages/pattern-play-502c1c584caaee62.json",
     "sha256": "502c1c584caaee62007e1febbb7e5c116ff7b3f52606d10ef63b42f8538f4180",
-    "version": "502c1c584caa"
+    "version": "502c1c584caa",
+    "prior_fingerprints": [
+      "fe6b8855b3e2e14d8fc53bfa13b972222d5b6aa6cda6644b7eef6e02adeb7b1c"
+    ]
   },
   {
     "slug": "pdf-editor",
@@ -1018,7 +1071,10 @@
     "requires_mu": false,
     "package": "packages/plain-text-editor-ff184a48383f2f7e.json",
     "sha256": "ff184a48383f2f7eaeb688a9ddf442e7f9c0dc4f102af3a4295ee2be2d1e9b85",
-    "version": "ff184a48383f"
+    "version": "ff184a48383f",
+    "prior_fingerprints": [
+      "260dbcb3852ddb6800d023cfef48f02aa382c4ba5ab959a778ea072e4495c9bd"
+    ]
   },
   {
     "slug": "quiet-time",
@@ -1033,7 +1089,10 @@
     ],
     "package": "packages/quiet-time-57d10ae3f6c6c6cb.json",
     "sha256": "57d10ae3f6c6c6cbb94cc7f0104332dfe33cc35d53422fc438a6611e8e2601c7",
-    "version": "57d10ae3f6c6"
+    "version": "57d10ae3f6c6",
+    "prior_fingerprints": [
+      "bdf3c035f09ede60eff17d99eea438eb305aed81d94c15e0a3984bfc3d2027b4"
+    ]
   },
   {
     "slug": "rain-window",
@@ -1070,7 +1129,10 @@
     "requires_mu": false,
     "package": "packages/reading-view-d6cf0e0cd4d55a15.json",
     "sha256": "d6cf0e0cd4d55a15e7b936bf9285d00e5f8c80ec81ae19dd3613d0ee746999d5",
-    "version": "d6cf0e0cd4d5"
+    "version": "d6cf0e0cd4d5",
+    "prior_fingerprints": [
+      "5dc83969668a39ec001d571a1719eb4e6959cbdce64a282887ab696e2ef4f9a4"
+    ]
   },
   {
     "slug": "recipe-scale",
@@ -1095,7 +1157,10 @@
     "requirements": "Uses public records on this Mu instance. Sign in to contribute.",
     "package": "packages/requests-0e3d1cf4d6fd6096.json",
     "sha256": "0e3d1cf4d6fd6096f108f7aca823edceafb90a26fd77952dd1aa41934c67806c",
-    "version": "0e3d1cf4d6fd"
+    "version": "0e3d1cf4d6fd",
+    "prior_fingerprints": [
+      "89de0025605c76a6309f6964ebba2a35d7d1762d3781693166ca703262f3262b"
+    ]
   },
   {
     "slug": "reverse-audio",
@@ -1185,7 +1250,10 @@
     ],
     "package": "packages/shopping-list-a81d011cfa87d395.json",
     "sha256": "a81d011cfa87d395362a68d1486cd48a1f57bcc6d85eb0bfe4559f8990494be7",
-    "version": "a81d011cfa87"
+    "version": "a81d011cfa87",
+    "prior_fingerprints": [
+      "a6b5e329e9bf0bbe2dd2eee339e6eb9760b3991fa7ee18f9855056389da2b70d"
+    ]
   },
   {
     "slug": "showcase",
@@ -1201,7 +1269,13 @@
     ],
     "package": "packages/showcase-dbe025bd47d09039.json",
     "sha256": "dbe025bd47d09039d14d04fd5cf92efb5307523ebf7c593929588c7051c69492",
-    "version": "dbe025bd47d0"
+    "version": "dbe025bd47d0",
+    "prior_fingerprints": [
+      "1f195612dd55ff89eebcd1876aca3c8fbc4449370e6e28060e9884ce59b419f9",
+      "4260be4735f091c8dba420ad5dd5a395b7c99b22b4a2e2268775600100e2245e",
+      "aa01c86dbdfbf699b3ae9dae5baa6bca39a7a97f6ab476f41ccbf8138174cec4",
+      "c99b96b873264c8f895a57408bfc7e593e0dbe0d38ec85f135e6eacf9816bba9"
+    ]
   },
   {
     "slug": "sign-maker",
@@ -1299,7 +1373,10 @@
     "package": "packages/story-time-library-5b8fa3325f994cd9.json",
     "sha256": "5b8fa3325f994cd9353cd139358d201ccdd4f9f130b56a13849e4fbd3fa05294",
     "version": "5b8fa3325f99",
-    "requirements": "Video playback uses Mu and third-party video providers."
+    "requirements": "Video playback uses Mu and third-party video providers.",
+    "prior_fingerprints": [
+      "6ed16fd797116a5f85a5d141dc51b840e948ba8070f7764a383ca38b5d430efa"
+    ]
   },
   {
     "slug": "subtitle-shift",
@@ -1335,7 +1412,10 @@
     "requires_mu": false,
     "package": "packages/teleprompter-fe9727ff82d3ae64.json",
     "sha256": "fe9727ff82d3ae645ec7b9d79bc32205fbc2c9bf074ba3239334d0fcab5ef9f8",
-    "version": "fe9727ff82d3"
+    "version": "fe9727ff82d3",
+    "prior_fingerprints": [
+      "04962b7572904f6be1dbedf2437720c3eb8a905ec4b62faac12b68a84a122792"
+    ]
   },
   {
     "slug": "temperature-converter",
@@ -1359,7 +1439,10 @@
     "requires_mu": false,
     "package": "packages/text-compare-e89dd2743eac9b97.json",
     "sha256": "e89dd2743eac9b97a7f4fbc1ba9bc04a497fd83e305b5c8548cdd198957c2ea2",
-    "version": "e89dd2743eac"
+    "version": "e89dd2743eac",
+    "prior_fingerprints": [
+      "df8cc6955a1bf1583b6c577bffeb2e0f7ff3428db1e60394791bd558a74022fa"
+    ]
   },
   {
     "slug": "tile-calculator",
@@ -1516,7 +1599,12 @@
     "requirements": "Search and playback require Mu video services; saved playlists also work in this browser.",
     "package": "packages/video-playlists-5a12272a4a8dae79.json",
     "sha256": "5a12272a4a8dae797e5c0764f1e31658709f4ee3cc4f3ef617b5db36795e640a",
-    "version": "5a12272a4a8d"
+    "version": "5a12272a4a8d",
+    "prior_fingerprints": [
+      "10a1e5945263469ef6f5d155b596b59d66eb792043938a42bfe1fd0dd178b676",
+      "44c032e2abfe3bb7f7bec4f560a88e393d62a4c947037b61a6eb3c15c3bce15e",
+      "a239d3e0f2a9b37dc79231979fb9ce82fff444d92ac9cdd833525c252d5b1a24"
+    ]
   },
   {
     "slug": "volume-converter",
@@ -1565,7 +1653,10 @@
     "requirements": "Learning works independently. Optional live forecasts require Mu and may cost credits.",
     "package": "packages/weather-explorer-222c3bf3777524ed.json",
     "sha256": "222c3bf3777524ed67e77719eff52ac6c660060fa32fa72e3fd20c942903e895",
-    "version": "222c3bf37775"
+    "version": "222c3bf37775",
+    "prior_fingerprints": [
+      "c0f8a848bf68182070809910360c39fd73b042e98ce7938d5a0c4a41c76d3f63"
+    ]
   },
   {
     "slug": "whiteboard",
@@ -1605,7 +1696,10 @@
     "package": "packages/wiki-explorer-d038ca8723e1f048.json",
     "sha256": "d038ca8723e1f04822240ebf482aedc452d6b5db5c36e4829154b193c23c3cc1",
     "version": "d038ca8723e1",
-    "requirements": "Uses Mu services; some requests may require sign-in or credits."
+    "requirements": "Uses Mu services; some requests may require sign-in or credits.",
+    "prior_fingerprints": [
+      "a6662f7cca89db672bd32d5afeae08daeb72a028e6597f792ae218b0b17222c5"
+    ]
   },
   {
     "slug": "word-counter",
@@ -1617,7 +1711,10 @@
     "requires_mu": false,
     "package": "packages/word-counter-6f854ac61451f352.json",
     "sha256": "6f854ac61451f3524f6cc8185eaf710753fcf8cdfb202959a9b338ccf3a8f8b3",
-    "version": "6f854ac61451"
+    "version": "6f854ac61451",
+    "prior_fingerprints": [
+      "056cd2c21a8e4592ef0ed3201eb15cc4dcafdef09706f227c6537eded9d0c4f3"
+    ]
   },
   {
     "slug": "word-frequency",
@@ -1657,6 +1754,9 @@
     "package": "packages/world-explorer-20ba60e7770a9b22.json",
     "sha256": "20ba60e7770a9b22f44c1b744a8931281171910766991eb1ad650d70730c60b4",
     "version": "20ba60e7770a",
-    "requirements": "Uses externally hosted images."
+    "requirements": "Uses externally hosted images.",
+    "prior_fingerprints": [
+      "79847d3e72d794e737c93b42d1b46af58d8c5627910e5423a134c5f2c3adfebb"
+    ]
   }
 ]
