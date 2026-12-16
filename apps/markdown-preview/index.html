@@ -6,7 +6,7 @@ h1{font-size:clamp(26px,5vw,39px);letter-spacing:-.046em;line-height:1.1;margin:
 #fields{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}label{font-size:14px;font-weight:600;display:block;min-width:0}input,textarea,select,button{border:1px solid #c9d4cf;border-radius:10px;font:inherit;font-size:16px;padding:10px 12px;color:inherit;background:#fff;max-width:100%;min-height:46px}input,textarea,select{display:block;width:100%;font-weight:400;margin-top:5px;background:#fafbf9}textarea{min-height:128px;resize:vertical}input[type=file]{padding:22px 12px;border:2px dashed var(--a);background:var(--t)}input[type=color]{height:56px;padding:4px}button,::file-selector-button{cursor:pointer;font-weight:600;color:var(--a);background:var(--t);border:none}::file-selector-button{padding:8px;margin-right:10px;background:white;border-radius:8px}
 button:first-child,#save{background:var(--a);color:white}button:hover{filter:brightness(.94)}button:disabled{opacity:.5}#buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}#buttons:empty{margin:0}
 #view{margin-top:20px;overflow:auto}canvas,video,audio{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:8px;touch-action:none}canvas{background:#f1f3f0}pre{font:500 16px/1.6 ui-monospace,monospace;white-space:pre-wrap;background:var(--t);border-radius:14px;padding:18px;margin:12px 0;overflow-wrap:anywhere;max-height:55vh;overflow:auto}pre:empty,#view:empty{display:none}#msg{color:#8f321d;overflow-wrap:anywhere;margin-top:10px}footer{font-size:13px;color:#566562;padding:16px 6px}table{border-collapse:collapse}td,th{border:1px solid #dbe1de;padding:6px}button:focus-visible,input:focus-visible{outline:3px solid #eea93c;outline-offset:2px}
-</style></head><body><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#a23c36"/><path d="M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="58" r="2" fill="#ffd696"/></svg><div><small>Documents</small><h1>Markdown Preview</h1></div></header><section><p>Preview headings, lists and paragraphs and save the source.</p><div id="fields"></div><div id="buttons"></div><div id="view"></div><pre id="out"></pre><div id="msg" role="status"></div><button hidden id="save">Save</button></section><footer>Runs in this browser. Your input stays on this device.</footer></main>
+</style></head><body><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#a23c36"/><path d="M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="58" r="2" fill="#ffd696"/></svg><div><small>Documents</small><h1>Markdown Preview</h1></div></header><section><p>Preview headings, lists and paragraphs and save the source.</p><div id="fields"></div><div id="buttons"></div><div id="view"></div><pre id="out"></pre><div id="msg" role="status"></div><button hidden id="save">Save</button></section><footer>Local until you choose to send input to a specialist.</footer></main>
 <script>
 'use strict'
 const n=8, $=id=>document.getElementById(id), box=$('view'),out=$('out'),msg=$('msg'),save=$('save')
@@ -120,5 +120,28 @@ if(n===1){
  if(n===9){const w=s.match(/\S+/g)?.length||0;show(w+' words · '+Math.ceil(w/read(opt,1))+' pages')}
  })
 }
+
+// Discovery sends no form data. Only an explicit action requests a run.
+;(async()=>{
+ const kind='agents',slug='documentation-writer',api=window.mu?.[kind]
+ if(!api?.available||!await api.available(slug))return
+ const readInput=()=>Array.from($('fields').querySelectorAll('textarea,input:not([type=file]),select')).map(x=>x.parentElement.firstChild.textContent+'\n'+x.value).join('\n\n')
+ const label=slug.split('-').join(' ')
+ const note=el('p',$('buttons'),'Optional · Send the fields above to the '+label+' '+(kind==='agents'?'agent':'workflow')+'. May use credits.')
+ const result=el('pre',note.parentElement)
+ result.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;flex-basis:100%'
+ const action=el('button',$('buttons'),'Run '+label)
+ action.onclick=async()=>{
+  const input=readInput()
+  action.disabled=true
+  result.textContent='Working…'
+  try{
+   const answer=await api.run(slug,input)
+   result.textContent=readInput()===input?answer:'Input changed. Run again to update the result.'
+  }catch(e){result.textContent=e.message||'Unable to run specialist.'}
+  finally{action.disabled=false}
+ }
+ $('fields').addEventListener('input',()=>result.textContent='')
+})().catch(()=>{})
 
 </script></body></html>

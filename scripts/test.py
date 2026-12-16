@@ -4,6 +4,7 @@ import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable,str(ROOT/'scripts/test_publish.py')],check=True)
 subprocess.run([sys.executable,str(ROOT/'scripts/test_catalog.py')],check=True)
+subprocess.run([sys.executable,str(ROOT/"scripts/test_specialists.py")],check=True)
 for app in sorted((ROOT/'apps').iterdir()):
  if not (app/'app.json').exists():continue
  subprocess.run(['node',str(app/'test.cjs')],check=True)

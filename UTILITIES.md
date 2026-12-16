@@ -1,6 +1,6 @@
 # 100 small utilities
 
-Start with a task people already recognise. Each tool opens directly into the work, without a tour. The links below are market references for the categories. They show comparable products, not measured demand, rankings or revenue. All code runs locally except for optional assistance in Meeting Notes and shared votes in Live Poll.
+Start with a task people already recognise. Each tool opens directly into the work, without a tour. The links below are market references for the categories. They show comparable products, not measured demand, rankings or revenue. All code runs locally except for optional specialist requests in 12 tools and shared votes in Live Poll.
 
 ## First ten to promote
 
@@ -12,7 +12,7 @@ Start with Image Resizer, PDF Editor, Photo Compressor, Photos to PDF, Invoice M
 - PDF Editor works on unencrypted files. It merges, reorders, rotates, numbers and adds text on top of pages. It does not reflow existing text, verify signatures, apply secure redaction or run OCR. The bundled standard font supports a limited character set. See [PDF24](https://tools.pdf24.org/en/) for other common PDF jobs.
 - A future WebAssembly trial should target OCR or an audio format the browser cannot decode. First measure download size, processing time, memory use and mobile stability against the native version. See [FreeConvert](https://www.freeconvert.com/) for conversion categories.
 - Meeting Notes starts as a local editor. On Mu the user can explicitly submit a draft to Micro. Live Poll stores public questions and votes with account identifiers. Poll IDs locate records and do not protect them. This is a casual group decision tool. It checks the latest 200 votes every ten seconds for five minutes while visible.
-- Hosted downloads require Mu's confirmed Save file bridge. Standalone pages use a normal browser download. No new agent endpoints or per-app servers are needed.
+- Hosted downloads require Mu's confirmed Save file bridge. Standalone pages use a normal browser download. Optional specialists use the shared catalogue bridge described in [Specialists](SPECIALISTS.md).
 
 ## Images
 

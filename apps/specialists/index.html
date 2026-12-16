@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specialists</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#1d3430;font:16px/1.5 system-ui}main{max-width:720px;margin:auto;padding:clamp(16px,5vw,40px)}
+h1{font-size:2rem;letter-spacing:-.04em;margin:0}p{margin:.5rem 0 1rem;color:#48635e}
+select,input,textarea,button{font:inherit;padding:10px 12px;border:1px solid #b8c8c4;border-radius:10px;background:white;color:inherit;max-width:100%;min-width:0}
+select,input,textarea{width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:140px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],#run{color:white;background:#184d41;border-color:#184d41}
+nav,footer{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #34806b;padding:0 16px}#result:empty{display:none}
+</style></head>
+<body><main><h1>Specialists</h1><p id="status" role="status">Looking for installed specialists…</p>
+<section hidden id="panel"><nav aria-label="Type"><button id="agent" aria-pressed="true">Agents</button><button id="workflow" aria-pressed="false">Workflows</button></nav>
+<label>Search<input id="search" type="search" placeholder="Find a task"></label>
+<label>Choose a task<select id="choice"></select></label>
+<p id="description"></p>
+<label>Your request<textarea id="input" placeholder="Describe what you need or try an example"></textarea></label>
+<footer><button id="example">Use example</button><button id="run">Review and run</button></footer>
+<p>Sign in to run. Mu will show the request and any credit cost before you approve. Leave out private information.</p></section>
+<div id="result" role="status"></div></main>
+<script>
+const $=id=>document.getElementById(id)
+let entries=[],kind='agent',busy=false
+function current(){return entries.find(e=>e.kind===kind&&e.slug===$('choice').value)}
+function describe(){
+ const item=current()
+ $('description').textContent=item?item.description+' · '+item.calls+(item.calls===1?' call':' calls'):'No matching tasks.'
+ $('example').disabled=$('run').disabled=busy||!item
+}
+function update(){
+ const q=$('search').value.trim().toLowerCase()
+ $('choice').replaceChildren()
+ for(const item of entries.filter(e=>e.kind===kind&&(e.name+' '+e.description).toLowerCase().includes(q))){
+ $('choice').add(new Option(item.name,item.slug))
+ }
+ describe()
+}
+for(const tab of ['agent','workflow'])$(tab).onclick=()=>{
+ kind=tab
+ for(const k of ['agent','workflow'])$(k).setAttribute('aria-pressed',String(k===kind))
+ $('search').value='';update()
+}
+$('search').oninput=update;$('choice').onchange=describe
+$('example').onclick=()=>{$('input').value=current().example}
+$('run').onclick=async()=>{
+ const task=current(),question=$('input').value.trim()
+ if(!task||busy)return
+ if(!question){$('input').focus();return}
+ busy=true;describe()
+ $('result').textContent='Waiting for '+task.name+'…'
+ try{
+ const answer=await window.mu[task.kind+'s'].run(task.slug,question)
+ $('result').textContent=task.name+'\n\n'+answer
+ }catch(e){$('result').textContent=e.message||'Could not run this task.'}
+ finally{busy=false;describe()}
+}
+async function load(){
+ if(!window.mu?.agents||!window.mu?.workflows){$('status').textContent='Open this app on a Mu server with catalogue support.';return}
+ entries=(await Promise.all([mu.agents.list(),mu.workflows.list()])).flat()
+ if(!entries.length){$('status').textContent='No specialists installed. Ask your operator to configure a catalogue.';return}
+ $('status').textContent='Choose one agent or a sequence of steps.'
+ $('panel').hidden=false;update()
+}
+load().catch(()=>$('status').textContent='Could not load the installed catalogue.')
+</script></body></html>
