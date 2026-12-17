@@ -203,7 +203,7 @@ Mu server with all six public apps and Playwright installed locally.
 
 ## Utilities
 
-[Explore 100 utilities and their market references](UTILITIES.md).
+[Explore the available utilities and their market references](UTILITIES.md).
 The ten families share source in `shared/pocket`. Each generated document
 runs independently. Edit the family module and rebuild the collection with
 `python3 shared/pocket/build.py`, then run `python3 scripts/build.py` to

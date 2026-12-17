@@ -9,8 +9,15 @@ function fixture(name,source){
 }
 const wav=fixture('tone.wav','sine=frequency=600'),movie=fixture('clip.webm','color=c=blue:s=160x90:r=5')
 const root=path.resolve(__dirname,'..')
-const slugs=fs.readFileSync(path.join(root,'shared/pocket/list.txt'),'utf8').trim().split('\n').filter(l=>!l.startsWith('#')).map(l=>l.split('|')[0].toLowerCase().replace(/[^a-z0-9]+/g,'-'))
-assert.equal(new Set(slugs).size,100)
+let family=-1
+const entries=fs.readFileSync(path.join(root,'shared/pocket/list.txt'),'utf8').trim().split('\n').flatMap(line=>{
+ if(line.startsWith('# ')){family++;return []}
+ const [slot,name]=line.split('|')
+ assert(Number.isInteger(Number(slot))&&Number(slot)>=0&&Number(slot)<10)
+ return [[family*10+Number(slot),name.toLowerCase().replace(/[^a-z0-9]+/g,'-')]]
+})
+assert.equal(new Set(entries.map(([i])=>i)).size,entries.length)
+assert.equal(new Set(entries.map(([,slug])=>slug)).size,entries.length)
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
  try{
@@ -39,7 +46,7 @@ assert.equal(new Set(slugs).size,100)
  await p.waitForFunction(()=>{const y=document.querySelector('#view').scrollTop;return y>0&&y<20})
  for(const width of [360,1280]){
  await p.setViewportSize({width,height:850})
- for(const [i,slug] of slugs.entries()){
+ for(const [i,slug] of entries){
  try{
  require(path.join(root,'apps',slug,'test.cjs'))
  await p.goto('file://'+path.join(root,'apps',slug,'index.html'))
@@ -82,7 +89,7 @@ assert.equal(new Set(slugs).size,100)
  assert(!await p.evaluate(()=>document.querySelector('#out').textContent.includes('NaN')))
  }catch(e){console.error(width,slug,e.message.slice(0,130),await p.locator('#msg').textContent().catch(()=>''));errors.push(slug)}
  }
- console.log(width,slugs.length,'tested')
+ console.log(width,entries.length,'tested')
  }
  assert.deepEqual(errors,[])
  }finally{await b.close();fs.rmSync(temp,{recursive:true,force:true})}
