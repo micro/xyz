@@ -1,12 +1,14 @@
-# Specialists
+# Agents and workflows
+
+Agents define instructions and the services they can use. Workflows are reusable processes executed by agents. The current portable format runs the steps in order using the input you provide.
 
 Install this repository as a reviewed local checkout. Point MU_CATALOGUE_DIR at its root and restart [Mu](https://github.com/micro/mu). Configure a local or hosted model. You can also copy individual directories into a separate root, keeping the agents and workflows folders. Include every agent referenced by a workflow. There are no automatic model purchases or external registrations. Running a task may incur provider costs.
 
-Install the [Specialists app](apps/specialists) through the normal app catalogue. It lists the tasks available on the host, filters by description and loads editable sample requests. Review the submitted text and credit estimate before a run. The public service allowlist is enforced by Mu. An empty service list means text only. Model output needs review. Research prompts require sources but cannot guarantee their accuracy.
+Install the [catalogue runner](apps/specialists) (currently named Specialists) through the normal app catalogue. It lists the tasks available on the host, filters by description and loads editable sample requests. Review the submitted text and credit estimate before a run. The public service allowlist is enforced by Mu. An empty service list means text only. Model output needs review. Research prompts require sources but cannot guarantee their accuracy.
 
 ## App integrations
 
-Meeting Notes, Plain Text Editor and CSV Viewer can run Meeting Follow Up, Document Review and Dataset Brief. Word Counter, Text Compare, CSV to JSON, JSON Formatter, Invoice Maker, Letter Writer, Markdown Preview, Reading View and Teleprompter can ask an individual specialist. File bytes remain local. The optional action sends the text in the form, including any text loaded from files. Buttons appear only when dependencies are available. Standalone tools continue to work without Mu.
+Meeting Notes, Plain Text Editor and CSV Viewer can run Meeting Follow Up, Document Review and Dataset Brief. Word Counter, Text Compare, CSV to JSON, JSON Formatter, Invoice Maker, Letter Writer, Markdown Preview, Reading View and Teleprompter can call an individual agent. File bytes remain local. The optional action sends the text in the form, including any text loaded from files. Buttons appear only when dependencies are available. Standalone tools continue to work without Mu.
 
 ## Commercial pilot
 
@@ -38,12 +40,12 @@ Before enabling each offer, verify sources, recalculate figures, test missing da
 
 ### Run a Personal Brief
 
-Select **Personal Brief** in the Specialists app, replace its sample with the current
+Select **Personal Brief** in the catalogue runner, replace its sample with the current
 date, local time/timezone and the events, tasks or message summaries you choose to
 share, then review the submitted text and quoted cost. The same workflow can be
 run from the catalogue API, on demand, at any time of day.
 
-Its two existing text-only specialists do not query the user's inbox or calendar,
+Its two existing text-only agents do not query the user's inbox or calendar,
 call public search providers, send messages or change schedules. The submitted
 context and intermediate result may reach the configured model provider. Include
 only information you are comfortable submitting. With missing context, the brief
