@@ -1,110 +1,67 @@
 # Images
-Image Resizer|Resize an image to a precise width or height and keep its proportions.
-Photo Compressor|Compare JPEG quality and file size before saving a smaller photo.
-Image Cropper|Cut out a rectangular region using pixel coordinates.
-Image Converter|Convert an image to PNG, JPEG or WebP.
-Photo Rotator|Turn a sideways photo upright or flip it horizontally.
-Watermark Studio|Add a custom text watermark to your photo.
-Avatar Maker|Crop a portrait into a circular PNG with transparent corners.
-Image Border|Frame a picture with a solid colour and adjustable margin.
-Social Cover|Fit a picture to a landscape post, story or square cover.
-Photo Filters|Adjust brightness, saturation and contrast with a live preview.
+0|Image Resizer|Resize an image to a precise width or height and keep its proportions.
+1|Photo Compressor|Compare JPEG quality and file size before saving a smaller photo.
+2|Image Cropper|Cut out a rectangular region using pixel coordinates.
+3|Image Converter|Convert an image to PNG, JPEG or WebP.
+4|Photo Rotator|Turn a sideways photo upright or flip it horizontally.
+5|Watermark Studio|Add a custom text watermark to your photo.
+6|Avatar Maker|Crop a portrait into a circular PNG with transparent corners.
+8|Social Cover|Fit a picture to a landscape post, story or square cover.
+9|Photo Filters|Adjust brightness, saturation and contrast with a live preview.
 # Graphics
-Pixel Art Maker|Turn a photograph into a blocky mosaic.
-Palette Extractor|Find the most frequent colours in a picture.
-Colour Picker|Tap a pixel to copy its hex and RGB values.
-Photo Strip|Combine several images in a vertical strip.
-Contact Sheet|Arrange up to twelve photos on a printable grid.
-Image Inspector|Check an image’s dimensions, aspect ratio and file size.
-Favicon Maker|Make a square PNG icon at a standard browser size.
-Caption Maker|Add a caption above and below an image.
-Photo Negative|Invert the colours of an image.
-Duotone Maker|Map shadows and highlights onto two colours.
+0|Pixel Art Maker|Turn a photograph into a blocky mosaic.
+1|Palette Extractor|Find the most frequent colours in a picture.
+2|Colour Picker|Tap a pixel to copy its hex and RGB values.
+4|Contact Sheet|Arrange up to twelve photos on a printable grid.
+5|Image Inspector|Check an image’s dimensions, aspect ratio and file size.
+6|Favicon Maker|Make a square PNG icon at a standard browser size.
+7|Caption Maker|Add a caption above and below an image.
 # Documents
-PDF Editor|Merge, reorder, rotate, number and annotate PDF pages.
-Photos to PDF|Combine photos into an A4 PDF with one picture per page.
-Letter Writer|Lay out a dated letter and download a printable PDF.
-Invoice Maker|Itemise work and export a simple PDF invoice.
-Sign Maker|Draw a signature on a transparent background and save it as a PNG.
-Plain Text Editor|Open, edit and save a UTF-8 text file.
-Reading View|Turn pasted text into a quiet page with adjustable type and line spacing.
-Teleprompter|Scroll a script at a speed you control.
-Markdown Preview|Preview headings, lists and paragraphs and save the source.
-Page Planner|Estimate how many pages a draft will fill.
+0|PDF Editor|Merge, reorder, rotate, number and annotate PDF pages.
+1|Photos to PDF|Combine photos into an A4 PDF with one picture per page.
+2|Letter Writer|Lay out a dated letter and download a printable PDF.
+3|Invoice Maker|Itemise work and export a simple PDF invoice.
+4|Sign Maker|Draw a signature on a transparent background and save it as a PNG.
+5|Plain Text Editor|Open, edit and save a UTF-8 text file.
+6|Reading View|Turn pasted text into a quiet page with adjustable type and line spacing.
+7|Teleprompter|Scroll a script at a speed you control.
+8|Markdown Preview|Preview headings, lists and paragraphs and save the source.
 # Text
-Word Counter|Count words, characters, reading time and the most frequent words.
-Case Converter|Switch between title, sentence, upper and lower case.
-Duplicate Remover|Keep only the first occurrence of each line.
-Slug Maker|Turn each title into a web address segment.
-List Sorter|Sort lines alphabetically or by embedded numbers.
-Find and Replace|Replace literal text throughout a document.
-Whitespace Cleaner|Tidy indentation, repeated spaces and blank lines.
-Line Numbering|Add line numbers from a custom starting point.
-Word Frequency|Rank the most common words in a passage.
-Text Compare|See which lines changed between two versions.
+0|Word Counter|Count words, characters, reading time and the most frequent words.
+8|Word Frequency|Rank the most common words in a passage.
+9|Text Compare|See which lines changed between two versions.
 # Data
-JSON Formatter|Validate, indent or compact JSON.
-URL Encoder|Encode or decode a URL component.
-Base64 Text|Convert between Unicode text and Base64.
-CSV to JSON|Turn a CSV table with a header row into JSON objects.
-JSON to CSV|Export a flat array of objects as a CSV table.
-CSV Viewer|Open a comma-separated file and search its rows.
-HTML Escaper|Escape special characters for displaying plain text in HTML.
-Number Base|Convert integers between binary, decimal, hexadecimal and octal.
-Unicode Inspector|Inspect each character and its Unicode code point.
-UUID Maker|Generate random version 4 identifiers for test data.
+0|JSON Formatter|Validate, indent or compact JSON.
+3|CSV to JSON|Turn a CSV table with a header row into JSON objects.
+4|JSON to CSV|Export a flat array of objects as a CSV table.
+5|CSV Viewer|Open a comma-separated file and search its rows.
 # Time
-Day Distance|Count calendar days and weeks between dates.
-Date Shift|Find the date a chosen number of days before or after today.
-Working Days|Count weekdays between two dates, including both ends.
-Time Sum|Add durations expressed as hours and minutes.
-Time Difference|Measure a shift that may cross midnight.
-Time Zone Buddy|See one instant in cities around the world.
-Unix Time|See the live Unix timestamp and convert between seconds and UTC dates.
-Calendar Invite|Create a downloadable calendar event with a start and end.
-Countdown Clock|See how long is left until an event.
-Meeting Slots|Divide a block of time into appointments with breaks.
+5|Time Zone Buddy|See one instant in cities around the world.
+6|Unix Time|See the live Unix timestamp and convert between seconds and UTC dates.
+7|Calendar Invite|Create a downloadable calendar event with a start and end.
+8|Countdown Clock|See how long is left until an event.
+9|Meeting Slots|Divide a block of time into appointments with breaks.
 # Measure
-Recipe Scale|Resize an ingredient for a different number of portions.
-Tile Calculator|Estimate how many square tiles cover a floor.
-Pace Calculator|Convert distance and finish time to minutes per kilometre.
-Aspect Ratio|Calculate the matching height for a resized image.
-Volume Converter|Convert litres to millilitres, US cups and US fluid ounces.
-Temperature Converter|Convert between Celsius, Fahrenheit and Kelvin.
-Length Converter|Convert metres to feet, inches, yards and miles.
-Paint Planner|Estimate litres for a wall from coverage and coats.
-Circle Calculator|Calculate area and circumference from a radius.
-Percentage Calculator|Find a percentage of a number and what remains.
+0|Recipe Scale|Resize an ingredient for a different number of portions.
+3|Aspect Ratio|Calculate the matching height for a resized image.
 # Design
-Colour Ramp|Blend two colours into a palette of hex codes.
-Contrast Checker|Measure contrast between two sRGB colours.
-Gradient Maker|Preview a two-colour gradient and copy the CSS.
-Shadow Designer|Tune a box shadow and copy the CSS.
-Corner Designer|Adjust each corner of a rounded rectangle and copy the CSS.
-Type Scale|Generate a modular font size scale for a website.
-Grid Calculator|Calculate responsive column widths, gutters and margins.
-Screen Density|Estimate a display’s pixels per inch from size and resolution.
-Spacing Scale|Build a consistent scale for padding and margins.
-Placeholder Image|Make a downloadable colour block at exact pixel dimensions.
+1|Contrast Checker|Measure contrast between two sRGB colours.
 # Media
-Audio Trimmer|Keep a selected time range from an audio clip.
-Audio to WAV|Decode a supported audio file and export uncompressed WAV.
-Mono Mixer|Combine stereo channels into one mono track.
-Audio Normaliser|Scale an audio clip to a chosen peak level.
-Reverse Audio|Play a sound backwards and export a WAV file.
-Audio Fades|Fade the start and end of a recording.
-Waveform Maker|Turn an audio file into a waveform graphic.
-Video Frame|Grab a still from a local video at a chosen time.
-Subtitle Shift|Move SRT subtitle times forward or back.
-SRT to VTT|Convert SubRip subtitles to WebVTT for a web player.
+0|Audio Trimmer|Keep a selected time range from an audio clip.
+1|Audio to WAV|Decode a supported audio file and export uncompressed WAV.
+3|Audio Normaliser|Scale an audio clip to a chosen peak level.
+5|Audio Fades|Fade the start and end of a recording.
+7|Video Frame|Grab a still from a local video at a chosen time.
+8|Subtitle Shift|Move SRT subtitle times forward or back.
+9|SRT to VTT|Convert SubRip subtitles to WebVTT for a web player.
 # Everyday
-Focus Timer|Run a countdown for one task at a time.
-Lap Timer|Record lap times with a stopwatch.
-Random Picker|Pick a name from a list without replacement.
-Team Mixer|Shuffle names into balanced groups.
-Packing Checklist|Check off items and export what remains.
-Scoreboard|Keep score for two teams on one screen.
-Trip Splitter|Split a shared expense evenly and account for spare pennies.
-Unit Price|Compare two packs to see which costs less per unit.
-Meeting Notes|Turn notes into a shareable brief with decisions and actions.
-Live Poll|Ask a public yes-or-no question and see votes from other people on this Mu server.
+0|Focus Timer|Run a countdown for one task at a time.
+1|Lap Timer|Record lap times with a stopwatch.
+2|Random Picker|Pick a name from a list without replacement.
+3|Team Mixer|Shuffle names into balanced groups.
+4|Packing Checklist|Check off items and export what remains.
+5|Scoreboard|Keep score for two teams on one screen.
+6|Trip Splitter|Split a shared expense evenly and account for spare pennies.
+7|Unit Price|Compare two packs to see which costs less per unit.
+8|Meeting Notes|Turn notes into a shareable brief with decisions and actions.
+9|Live Poll|Ask a public yes-or-no question and see votes from other people on this Mu server.

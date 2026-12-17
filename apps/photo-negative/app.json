@@ -1,8 +1,0 @@
-{
-  "slug": "photo-negative",
-  "name": "Photo Negative",
-  "description": "Invert the colours of an image.",
-  "tags": "utilities,graphics",
-  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-  "requires_mu": false
-}

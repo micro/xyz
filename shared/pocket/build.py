@@ -18,14 +18,14 @@ paths=[
 'M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37',
 'M14 16H50V50H14ZM21 32L29 40L44 24']
 def entries():
-    i=0
     for line in (HERE/'list.txt').read_text().splitlines():
         if line.startswith('# '):
-            family=line[2:];i=0;continue
-        name,desc=line.split('|')
+            family=line[2:];continue
+        # Explicit slots keep the shared family-module dispatch stable when
+        # a utility is removed. There are no entries for removed apps.
+        slot,name,desc=line.split('|',2)
         slug=re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
-        yield slug,name,desc,family,i
-        i+=1
+        yield slug,name,desc,family,int(slot)
 def metadata(item):
     slug,name,desc,family,n=item
     j=families.index(family)

@@ -85,18 +85,6 @@
     "version": "da72479f9747"
   },
   {
-    "slug": "base64-text",
-    "name": "Base64 Text",
-    "description": "Convert between Unicode text and Base64.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/base64-text/index.html",
-    "requires_mu": false,
-    "package": "packages/base64-text-1c4e0da160830bd7.json",
-    "sha256": "1c4e0da160830bd70b129dbdfe13bc21f4b4f119c80dc38301c68d5487a15362",
-    "version": "1c4e0da16083"
-  },
-  {
     "slug": "binary-stars",
     "name": "Binary Stars",
     "description": "Change the masses and separation of two stars and trace their orbits around a shared centre.",
@@ -136,30 +124,6 @@
     "version": "ba47dcaed343"
   },
   {
-    "slug": "case-converter",
-    "name": "Case Converter",
-    "description": "Switch between title, sentence, upper and lower case.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/case-converter/index.html",
-    "requires_mu": false,
-    "package": "packages/case-converter-19937c3cdccf8448.json",
-    "sha256": "19937c3cdccf844897c0adbbe22704a590636a200bcef0063ccf5222123c31f0",
-    "version": "19937c3cdccf"
-  },
-  {
-    "slug": "circle-calculator",
-    "name": "Circle Calculator",
-    "description": "Calculate area and circumference from a radius.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/circle-calculator/index.html",
-    "requires_mu": false,
-    "package": "packages/circle-calculator-f3f32b04c1cfb582.json",
-    "sha256": "f3f32b04c1cfb582a0b1226ba7d86aef30cf035aba1ceab6482f8d0bfd238411",
-    "version": "f3f32b04c1cf"
-  },
-  {
     "slug": "colour-club",
     "name": "Colour Club",
     "description": "Draw, paint by numbers, launch fireworks and pop balloons. Pick an animal to keep your own pictures.",
@@ -188,18 +152,6 @@
     "package": "packages/colour-picker-0f54322591ad95c3.json",
     "sha256": "0f54322591ad95c3838f614dc557d0ba8bdfbe7df08dcfb18711d0bad080a15f",
     "version": "0f54322591ad"
-  },
-  {
-    "slug": "colour-ramp",
-    "name": "Colour Ramp",
-    "description": "Blend two colours into a palette of hex codes.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/colour-ramp/index.html",
-    "requires_mu": false,
-    "package": "packages/colour-ramp-0a2983db1b1418a1.json",
-    "sha256": "0a2983db1b1418a17a7abc6580691f4d0805fe783230e1ea65290bf6193b590a",
-    "version": "0a2983db1b14"
   },
   {
     "slug": "community",
@@ -240,18 +192,6 @@
     "package": "packages/contrast-checker-c6c481dcf251c4a1.json",
     "sha256": "c6c481dcf251c4a1a759cf0de3494d16d553d41658bd68d5f01228a05e6a9a55",
     "version": "c6c481dcf251"
-  },
-  {
-    "slug": "corner-designer",
-    "name": "Corner Designer",
-    "description": "Adjust each corner of a rounded rectangle and copy the CSS.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/corner-designer/index.html",
-    "requires_mu": false,
-    "package": "packages/corner-designer-6c6f99469ffe548b.json",
-    "sha256": "6c6f99469ffe548b780345b894de36850ee223f4d4d0b4dd81272bfb566f72b2",
-    "version": "6c6f99469ffe"
   },
   {
     "slug": "countdown-clock",
@@ -312,54 +252,6 @@
     ]
   },
   {
-    "slug": "date-shift",
-    "name": "Date Shift",
-    "description": "Find the date a chosen number of days before or after today.",
-    "tags": "utilities,time",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/date-shift/index.html",
-    "requires_mu": false,
-    "package": "packages/date-shift-a23b4a7c80de09cd.json",
-    "sha256": "a23b4a7c80de09cd4449f84af4e3a45faec98f946231c856d095ac78218daa6f",
-    "version": "a23b4a7c80de"
-  },
-  {
-    "slug": "day-distance",
-    "name": "Day Distance",
-    "description": "Count calendar days and weeks between dates.",
-    "tags": "utilities,time",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/day-distance/index.html",
-    "requires_mu": false,
-    "package": "packages/day-distance-276989e027654b2f.json",
-    "sha256": "276989e027654b2f0c4088269ab7d4fe11db9f280a33f174b0f1af467cd00ff8",
-    "version": "276989e02765"
-  },
-  {
-    "slug": "duotone-maker",
-    "name": "Duotone Maker",
-    "description": "Map shadows and highlights onto two colours.",
-    "tags": "utilities,graphics",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/duotone-maker/index.html",
-    "requires_mu": false,
-    "package": "packages/duotone-maker-99efa5ed3ba7fa1a.json",
-    "sha256": "99efa5ed3ba7fa1a74b4e8664e0b245b12a838a761840e2df51e993698e519e0",
-    "version": "99efa5ed3ba7"
-  },
-  {
-    "slug": "duplicate-remover",
-    "name": "Duplicate Remover",
-    "description": "Keep only the first occurrence of each line.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/duplicate-remover/index.html",
-    "requires_mu": false,
-    "package": "packages/duplicate-remover-64b2099aabd59c6b.json",
-    "sha256": "64b2099aabd59c6be998a5a2581e39a1783d282e618eeea685c185eb234b0e3d",
-    "version": "64b2099aabd5"
-  },
-  {
     "slug": "fact-cards",
     "name": "Fact Cards",
     "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",
@@ -403,18 +295,6 @@
     ]
   },
   {
-    "slug": "find-and-replace",
-    "name": "Find and Replace",
-    "description": "Replace literal text throughout a document.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/find-and-replace/index.html",
-    "requires_mu": false,
-    "package": "packages/find-and-replace-d3a011f669fe4dbd.json",
-    "sha256": "d3a011f669fe4dbdb2e5dfc5eeec9596752c8131c5d0fe63164187dc608cca25",
-    "version": "d3a011f669fe"
-  },
-  {
     "slug": "focus-queue",
     "name": "Focus Queue",
     "description": "Pick a task, run a focus session and take a short break. Track completed sessions and tasks.",
@@ -437,54 +317,6 @@
     "package": "packages/focus-timer-456a9c58578284dd.json",
     "sha256": "456a9c58578284dd4dc97058608450bf44c09cfdc7af506f8a7126d00b4e858b",
     "version": "456a9c585782"
-  },
-  {
-    "slug": "gradient-maker",
-    "name": "Gradient Maker",
-    "description": "Preview a two-colour gradient and copy the CSS.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/gradient-maker/index.html",
-    "requires_mu": false,
-    "package": "packages/gradient-maker-b96478818bc55ee0.json",
-    "sha256": "b96478818bc55ee08a3982993092d1cfd2e0489cba79b7a9af7fa3875eb2b7fb",
-    "version": "b96478818bc5"
-  },
-  {
-    "slug": "grid-calculator",
-    "name": "Grid Calculator",
-    "description": "Calculate responsive column widths, gutters and margins.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/grid-calculator/index.html",
-    "requires_mu": false,
-    "package": "packages/grid-calculator-5e01d5336b861ffc.json",
-    "sha256": "5e01d5336b861ffce586c565d5862337c5ec32755c4d6c90337c4bc6d268a6a3",
-    "version": "5e01d5336b86"
-  },
-  {
-    "slug": "html-escaper",
-    "name": "HTML Escaper",
-    "description": "Escape special characters for displaying plain text in HTML.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/html-escaper/index.html",
-    "requires_mu": false,
-    "package": "packages/html-escaper-cf26bde6698e15ec.json",
-    "sha256": "cf26bde6698e15ece0e5a608e201d8288cfc5beeb3bfa6aee136e8d7f3c72070",
-    "version": "cf26bde6698e"
-  },
-  {
-    "slug": "image-border",
-    "name": "Image Border",
-    "description": "Frame a picture with a solid colour and adjustable margin.",
-    "tags": "utilities,images",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#176257\"/><path d=\"M14 15H50V49H14ZM14 42L25 29L34 38L42 31L50 39M40 23h2\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/image-border/index.html",
-    "requires_mu": false,
-    "package": "packages/image-border-68f6b83ffe44155d.json",
-    "sha256": "68f6b83ffe44155d2e628965da3569f39b3d4c17d889da48bd753a8ed6e94ca2",
-    "version": "68f6b83ffe44"
   },
   {
     "slug": "image-converter",
@@ -653,18 +485,6 @@
     ]
   },
   {
-    "slug": "length-converter",
-    "name": "Length Converter",
-    "description": "Convert metres to feet, inches, yards and miles.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/length-converter/index.html",
-    "requires_mu": false,
-    "package": "packages/length-converter-98e249ed7b583218.json",
-    "sha256": "98e249ed7b58321821f05f18454c9eeff3e6b32037091421b65c752b9ba36e7d",
-    "version": "98e249ed7b58"
-  },
-  {
     "slug": "letter-writer",
     "name": "Letter Writer",
     "description": "Lay out a dated letter and download a printable PDF.",
@@ -678,30 +498,6 @@
     "prior_fingerprints": [
       "d61fde38a9904ee3ead1dadb4b06aa09a8bc973f4144891bf540111218284ef4"
     ]
-  },
-  {
-    "slug": "line-numbering",
-    "name": "Line Numbering",
-    "description": "Add line numbers from a custom starting point.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/line-numbering/index.html",
-    "requires_mu": false,
-    "package": "packages/line-numbering-a97312b92315da6f.json",
-    "sha256": "a97312b92315da6fa44eccdebe57f3835b57eb747559143d168b036a5addd8b6",
-    "version": "a97312b92315"
-  },
-  {
-    "slug": "list-sorter",
-    "name": "List Sorter",
-    "description": "Sort lines alphabetically or by embedded numbers.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/list-sorter/index.html",
-    "requires_mu": false,
-    "package": "packages/list-sorter-9154a6f3f708d8f2.json",
-    "sha256": "9154a6f3f708d8f2e0c2c8d1e94d6d9a610967ea8c1d80e8d3e0ff76e497f33f",
-    "version": "9154a6f3f708"
   },
   {
     "slug": "live-poll",
@@ -780,18 +576,6 @@
     "version": "a19a54b93c71"
   },
   {
-    "slug": "mono-mixer",
-    "name": "Mono Mixer",
-    "description": "Combine stereo channels into one mono track.",
-    "tags": "utilities,media",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/mono-mixer/index.html",
-    "requires_mu": false,
-    "package": "packages/mono-mixer-e3f14a52b55f2b70.json",
-    "sha256": "e3f14a52b55f2b707c69dbe459d63e831b2360c1db1adafa6f9371f99aa12e64",
-    "version": "e3f14a52b55f"
-  },
-  {
     "slug": "notes",
     "name": "Notebook",
     "description": "Collect personal notes in one place. Ask Micro for summaries and action items.",
@@ -809,30 +593,6 @@
     ]
   },
   {
-    "slug": "number-base",
-    "name": "Number Base",
-    "description": "Convert integers between binary, decimal, hexadecimal and octal.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/number-base/index.html",
-    "requires_mu": false,
-    "package": "packages/number-base-afa9d04f1a7421b9.json",
-    "sha256": "afa9d04f1a7421b9ca732caaf092bc9b6a152c4e79d445ead3911ccf467bb8f3",
-    "version": "afa9d04f1a74"
-  },
-  {
-    "slug": "pace-calculator",
-    "name": "Pace Calculator",
-    "description": "Convert distance and finish time to minutes per kilometre.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/pace-calculator/index.html",
-    "requires_mu": false,
-    "package": "packages/pace-calculator-44f83491cde8bfd3.json",
-    "sha256": "44f83491cde8bfd35e23c9a38316f153328e7f31f6d81f3aece929c21b5de693",
-    "version": "44f83491cde8"
-  },
-  {
     "slug": "packing-checklist",
     "name": "Packing Checklist",
     "description": "Check off items and export what remains.",
@@ -843,30 +603,6 @@
     "package": "packages/packing-checklist-76ff706d75bd3848.json",
     "sha256": "76ff706d75bd3848be6409008e26b53b1427a046de3fcc794a483265fb335013",
     "version": "76ff706d75bd"
-  },
-  {
-    "slug": "page-planner",
-    "name": "Page Planner",
-    "description": "Estimate how many pages a draft will fill.",
-    "tags": "utilities,documents",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/page-planner/index.html",
-    "requires_mu": false,
-    "package": "packages/page-planner-c06e2639b01ded32.json",
-    "sha256": "c06e2639b01ded32862780bf950f3e691562d241e8f2bdf6a6041d4df2c8d932",
-    "version": "c06e2639b01d"
-  },
-  {
-    "slug": "paint-planner",
-    "name": "Paint Planner",
-    "description": "Estimate litres for a wall from coverage and coats.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/paint-planner/index.html",
-    "requires_mu": false,
-    "package": "packages/paint-planner-3fb610a6109bf799.json",
-    "sha256": "3fb610a6109bf7990978313d9be11158d372ea0151cd6ce37755c000e03cec73",
-    "version": "3fb610a6109b"
   },
   {
     "slug": "palette-extractor",
@@ -927,18 +663,6 @@
     "version": "305d46609c7c"
   },
   {
-    "slug": "percentage-calculator",
-    "name": "Percentage Calculator",
-    "description": "Find a percentage of a number and what remains.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/percentage-calculator/index.html",
-    "requires_mu": false,
-    "package": "packages/percentage-calculator-440654bc5347f729.json",
-    "sha256": "440654bc5347f729b3f8f45dbc593647b4243f128890f8605333041e6eb8b8e3",
-    "version": "440654bc5347"
-  },
-  {
     "slug": "phonics-play",
     "name": "Phonics Play",
     "description": "Hear recorded sounds, blend them and build words. Three small practice sets for early readers, with grown-up support.",
@@ -975,18 +699,6 @@
     "version": "bb1f43bcc440"
   },
   {
-    "slug": "photo-negative",
-    "name": "Photo Negative",
-    "description": "Invert the colours of an image.",
-    "tags": "utilities,graphics",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/photo-negative/index.html",
-    "requires_mu": false,
-    "package": "packages/photo-negative-da1422b50fef7349.json",
-    "sha256": "da1422b50fef7349f3acb42827b6763e27339f697eb2cbd34eff6b65b90140db",
-    "version": "da1422b50fef"
-  },
-  {
     "slug": "photo-rotator",
     "name": "Photo Rotator",
     "description": "Turn a sideways photo upright or flip it horizontally.",
@@ -997,18 +709,6 @@
     "package": "packages/photo-rotator-fdde94e60cb6a2fd.json",
     "sha256": "fdde94e60cb6a2fd20df0f0202da6221302ee2212c8bd598bd2a01a8d3f8112b",
     "version": "fdde94e60cb6"
-  },
-  {
-    "slug": "photo-strip",
-    "name": "Photo Strip",
-    "description": "Combine several images in a vertical strip.",
-    "tags": "utilities,graphics",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/photo-strip/index.html",
-    "requires_mu": false,
-    "package": "packages/photo-strip-be7fff12438057a0.json",
-    "sha256": "be7fff12438057a03a94a0d004ab50ee49d31abdb422b38326ff27c8c5c561e7",
-    "version": "be7fff124380"
   },
   {
     "slug": "photos-to-pdf",
@@ -1048,18 +748,6 @@
     "package": "packages/pixel-art-maker-6a062dcec409c691.json",
     "sha256": "6a062dcec409c691b3cbce66bc32049fedaea8d3b0b04256f084320eb957437e",
     "version": "6a062dcec409"
-  },
-  {
-    "slug": "placeholder-image",
-    "name": "Placeholder Image",
-    "description": "Make a downloadable colour block at exact pixel dimensions.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/placeholder-image/index.html",
-    "requires_mu": false,
-    "package": "packages/placeholder-image-08dfac2abe4953da.json",
-    "sha256": "08dfac2abe4953da9e493705d3b7c65d6587cfae628145c0eb56473573d2970c",
-    "version": "08dfac2abe49"
   },
   {
     "slug": "plain-text-editor",
@@ -1163,18 +851,6 @@
     ]
   },
   {
-    "slug": "reverse-audio",
-    "name": "Reverse Audio",
-    "description": "Play a sound backwards and export a WAV file.",
-    "tags": "utilities,media",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/reverse-audio/index.html",
-    "requires_mu": false,
-    "package": "packages/reverse-audio-cc800faebf989e80.json",
-    "sha256": "cc800faebf989e807461b74b92478ffb9745b496664f9e8395d8cbd3378a0ecc",
-    "version": "cc800faebf98"
-  },
-  {
     "slug": "saturn-rings",
     "name": "Saturn’s Rings",
     "description": "Orbit a striped gas giant, change the sunlight and look for the shadow of its rings.",
@@ -1212,30 +888,6 @@
     "package": "packages/scoreboard-e5a7af7bf055b63a.json",
     "sha256": "e5a7af7bf055b63a03bb1bba66e6433e5c4a8584cb270a86d84c97b3aa076d97",
     "version": "e5a7af7bf055"
-  },
-  {
-    "slug": "screen-density",
-    "name": "Screen Density",
-    "description": "Estimate a display’s pixels per inch from size and resolution.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/screen-density/index.html",
-    "requires_mu": false,
-    "package": "packages/screen-density-2fcd087a598e1f23.json",
-    "sha256": "2fcd087a598e1f234a36782393c866646830476956a1aa65bdf3d9dfa2f81a0b",
-    "version": "2fcd087a598e"
-  },
-  {
-    "slug": "shadow-designer",
-    "name": "Shadow Designer",
-    "description": "Tune a box shadow and copy the CSS.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/shadow-designer/index.html",
-    "requires_mu": false,
-    "package": "packages/shadow-designer-d913c420923c96a4.json",
-    "sha256": "d913c420923c96a4652099015e88e17e34aab0f06af7e2c532c2d7f81820d07a",
-    "version": "d913c420923c"
   },
   {
     "slug": "shopping-list",
@@ -1290,18 +942,6 @@
     "version": "4f7b98df42fd"
   },
   {
-    "slug": "slug-maker",
-    "name": "Slug Maker",
-    "description": "Turn each title into a web address segment.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/slug-maker/index.html",
-    "requires_mu": false,
-    "package": "packages/slug-maker-bc105e7122fa2ebc.json",
-    "sha256": "bc105e7122fa2ebcfd93b1d998d95c7b95fa31dcc7997db73e1957aef964b483",
-    "version": "bc105e7122fa"
-  },
-  {
     "slug": "social-cover",
     "name": "Social Cover",
     "description": "Fit a picture to a landscape post, story or square cover.",
@@ -1324,18 +964,6 @@
     "package": "packages/space-explorer-726ac1943a9438a7.json",
     "sha256": "726ac1943a9438a709054b860c585ecda354ac63c2011f63bf142df47105aef8",
     "version": "726ac1943a94"
-  },
-  {
-    "slug": "spacing-scale",
-    "name": "Spacing Scale",
-    "description": "Build a consistent scale for padding and margins.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/spacing-scale/index.html",
-    "requires_mu": false,
-    "package": "packages/spacing-scale-f840e21ed0505b1d.json",
-    "sha256": "f840e21ed0505b1df2de27825b74ec8c933fd19c289d9502c48e082f893a6de8",
-    "version": "f840e21ed050"
   },
   {
     "slug": "specialists",
@@ -1418,18 +1046,6 @@
     ]
   },
   {
-    "slug": "temperature-converter",
-    "name": "Temperature Converter",
-    "description": "Convert between Celsius, Fahrenheit and Kelvin.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/temperature-converter/index.html",
-    "requires_mu": false,
-    "package": "packages/temperature-converter-68d6392bd1c98f36.json",
-    "sha256": "68d6392bd1c98f36e4fd10875c5020256a95c65658ded258c6c79ee44eb2d696",
-    "version": "68d6392bd1c9"
-  },
-  {
     "slug": "text-compare",
     "name": "Text Compare",
     "description": "See which lines changed between two versions.",
@@ -1443,42 +1059,6 @@
     "prior_fingerprints": [
       "df8cc6955a1bf1583b6c577bffeb2e0f7ff3428db1e60394791bd558a74022fa"
     ]
-  },
-  {
-    "slug": "tile-calculator",
-    "name": "Tile Calculator",
-    "description": "Estimate how many square tiles cover a floor.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/tile-calculator/index.html",
-    "requires_mu": false,
-    "package": "packages/tile-calculator-c6ef16a405b1e39c.json",
-    "sha256": "c6ef16a405b1e39cdfd7288a35f20700a5fc835ac24d99f4c12c75bde5b6a625",
-    "version": "c6ef16a405b1"
-  },
-  {
-    "slug": "time-difference",
-    "name": "Time Difference",
-    "description": "Measure a shift that may cross midnight.",
-    "tags": "utilities,time",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/time-difference/index.html",
-    "requires_mu": false,
-    "package": "packages/time-difference-c34e525368ceb3e2.json",
-    "sha256": "c34e525368ceb3e2b96ae2f4a23f901f1efdfc1f3210c0bf98f436fb8d7da7ea",
-    "version": "c34e525368ce"
-  },
-  {
-    "slug": "time-sum",
-    "name": "Time Sum",
-    "description": "Add durations expressed as hours and minutes.",
-    "tags": "utilities,time",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/time-sum/index.html",
-    "requires_mu": false,
-    "package": "packages/time-sum-bd3c724d6cada39e.json",
-    "sha256": "bd3c724d6cada39ec6a1a162a72bf7ab354f0353adfa92fc8f73f1e734cdfd41",
-    "version": "bd3c724d6cad"
   },
   {
     "slug": "time-zone-buddy",
@@ -1503,30 +1083,6 @@
     "package": "packages/trip-splitter-d493f7c415e9592f.json",
     "sha256": "d493f7c415e9592f8b1bafab1fa515763a31217e17d81926e5422fdb864d42d9",
     "version": "d493f7c415e9"
-  },
-  {
-    "slug": "type-scale",
-    "name": "Type Scale",
-    "description": "Generate a modular font size scale for a website.",
-    "tags": "utilities,design",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/type-scale/index.html",
-    "requires_mu": false,
-    "package": "packages/type-scale-3795bc531c0a0d49.json",
-    "sha256": "3795bc531c0a0d499b6d272fbebc74ba1cba24ea42217b8625c5b591467bcbcd",
-    "version": "3795bc531c0a"
-  },
-  {
-    "slug": "unicode-inspector",
-    "name": "Unicode Inspector",
-    "description": "Inspect each character and its Unicode code point.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/unicode-inspector/index.html",
-    "requires_mu": false,
-    "package": "packages/unicode-inspector-5b30410b8076f1e0.json",
-    "sha256": "5b30410b8076f1e024add39e76513f590953a7a3a9fd906e7ffd8d1028aa8cf6",
-    "version": "5b30410b8076"
   },
   {
     "slug": "unit-price",
@@ -1554,30 +1110,6 @@
     "prior_fingerprints": [
       "40a3c1d7fffa4d9d464762fbfc440e1644348238ed53d02e7253e31a4ff3e942"
     ]
-  },
-  {
-    "slug": "url-encoder",
-    "name": "URL Encoder",
-    "description": "Encode or decode a URL component.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/url-encoder/index.html",
-    "requires_mu": false,
-    "package": "packages/url-encoder-9c19cbc63273c2a4.json",
-    "sha256": "9c19cbc63273c2a4224c1113fcd8ae6c518d1f676c8cd07b188c4601ebe1113f",
-    "version": "9c19cbc63273"
-  },
-  {
-    "slug": "uuid-maker",
-    "name": "UUID Maker",
-    "description": "Generate random version 4 identifiers for test data.",
-    "tags": "utilities,data",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/uuid-maker/index.html",
-    "requires_mu": false,
-    "package": "packages/uuid-maker-c2a147124b67f0c8.json",
-    "sha256": "c2a147124b67f0c8d49c7ffa0a05f57c9eb3c74c11cb658efccbc61173fc90c8",
-    "version": "c2a147124b67"
   },
   {
     "slug": "video-frame",
@@ -1610,18 +1142,6 @@
     ]
   },
   {
-    "slug": "volume-converter",
-    "name": "Volume Converter",
-    "description": "Convert litres to millilitres, US cups and US fluid ounces.",
-    "tags": "utilities,measure",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/volume-converter/index.html",
-    "requires_mu": false,
-    "package": "packages/volume-converter-c833f3a7f39bc465.json",
-    "sha256": "c833f3a7f39bc465d95ba1a5829105720957e197750f671c09e5e45ecc402733",
-    "version": "c833f3a7f39b"
-  },
-  {
     "slug": "watermark-studio",
     "name": "Watermark Studio",
     "description": "Add a custom text watermark to your photo.",
@@ -1632,18 +1152,6 @@
     "package": "packages/watermark-studio-ca10cdb7f1ed4070.json",
     "sha256": "ca10cdb7f1ed4070f874ce4209910fecfabc8a3376b098834103b459c3fdb7a6",
     "version": "ca10cdb7f1ed"
-  },
-  {
-    "slug": "waveform-maker",
-    "name": "Waveform Maker",
-    "description": "Turn an audio file into a waveform graphic.",
-    "tags": "utilities,media",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/waveform-maker/index.html",
-    "requires_mu": false,
-    "package": "packages/waveform-maker-191df6a232ec1f2c.json",
-    "sha256": "191df6a232ec1f2cea9b71eb7171d7afb3dfb7f87d6e3517df43224d1f1650e3",
-    "version": "191df6a232ec"
   },
   {
     "slug": "weather-explorer",
@@ -1675,18 +1183,6 @@
     "package": "packages/whiteboard-be3d00ba1a77f7c2.json",
     "sha256": "be3d00ba1a77f7c205731ed8a815e55bccf945754a19881c316b7ca358f49fa8",
     "version": "be3d00ba1a77"
-  },
-  {
-    "slug": "whitespace-cleaner",
-    "name": "Whitespace Cleaner",
-    "description": "Tidy indentation, repeated spaces and blank lines.",
-    "tags": "utilities,text",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/whitespace-cleaner/index.html",
-    "requires_mu": false,
-    "package": "packages/whitespace-cleaner-dcce2a9e7ec91f37.json",
-    "sha256": "dcce2a9e7ec91f373f4f186700a8a0b5f821758e19884f5518d3b694ef73f90d",
-    "version": "dcce2a9e7ec9"
   },
   {
     "slug": "wiki-explorer",
@@ -1732,18 +1228,6 @@
     "package": "packages/word-frequency-bdb3dfef4a07098b.json",
     "sha256": "bdb3dfef4a07098b7af1460c974230fa8482ec7c462c892f312b279bab7ece3e",
     "version": "bdb3dfef4a07"
-  },
-  {
-    "slug": "working-days",
-    "name": "Working Days",
-    "description": "Count weekdays between two dates, including both ends.",
-    "tags": "utilities,time",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-    "path": "apps/working-days/index.html",
-    "requires_mu": false,
-    "package": "packages/working-days-94303617f429f986.json",
-    "sha256": "94303617f429f98656adbde0810dcd643a1d45912ff7c2a7959856e5b1ae8741",
-    "version": "94303617f429"
   },
   {
     "slug": "world-explorer",

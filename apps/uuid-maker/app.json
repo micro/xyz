@@ -1,8 +1,0 @@
-{
-  "slug": "uuid-maker",
-  "name": "UUID Maker",
-  "description": "Generate random version 4 identifiers for test data.",
-  "tags": "utilities,data",
-  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
-  "requires_mu": false
-}
