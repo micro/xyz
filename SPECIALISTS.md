@@ -30,10 +30,27 @@ Before enabling each offer, verify sources, recalculate figures, test missing da
 - [Feedback Review](workflows/feedback-review/WORKFLOW.md) — Turn user reports into a prioritised backlog.
 - [Lesson And Quiz](workflows/lesson-and-quiz/WORKFLOW.md) — Create a lesson and a matching assessment.
 - [Meeting Follow Up](workflows/meeting-follow-up/WORKFLOW.md) — Convert meeting notes into an action plan and draft email.
+- [Personal Brief](workflows/personal-brief/WORKFLOW.md) — Summarise selected personal context into priorities, upcoming commitments and follow-ups at any time.
 - [Product Launch](workflows/product-launch/WORKFLOW.md) — Prepare scope, messaging and a launch checklist.
 - [Release Check](workflows/release-check/WORKFLOW.md) — Review a change and draft regression tests.
 - [Weekend Away](workflows/weekend-away/WORKFLOW.md) — Plan a trip and prepare a packing list.
 - [Weekly Meal Plan](workflows/weekly-meal-plan/WORKFLOW.md) — Turn household preferences into a menu and one shopping list.
+
+### Run a Personal Brief
+
+Select **Personal Brief** in the Specialists app, replace its sample with the current
+date, local time/timezone and the events, tasks or message summaries you choose to
+share, then review the submitted text and quoted cost. The same workflow can be
+run from the catalogue API, on demand, at any time of day.
+
+Its two existing text-only specialists do not query the user's inbox or calendar,
+call public search providers, send messages or change schedules. The submitted
+context and intermediate result may reach the configured model provider. Include
+only information you are comfortable submitting. With missing context, the brief
+must say what is unknown. This is the portable, supplied-context version; automatic
+owner-scoped context collection and scheduled delivery require a separate Mu
+runtime capability. It does not replace the built-in Morning Brief or Evening
+Digest, and it is not a paid public job in the pilot configuration.
 
 ## Agents
 
