@@ -92,6 +92,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/base64-text/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/base64-text-1c4e0da160830bd7.json",
     "sha256": "1c4e0da160830bd70b129dbdfe13bc21f4b4f119c80dc38301c68d5487a15362",
     "version": "1c4e0da16083"
@@ -143,6 +144,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/case-converter/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/case-converter-19937c3cdccf8448.json",
     "sha256": "19937c3cdccf844897c0adbbe22704a590636a200bcef0063ccf5222123c31f0",
     "version": "19937c3cdccf"
@@ -155,6 +157,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/circle-calculator/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/circle-calculator-f3f32b04c1cfb582.json",
     "sha256": "f3f32b04c1cfb582a0b1226ba7d86aef30cf035aba1ceab6482f8d0bfd238411",
     "version": "f3f32b04c1cf"
@@ -197,6 +200,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/colour-ramp/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/colour-ramp-0a2983db1b1418a1.json",
     "sha256": "0a2983db1b1418a17a7abc6580691f4d0805fe783230e1ea65290bf6193b590a",
     "version": "0a2983db1b14"
@@ -249,6 +253,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/corner-designer/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/corner-designer-6c6f99469ffe548b.json",
     "sha256": "6c6f99469ffe548b780345b894de36850ee223f4d4d0b4dd81272bfb566f72b2",
     "version": "6c6f99469ffe"
@@ -319,6 +324,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/date-shift/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/date-shift-a23b4a7c80de09cd.json",
     "sha256": "a23b4a7c80de09cd4449f84af4e3a45faec98f946231c856d095ac78218daa6f",
     "version": "a23b4a7c80de"
@@ -331,6 +337,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/day-distance/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/day-distance-276989e027654b2f.json",
     "sha256": "276989e027654b2f0c4088269ab7d4fe11db9f280a33f174b0f1af467cd00ff8",
     "version": "276989e02765"
@@ -343,6 +350,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/duotone-maker/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/duotone-maker-99efa5ed3ba7fa1a.json",
     "sha256": "99efa5ed3ba7fa1a74b4e8664e0b245b12a838a761840e2df51e993698e519e0",
     "version": "99efa5ed3ba7"
@@ -355,6 +363,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/duplicate-remover/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/duplicate-remover-64b2099aabd59c6b.json",
     "sha256": "64b2099aabd59c6be998a5a2581e39a1783d282e618eeea685c185eb234b0e3d",
     "version": "64b2099aabd5"
@@ -410,6 +419,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/find-and-replace/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/find-and-replace-d3a011f669fe4dbd.json",
     "sha256": "d3a011f669fe4dbdb2e5dfc5eeec9596752c8131c5d0fe63164187dc608cca25",
     "version": "d3a011f669fe"
@@ -446,6 +456,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/gradient-maker/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/gradient-maker-b96478818bc55ee0.json",
     "sha256": "b96478818bc55ee08a3982993092d1cfd2e0489cba79b7a9af7fa3875eb2b7fb",
     "version": "b96478818bc5"
@@ -458,6 +469,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/grid-calculator/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/grid-calculator-5e01d5336b861ffc.json",
     "sha256": "5e01d5336b861ffce586c565d5862337c5ec32755c4d6c90337c4bc6d268a6a3",
     "version": "5e01d5336b86"
@@ -470,6 +482,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/html-escaper/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/html-escaper-cf26bde6698e15ec.json",
     "sha256": "cf26bde6698e15ece0e5a608e201d8288cfc5beeb3bfa6aee136e8d7f3c72070",
     "version": "cf26bde6698e"
@@ -482,6 +495,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#176257\"/><path d=\"M14 15H50V49H14ZM14 42L25 29L34 38L42 31L50 39M40 23h2\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/image-border/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/image-border-68f6b83ffe44155d.json",
     "sha256": "68f6b83ffe44155d2e628965da3569f39b3d4c17d889da48bd753a8ed6e94ca2",
     "version": "68f6b83ffe44"
@@ -660,6 +674,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/length-converter/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/length-converter-98e249ed7b583218.json",
     "sha256": "98e249ed7b58321821f05f18454c9eeff3e6b32037091421b65c752b9ba36e7d",
     "version": "98e249ed7b58"
@@ -687,6 +702,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/line-numbering/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/line-numbering-a97312b92315da6f.json",
     "sha256": "a97312b92315da6fa44eccdebe57f3835b57eb747559143d168b036a5addd8b6",
     "version": "a97312b92315"
@@ -699,6 +715,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/list-sorter/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/list-sorter-9154a6f3f708d8f2.json",
     "sha256": "9154a6f3f708d8f2e0c2c8d1e94d6d9a610967ea8c1d80e8d3e0ff76e497f33f",
     "version": "9154a6f3f708"
@@ -787,6 +804,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/mono-mixer/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/mono-mixer-e3f14a52b55f2b70.json",
     "sha256": "e3f14a52b55f2b707c69dbe459d63e831b2360c1db1adafa6f9371f99aa12e64",
     "version": "e3f14a52b55f"
@@ -816,6 +834,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/number-base/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/number-base-afa9d04f1a7421b9.json",
     "sha256": "afa9d04f1a7421b9ca732caaf092bc9b6a152c4e79d445ead3911ccf467bb8f3",
     "version": "afa9d04f1a74"
@@ -828,6 +847,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/pace-calculator/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/pace-calculator-44f83491cde8bfd3.json",
     "sha256": "44f83491cde8bfd35e23c9a38316f153328e7f31f6d81f3aece929c21b5de693",
     "version": "44f83491cde8"
@@ -852,6 +872,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/page-planner/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/page-planner-c06e2639b01ded32.json",
     "sha256": "c06e2639b01ded32862780bf950f3e691562d241e8f2bdf6a6041d4df2c8d932",
     "version": "c06e2639b01d"
@@ -864,6 +885,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/paint-planner/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/paint-planner-3fb610a6109bf799.json",
     "sha256": "3fb610a6109bf7990978313d9be11158d372ea0151cd6ce37755c000e03cec73",
     "version": "3fb610a6109b"
@@ -934,6 +956,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/percentage-calculator/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/percentage-calculator-440654bc5347f729.json",
     "sha256": "440654bc5347f729b3f8f45dbc593647b4243f128890f8605333041e6eb8b8e3",
     "version": "440654bc5347"
@@ -982,6 +1005,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/photo-negative/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/photo-negative-da1422b50fef7349.json",
     "sha256": "da1422b50fef7349f3acb42827b6763e27339f697eb2cbd34eff6b65b90140db",
     "version": "da1422b50fef"
@@ -1006,6 +1030,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#255b85\"/><path d=\"M32 12L53 32L32 52L11 32ZM24 32H40M32 24V40\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/photo-strip/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/photo-strip-be7fff12438057a0.json",
     "sha256": "be7fff12438057a03a94a0d004ab50ee49d31abdb422b38326ff27c8c5c561e7",
     "version": "be7fff124380"
@@ -1057,6 +1082,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/placeholder-image/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/placeholder-image-08dfac2abe4953da.json",
     "sha256": "08dfac2abe4953da9e493705d3b7c65d6587cfae628145c0eb56473573d2970c",
     "version": "08dfac2abe49"
@@ -1170,6 +1196,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/reverse-audio/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/reverse-audio-cc800faebf989e80.json",
     "sha256": "cc800faebf989e807461b74b92478ffb9745b496664f9e8395d8cbd3378a0ecc",
     "version": "cc800faebf98"
@@ -1221,6 +1248,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/screen-density/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/screen-density-2fcd087a598e1f23.json",
     "sha256": "2fcd087a598e1f234a36782393c866646830476956a1aa65bdf3d9dfa2f81a0b",
     "version": "2fcd087a598e"
@@ -1233,6 +1261,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/shadow-designer/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/shadow-designer-d913c420923c96a4.json",
     "sha256": "d913c420923c96a4652099015e88e17e34aab0f06af7e2c532c2d7f81820d07a",
     "version": "d913c420923c"
@@ -1297,6 +1326,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/slug-maker/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/slug-maker-bc105e7122fa2ebc.json",
     "sha256": "bc105e7122fa2ebcfd93b1d998d95c7b95fa31dcc7997db73e1957aef964b483",
     "version": "bc105e7122fa"
@@ -1333,6 +1363,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/spacing-scale/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/spacing-scale-f840e21ed0505b1d.json",
     "sha256": "f840e21ed0505b1df2de27825b74ec8c933fd19c289d9502c48e082f893a6de8",
     "version": "f840e21ed050"
@@ -1425,6 +1456,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/temperature-converter/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/temperature-converter-68d6392bd1c98f36.json",
     "sha256": "68d6392bd1c98f36e4fd10875c5020256a95c65658ded258c6c79ee44eb2d696",
     "version": "68d6392bd1c9"
@@ -1452,6 +1484,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/tile-calculator/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/tile-calculator-c6ef16a405b1e39c.json",
     "sha256": "c6ef16a405b1e39cdfd7288a35f20700a5fc835ac24d99f4c12c75bde5b6a625",
     "version": "c6ef16a405b1"
@@ -1464,6 +1497,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/time-difference/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/time-difference-c34e525368ceb3e2.json",
     "sha256": "c34e525368ceb3e2b96ae2f4a23f901f1efdfc1f3210c0bf98f436fb8d7da7ea",
     "version": "c34e525368ce"
@@ -1476,6 +1510,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/time-sum/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/time-sum-bd3c724d6cada39e.json",
     "sha256": "bd3c724d6cada39ec6a1a162a72bf7ab354f0353adfa92fc8f73f1e734cdfd41",
     "version": "bd3c724d6cad"
@@ -1512,6 +1547,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#953e61\"/><path d=\"M13 49L22 28L40 10L54 24L36 42ZM22 28L36 42M14 49L22 47L16 41\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/type-scale/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/type-scale-3795bc531c0a0d49.json",
     "sha256": "3795bc531c0a0d499b6d272fbebc74ba1cba24ea42217b8625c5b591467bcbcd",
     "version": "3795bc531c0a"
@@ -1524,6 +1560,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/unicode-inspector/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/unicode-inspector-5b30410b8076f1e0.json",
     "sha256": "5b30410b8076f1e024add39e76513f590953a7a3a9fd906e7ffd8d1028aa8cf6",
     "version": "5b30410b8076"
@@ -1563,6 +1600,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/url-encoder/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/url-encoder-9c19cbc63273c2a4.json",
     "sha256": "9c19cbc63273c2a4224c1113fcd8ae6c518d1f676c8cd07b188c4601ebe1113f",
     "version": "9c19cbc63273"
@@ -1575,6 +1613,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#185666\"/><path d=\"M24 17L10 32L24 47M40 17L54 32L40 47M35 13L29 51\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/uuid-maker/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/uuid-maker-c2a147124b67f0c8.json",
     "sha256": "c2a147124b67f0c8d49c7ffa0a05f57c9eb3c74c11cb658efccbc61173fc90c8",
     "version": "c2a147124b67"
@@ -1617,6 +1656,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#22614d\"/><path d=\"M12 40L40 12L52 24L24 52ZM21 32L26 37M28 25L35 32M35 18L40 23\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/volume-converter/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/volume-converter-c833f3a7f39bc465.json",
     "sha256": "c833f3a7f39bc465d95ba1a5829105720957e197750f671c09e5e45ecc402733",
     "version": "c833f3a7f39b"
@@ -1641,6 +1681,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#3f5493\"/><path d=\"M11 29V35M19 21V43M27 13V51M35 24V40M43 18V46M51 27V37\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/waveform-maker/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/waveform-maker-191df6a232ec1f2c.json",
     "sha256": "191df6a232ec1f2cea9b71eb7171d7afb3dfb7f87d6e3517df43224d1f1650e3",
     "version": "191df6a232ec"
@@ -1684,6 +1725,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#65469d\"/><path d=\"M13 16H51M32 16V48M24 48H40M14 16V22M50 16V22\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/whitespace-cleaner/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/whitespace-cleaner-dcce2a9e7ec91f37.json",
     "sha256": "dcce2a9e7ec91f373f4f186700a8a0b5f821758e19884f5518d3b694ef73f90d",
     "version": "dcce2a9e7ec9"
@@ -1741,6 +1783,7 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#85491c\"/><path d=\"M32 11A21 21 0 1 0 32 53A21 21 0 1 0 32 11M32 20V33L41 38\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/working-days/index.html",
     "requires_mu": false,
+    "retired": true,
     "package": "packages/working-days-94303617f429f986.json",
     "sha256": "94303617f429f98656adbde0810dcd643a1d45912ff7c2a7959856e5b1ae8741",
     "version": "94303617f429"
