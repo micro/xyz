@@ -50,7 +50,6 @@ Market reference — [iLovePDF](https://www.ilovepdf.com/)
 20. [Invoice Maker](apps/invoice-maker/index.html) — Itemise work and export a simple PDF invoice.
 21. [Sign Maker](apps/sign-maker/index.html) — Draw a signature on a transparent background and save it as a PNG.
 22. [Plain Text Editor](apps/plain-text-editor/index.html) — Open, edit and save a UTF-8 text file.
-23. [Reading View](apps/reading-view/index.html) — Turn pasted text into a quiet page with adjustable type and line spacing.
 24. [Teleprompter](apps/teleprompter/index.html) — Scroll a script at a speed you control.
 25. [Markdown Preview](apps/markdown-preview/index.html) — Preview headings, lists and paragraphs and save the source.
 

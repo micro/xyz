@@ -1,147 +1,109 @@
-<!doctype html><html lang="en" data-mu-theme="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading View</title>
+<!doctype html>
+<html lang="en" data-mu-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read Later</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1a292a;font:16px/1.55 system-ui,sans-serif;--a:#a23c36;--t:color-mix(in srgb,var(--a) 9%,white)}
-main{max-width:760px;padding:clamp(16px,5vw,44px) 16px;margin:auto}header{display:flex;align-items:center;gap:14px;margin-bottom:26px}header svg{width:56px;flex:none}small{font-size:12px;color:var(--a);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-h1{font-size:clamp(26px,5vw,39px);letter-spacing:-.046em;line-height:1.1;margin:4px 0}p{margin:6px 0 18px;color:#52605e}section{background:white;border:1px solid #dce2df;border-radius:22px;padding:clamp(15px,4vw,30px);box-shadow:0 5px 20px #152a2906}
-#fields{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}label{font-size:14px;font-weight:600;display:block;min-width:0}input,textarea,select,button{border:1px solid #c9d4cf;border-radius:10px;font:inherit;font-size:16px;padding:10px 12px;color:inherit;background:#fff;max-width:100%;min-height:46px}input,textarea,select{display:block;width:100%;font-weight:400;margin-top:5px;background:#fafbf9}textarea{min-height:128px;resize:vertical}input[type=file]{padding:22px 12px;border:2px dashed var(--a);background:var(--t)}input[type=color]{height:56px;padding:4px}button,::file-selector-button{cursor:pointer;font-weight:600;color:var(--a);background:var(--t);border:none}::file-selector-button{padding:8px;margin-right:10px;background:white;border-radius:8px}
-button:first-child,#save{background:var(--a);color:white}button:hover{filter:brightness(.94)}button:disabled{opacity:.5}#buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}#buttons:empty{margin:0}
-#view{margin-top:20px;overflow:auto}canvas,video,audio{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:8px;touch-action:none}canvas{background:#f1f3f0}pre{font:500 16px/1.6 ui-monospace,monospace;white-space:pre-wrap;background:var(--t);border-radius:14px;padding:18px;margin:12px 0;overflow-wrap:anywhere;max-height:55vh;overflow:auto}pre:empty,#view:empty{display:none}#msg{color:#8f321d;overflow-wrap:anywhere;margin-top:10px}footer{font-size:13px;color:#566562;padding:16px 6px}table{border-collapse:collapse}td,th{border:1px solid #dbe1de;padding:6px}button:focus-visible,input:focus-visible{outline:3px solid #eea93c;outline-offset:2px}
-</style></head><body><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#a23c36"/><path d="M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="58" r="2" fill="#ffd696"/></svg><div><small>Documents</small><h1>Reading View</h1></div></header><section><p>Turn pasted text into a quiet page with adjustable type and line spacing.</p><div id="fields"></div><div id="buttons"></div><div id="view"></div><pre id="out"></pre><div id="msg" role="status"></div><button hidden id="save">Save</button></section><footer>Local until you choose to send input to a specialist.</footer></main>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#24382f;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(16px,4vw,40px) 16px 48px}header{margin-bottom:22px}.eyebrow{color:#8b3d37;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.05em;line-height:1;margin:5px 0 10px}h2{font-size:1.25rem;margin:0 0 12px}p{margin:8px 0;color:#52615b}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:18px;align-items:start}.panel{background:#fff;border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 5px 20px #24382f0a;margin-bottom:18px;min-width:0}.stack{display:grid;gap:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}label{font-size:.9rem;font-weight:650;display:block}input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #b9c5bf;border-radius:11px;background:#fbfcfa}textarea{resize:vertical;min-height:120px}button{min-height:44px;border:0;border-radius:11px;padding:10px 15px;background:#e9efea;color:#24544a;font-weight:700;cursor:pointer}.primary{background:#8b3d37;color:white}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #d89a3b;outline-offset:3px}.note{font-size:.88rem}.status{min-height:1.5em;color:#8b3d37}.search{margin-bottom:12px}.items{display:grid;gap:8px}.item{width:100%;text-align:left;background:#f3f5f1;min-width:0}.item strong,.item span{display:block}.item strong,.reader h2,.article,.summary{overflow-wrap:anywhere}.item span{font-size:.82rem;font-weight:400;color:#65736c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty{padding:16px 0;color:#65736c}.reader{--read-size:19px;--read-line:1.7;min-width:0}.reader h2{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15}.source{word-break:break-word}.article{white-space:pre-wrap;font:var(--read-size)/var(--read-line) Georgia,serif;color:#26332e;max-width:68ch;margin:20px 0}.summary{white-space:pre-wrap;background:#f3f5f1;border-radius:12px;padding:14px;color:#26332e}.summary:empty{display:none}.danger{color:#8b3d37;background:#f9eeec}[hidden]{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{border-radius:16px}.reader{order:-1}}@media(max-width:390px){main{padding:14px 10px 34px}.panel{padding:15px}.row>*{flex:1 1 auto}.row label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main inert>
+<header><div class="eyebrow">Your private reading</div><h1>Read Later</h1><p>Save an article with its source, reopen it and keep your own note.</p></header>
+<div class="grid">
+<div>
+<section class="panel stack" aria-labelledby="add-heading">
+<h2 id="add-heading">Add something to read</h2>
+<form id="save-form" class="stack">
+<label>Source link<input id="url" type="url" maxlength="2048" placeholder="https://example.com/article"></label>
+<label>Title<input id="title" maxlength="240" placeholder="Article title" required></label>
+<label>Readable text<textarea id="text" maxlength="120000" placeholder="Paste the article or notes you want to read" required></textarea></label>
+<div class="row"><button id="fetch" type="button">Fetch article</button><button class="primary" type="submit">Save to reading list</button></div>
+</form>
+<p id="add-help" class="note">Paste text to use the app anywhere. On Mu, fetching a link is optional and only runs when you choose it.</p>
+<p id="add-status" class="status" role="status"></p>
+</section>
+<section class="panel" aria-labelledby="list-heading">
+<h2 id="list-heading">Your reading list</h2>
+<label class="search">Search saved reading<input id="search" type="search" placeholder="Title, source or note"></label>
+<div id="items" class="items"></div><p id="empty" class="empty">Nothing saved yet. Add a source above.</p>
+</section>
+</div>
+<article id="reader" class="panel reader" hidden>
+<div class="eyebrow">Saved reading</div><h2 id="read-title" tabindex="-1"></h2>
+<p class="source"><a id="read-source" target="_blank" rel="noopener noreferrer"></a></p>
+<div class="row"><label>Text size<select id="font-size"><option value="17">Small</option><option value="19" selected>Medium</option><option value="22">Large</option></select></label><label>Line spacing<select id="line-height"><option value="1.5">Compact</option><option value="1.7" selected>Comfortable</option><option value="2">Wide</option></select></label></div>
+<div id="read-text" class="article"></div>
+<label>Private note<textarea id="note" maxlength="4000" rows="4" placeholder="What do you want to remember?"></textarea></label>
+<div class="row"><button id="save-note" class="primary">Save note</button><button id="summarise" hidden>Summarise with reading tutor</button><button id="remove" class="danger">Remove</button></div>
+<p id="summary-help" class="note" hidden>Optional. Sends this saved text to the installed reading tutor and may use credits.</p>
+<div id="summary" class="summary"></div><p id="reader-status" class="status" role="status"></p>
+</article>
+</div>
+</main>
 <script>
 'use strict'
-const n=6, $=id=>document.getElementById(id), box=$('view'),out=$('out'),msg=$('msg'),save=$('save')
-function el(tag,parent,text=''){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
-function field(label,value='',type='text',options=[]){
- const row=el('label',$('fields'),label),x=el(type==='area'?'textarea':type==='select'?'select':'input',row)
- if(x.tagName==='INPUT')x.type=type
- for(const item of options)el('option',x,item)
- if(type!=='file')x.value=value
- if(['area','file'].includes(type))row.style.gridColumn='1/-1'
- return x
+const $=id=>document.getElementById(id),STORE_KEY='xyz:read-later:v1',PREF_KEY='xyz:read-later:prefs',MAX_ITEMS=100
+const store=window.mu?.store
+let items=[],active='',summaryReady=false,storageBlocked=false,writes=Promise.resolve(),mutations=Promise.resolve()
+const clean=s=>String(s||'').replace(/\r/g,'').trim()
+function safeURL(value){if(!value)return true;try{return new URL(value).protocol==='https:'}catch{return false}}
+function validItem(x){return x&&typeof x.id==='string'&&typeof x.title==='string'&&x.title.length<=240&&typeof x.text==='string'&&x.text.length<=120000&&typeof x.url==='string'&&safeURL(x.url)&&typeof x.note==='string'&&x.note.length<=4000&&typeof x.created==='number'}
+const readValue=key=>store?store.get(key):localStorage.getItem(key)
+function writeValue(key,value){const attempt=writes.then(()=>store?store.set(key,value):localStorage.setItem(key,value));writes=attempt.catch(()=>{});return attempt}
+async function load(){
+ try{const parsed=JSON.parse(await readValue(STORE_KEY)||'[]');if(!Array.isArray(parsed)||!parsed.every(validItem))throw Error();items=parsed.slice(0,MAX_ITEMS)}
+ catch{items=[];storageBlocked=true;$('add-status').textContent='Saved reading could not be loaded. New changes are paused so existing data is not overwritten. Reload to try again.';$('save-form').querySelector('button[type=submit]').disabled=true}
+ try{const p=JSON.parse(await readValue(PREF_KEY)||'{}');if(['17','19','22'].includes(p.size))$('font-size').value=p.size;if(['1.5','1.7','2'].includes(p.line))$('line-height').value=p.line}catch{}
+ applyReadingPrefs()
 }
-function num(label,value){const f=field(label,value,'number');f.step='any';return f}
-function read(f,min=0,max=1e9){const v=f.valueAsNumber;if(!Number.isFinite(v)||v<min||v>max)throw Error('Check '+f.parentNode.firstChild.textContent);return v}
-function safe(fn){return async e=>{msg.textContent='';try{await fn(e)}catch(err){save.hidden=true;out.textContent='';msg.textContent=err.message||'Check your input.'}}}
-function btn(label,fn){const b=el('button',$('buttons'),label);b.onclick=safe(fn);return b}
-function show(value){out.textContent=String(value)}
-function ready(blob,name){
- if(!blob)throw Error('Could not create file.')
- save.hidden=false;save.textContent='Save '+name
- save.onclick=safe(async()=>{
-  if(window.mu?.saveFile){if(!await mu.saveFile(name,blob))msg.textContent='Save cancelled.';return}
-  if(window.mu)throw Error('Update Mu to enable file downloads.')
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- })
+async function persist(next,status){
+ const target=status||$('add-status');if(storageBlocked){target.textContent='Changes are paused because saved reading could not be loaded. Reload to try again.';return false}
+ try{target.textContent='Saving…';await writeValue(STORE_KEY,JSON.stringify(next));return true}
+ catch{target.textContent='Could not save this change. Your previous reading list is unchanged.';return false}
 }
-function textFile(s,ext='txt'){show(s);ready(new Blob([s],{type:'text/plain;charset=utf-8'}),'reading-view.'+ext)}
-const round=x=>Number(x.toFixed(5)),pad=x=>String(x).padStart(2,'0')
-function live(fn){const update=safe(fn);$('fields').oninput=update;update()}
-function canvas(w,h){if(w<1||h<1||w*h>18000000||w>12000||h>12000)throw Error('Choose dimensions under 18 megapixels and 12,000 per side.');box.replaceChildren();const c=el('canvas',box);c.width=w;c.height=h;return c.getContext('2d')}
-function png(g){g.canvas.toBlob(b=>ready(b,'reading-view.png'))}
-$('fields').addEventListener('input',()=>{save.hidden=true},true);
-if(n===1){
- const file=field('Choose images in page order','','file');file.accept='image/jpeg,image/png,image/webp';file.multiple=true
- const margin=num('Margin (pt)',24)
- btn('Make PDF',async()=>{
- if(!file.files.length||file.files.length>20)throw Error('Select 1–20 pictures.')
- const m=read(margin,0,200),pdf=await PDFDocument.create()
- for(const f of file.files){
- const img=await createImageBitmap(f)
- const k=Math.min(1,2000/Math.max(img.width,img.height)),g=canvas(Math.max(1,img.width*k),Math.max(1,img.height*k))
- g.fillStyle='#fff';g.fillRect(0,0,g.canvas.width,g.canvas.height);g.drawImage(img,0,0,g.canvas.width,g.canvas.height);img.close()
- const photo=await pdf.embedJpg(g.canvas.toDataURL('image/jpeg',.9))
- const fit=photo.scaleToFit(595-2*m,842-2*m)
- pdf.addPage([595,842]).drawImage(photo,{x:(595-fit.width)/2,y:(842-fit.height)/2,...fit})
- }
- show(file.files.length+' pages ready');ready(new Blob([await pdf.save()],{type:'application/pdf'}),'photos.pdf')
- })
-}else if(n===2||n===3){
- const invoice=n===3
- const who=field('From','Your name'),to=field('To','Recipient'),date=field('Date',new Date().toISOString().slice(0,10),'date'),ref=field(invoice?'Invoice number':'Subject',invoice?'001':'A quick note')
- const body=field(invoice?'One item per line · description | quantity | unit price':'Letter',invoice?'Design work | 3 | 40\nMaterials | 1 | 15':'Dear Alex,\n\nThank you for your message.\n\nBest wishes,','area')
- const currency=invoice?field('Currency','GBP'):null
- btn('Create PDF',async()=>{
- const pdf=await PDFDocument.create(),font=await pdf.embedFont('Helvetica')
- let page,y=0,summary=[]
- function line(text,sz=12){
- if(y<56){page=pdf.addPage([595,842]);y=790}
- if(font.widthOfTextAtSize(text,sz)>510)throw Error('A line is too wide. Shorten the item or heading.')
- page.drawText(text,{x:42,y,size:sz,font});y-=sz+10
- }
- line(invoice?'Invoice '+ref.value:ref.value,22);line(date.value);line('From   '+who.value);line('To   '+to.value);line('')
- let total=0
- for(const row of body.value.split('\n')){
- if(invoice){
- if(!row.trim())continue
- const [label,q,p]=row.split('|').map(x=>x.trim())
- if(!label||!q||!p||!Number.isFinite(q*p)||q<=0||p<0)throw Error('Use item | quantity | unit price for every row.')
- const cents=Math.round(Number(p)*100*Number(q));total+=cents
- line(label+'    '+q+' × '+p+'    '+(cents/100).toFixed(2))
- }else{
- let part=''
- for(const word of row.split(/\s+/)){
- if(font.widthOfTextAtSize(part+word,12)>495){line(part);part=''}
- part+=word+' '
- }line(part)
- }}
- if(invoice){line('');line('Total    '+currency.value+' '+(total/100).toFixed(2),18)}
- show(invoice?'Total  '+currency.value+' '+(total/100).toFixed(2):pdf.getPageCount()+' page(s)')
- ready(new Blob([await pdf.save()],{type:'application/pdf'}),invoice?'invoice.pdf':'letter.pdf')
- })
-}else if(n===4){
- const g=canvas(900,350),c=g.canvas
- g.lineWidth=4;g.lineCap='round';g.strokeStyle='#192a40'
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(e.offsetX*900/c.clientWidth,e.offsetY*350/c.clientHeight);save.hidden=true}
- c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){g.lineTo(e.offsetX*900/c.clientWidth,e.offsetY*350/c.clientHeight);g.stroke()}}
- c.onpointerup=()=>png(g)
- btn('Clear',()=>{g.clearRect(0,0,900,350);save.hidden=true})
-}else{
- const file=n===5?field('Optional UTF-8 file','','file'):null
- const input=field('Text',n===8?'# Notes\n- First idea\n- Second idea':'Paste or type your text here.','area')
- if(file)file.onchange=safe(async()=>{input.value=await file.files[0].text();input.dispatchEvent(new Event('input'))})
- const opt=[6,7,9].includes(n)?num(n===6?'Font size':n===7?'Pixels per second':'Words per page',n===6?22:n===7?36:300):null
- const spacing=n===6?num('Line height',1.6):null
- let timer,pos
- if(n===7){
- box.style.cssText='height:46vh;white-space:pre-wrap;overflow-wrap:anywhere;font-size:30px;padding-block:16vh'
- btn('Play / pause',()=>{if(timer){clearInterval(timer);timer=null;return}
- const speed=read(opt,1,400);pos=box.scrollTop
- timer=setInterval(()=>{box.scrollTop=pos+=speed/30;if(box.scrollHeight<=box.clientHeight+box.scrollTop+1){clearInterval(timer);timer=null}},1000/30)})
- btn('Rewind',()=>pos=box.scrollTop=0)
- }
- live(()=>{
- const s=input.value
- if(n===5||n===8)ready(new Blob([s]),n===8?'notes.md':'notes.txt')
- if(n===6){box.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:'+read(opt,10,80)+'px;line-height:'+read(spacing,1,4);box.textContent=s}
- if(n===7)box.textContent=s
- if(n===8){box.replaceChildren();for(const row of s.split('\n')){
- const h=row.match(/^(#{1,3}) /)
- el(h?'h'+h[1].length:'p',box,h?row.slice(h[0].length):row.replace(/^- /,'• '))}}
- if(n===9){const w=s.match(/\S+/g)?.length||0;show(w+' words · '+Math.ceil(w/read(opt,1))+' pages')}
- })
+function mutate(makeNext,status,onSuccess){
+ const operation=mutations.then(async()=>{const next=makeNext(items);if(!next)return false;if(!await persist(next,status))return false;items=next;if(onSuccess)onSuccess(next);return true})
+ mutations=operation.catch(()=>{});return operation
 }
+function id(){return(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,24)}
+function host(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch{return'Pasted text'}}
+function selected(){return items.find(x=>x.id===active)}
+function renderList(){
+ const q=clean($('search').value).toLowerCase(),list=items.filter(x=>!q||[x.title,x.url,x.note,x.text].some(v=>v.toLowerCase().includes(q)))
+ $('items').replaceChildren();$('empty').hidden=!!list.length;$('empty').textContent=items.length?'No saved reading matches this search.':'Nothing saved yet. Add a source above.'
+ for(const item of list){const b=document.createElement('button');b.className='item';b.type='button';const strong=document.createElement('strong'),meta=document.createElement('span');strong.textContent=item.title;meta.textContent=host(item.url)+' · '+new Date(item.created).toLocaleDateString();b.append(strong,meta);b.onclick=()=>open(item.id);$('items').append(b)}
+}
+function open(itemId){
+ const item=items.find(x=>x.id===itemId);if(!item)return
+ active=item.id;$('reader').hidden=false;$('read-title').textContent=item.title;$('read-text').textContent=item.text;$('note').value=item.note;$('summary').textContent=item.summary||'';$('reader-status').textContent=''
+ const link=$('read-source');link.hidden=!item.url;link.textContent=item.url;link.href=item.url||'#';$('read-title').focus()
+}
+function applyReadingPrefs(){const size=$('font-size').value,line=$('line-height').value;$('reader').style.setProperty('--read-size',size+'px');$('reader').style.setProperty('--read-line',line);if(!storageBlocked)writeValue(PREF_KEY,JSON.stringify({size,line})).catch(()=>{})}
+function articleText(html){
+ const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,nav,footer,header,aside,form,noscript,svg').forEach(x=>x.remove())
+ const root=doc.querySelector('article,main,[role=main]')||doc.body,title=clean(doc.querySelector('h1')?.textContent||doc.title),blocks=[...(root?.querySelectorAll('p,h2,h3,h4,li,blockquote,pre')||[])].map(x=>clean(x.textContent)).filter(Boolean)
+ const text=blocks.length?blocks.join('\n\n'):clean(root?.textContent||'')
+ return{title:title.slice(0,240),text:text.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').slice(0,120000)}
+}
+$('save-form').onsubmit=async e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()},submitted={title:$('title').value,text:$('text').value,url:$('url').value},activeAtSubmit=active;await mutate(current=>[item,...current].slice(0,MAX_ITEMS),$('add-status'),()=>{renderList();if($('title').value===submitted.title&&$('text').value===submitted.text&&$('url').value===submitted.url)e.target.reset();$('add-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.';if(active===activeAtSubmit)open(item.id)})}
+$('search').oninput=renderList
+$('save-note').onclick=async()=>{const item=selected();if(!item)return;const note=clean($('note').value),itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.map(x=>x.id===itemId?{...x,note}:x):null,$('reader-status'),()=>{renderList();$('reader-status').textContent='Note saved.'})}
+$('remove').onclick=async()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;const itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.filter(x=>x.id!==itemId):null,$('reader-status'),()=>{active='';$('reader').hidden=true;renderList()})}
+$('font-size').onchange=$('line-height').onchange=applyReadingPrefs
+$('fetch').onclick=async()=>{
+ const url=clean($('url').value);if(!/^https:\/\//i.test(url)){$('add-status').textContent='Enter an https:// source link first.';return}
+ if(typeof window.mu?.web?.fetch!=='function'){$('add-status').textContent='Open this app on Mu to fetch a source, or paste its text below.';return}
+ $('fetch').disabled=true;$('add-status').textContent='Fetching article…'
+ try{const r=await mu.web.fetch(url);if(clean($('url').value)!==url){$('add-status').textContent='The source link changed while fetching. Fetch the new link when ready.';return}if(!r||r.status<200||r.status>=300||typeof r.body!=='string')throw Error('The source did not return a readable page.');const found=articleText(r.body);if(found.text.length<80)throw Error('The page did not contain enough readable text. Paste the article instead.');if(!$('title').value.trim())$('title').value=(found.title||host(url)).slice(0,240);$('text').value=found.text;$('add-status').textContent='Article loaded. Review it, then save.'}
+ catch(e){$('add-status').textContent=e.message||'Could not fetch this source. Paste the article instead.'}
+ finally{$('fetch').disabled=false}
+}
+;(async()=>{const api=window.mu?.agents;if(!api?.available||!await api.available('reading-tutor'))return;summaryReady=true;$('summarise').hidden=false;$('summary-help').hidden=false})().catch(()=>{})
+$('summarise').onclick=async()=>{const item=selected();if(!item||!summaryReady)return;const before=item.text,itemId=item.id;$('summarise').disabled=true;$('reader-status').textContent='Preparing summary…';try{const answer=await window.mu.agents.run('reading-tutor','Title: '+item.title+'\nSource: '+item.url+'\n\n'+item.text.slice(0,24000));if(selected()!==item||item.text!==before){$('reader-status').textContent='The saved item changed. Run the summary again.';return}if(typeof answer!=='string'||!answer.trim())throw Error('No summary returned.');const summary=answer.trim();await mutate(current=>current.some(x=>x.id===itemId&&x.text===before)?current.map(x=>x.id===itemId?{...x,summary}:x):null,$('reader-status'),()=>{if(active===itemId){$('summary').textContent=summary;$('reader-status').textContent='Summary saved with this reading.'}})}catch(e){if(active===itemId)$('reader-status').textContent=e.message||'Summary unavailable. Your saved reading is unchanged.'}finally{$('summarise').disabled=false}}
+;(async()=>{await load();renderList();document.querySelector('main').inert=false;if(typeof window.mu?.web?.fetch!=='function')$('add-help').textContent='Paste text to use the app anywhere. Open it on Mu if you want to fetch an article from its link.'})()
 
-// Discovery sends no form data. Only an explicit action requests a run.
-;(async()=>{
- const kind='agents',slug='reading-tutor',api=window.mu?.[kind]
- if(!api?.available||!await api.available(slug))return
- const readInput=()=>Array.from($('fields').querySelectorAll('textarea,input:not([type=file]),select')).map(x=>x.parentElement.firstChild.textContent+'\n'+x.value).join('\n\n')
- const label=slug.split('-').join(' ')
- const note=el('p',$('buttons'),'Optional · Send the fields above to the '+label+' '+(kind==='agents'?'agent':'workflow')+'. May use credits.')
- const result=el('pre',note.parentElement)
- result.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;flex-basis:100%'
- const action=el('button',$('buttons'),'Run '+label)
- action.onclick=async()=>{
-  const input=readInput()
-  action.disabled=true
-  result.textContent='Working…'
-  try{
-   const answer=await api.run(slug,input)
-   result.textContent=readInput()===input?answer:'Input changed. Run again to update the result.'
-  }catch(e){result.textContent=e.message||'Unable to run specialist.'}
-  finally{action.disabled=false}
- }
- $('fields').addEventListener('input',()=>result.textContent='')
-})().catch(()=>{})
-
-</script></body></html>
+</script>
+</body>
+</html>
