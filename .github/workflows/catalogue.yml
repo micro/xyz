@@ -1,0 +1,29 @@
+name: Catalogue checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test sources and package integrity
+        run: python3 scripts/test.py
+      - name: Test meeting follow-through and optional workflow integration
+        run: |
+          node scripts/test_meeting_notes.cjs
+          node scripts/test_specialists.cjs

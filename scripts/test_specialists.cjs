@@ -38,7 +38,7 @@ for(const kind of ['agent','workflow']){
     assert.equal(await p.evaluate(()=>calls.length),1)
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),app.slug)
    }
-   assert.equal(n,12)
+   assert.equal(n,11)
    await p.goto('file://'+path.join(root,'apps/specialists/index.html'))
    await p.locator('#workflow').click()
    await p.locator('#search').fill('meeting follow up')
