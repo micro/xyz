@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
 for(const text of ['Read Later','Save to reading list','Your reading list','Private note','Fetch article'])assert(html.includes(text),text)
 assert(!html.includes('innerHTML='),'reader must render fetched content as text')
-assert(html.includes("localStorage.setItem(STORE_KEY"),'saved queue is persistent')
+assert(html.includes("store?store.set(key,value):localStorage.setItem(key,value)"),'saved queue uses acknowledged Mu storage with a browser fallback')
 assert(html.includes("mu.web.fetch"),'fetch uses the supported Mu SDK')
 assert(html.includes("window.mu.agents.run('reading-tutor'"),'summary uses the installed catalogue agent')
 console.log('PASS: Read Later source, storage, supported fetch and explicit summary controls')
