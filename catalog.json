@@ -817,13 +817,13 @@
     "path": "apps/reading-view/index.html",
     "requires_mu": false,
     "requirements": "Saved reading uses personal app storage on Mu or this browser when run independently. Fetching a source and optional summaries require Mu and an explicit action.",
-    "package": "packages/reading-view-dd5e56852846140e.json",
-    "sha256": "dd5e56852846140e672c008022dfb7a50d142432d9f02042d6cdbf1856281d1e",
-    "version": "dd5e56852846",
+    "package": "packages/reading-view-f8f776c81824fc97.json",
+    "sha256": "f8f776c81824fc97bd608308e380ed2cf05106538e2f12e169962cbc2f115be2",
+    "version": "f8f776c81824",
     "prior_fingerprints": [
       "2bec62fe2917af0a7a6e1fdfa5bd5abc9b753fa111d5f11016d75dced3eeb888",
       "5dc83969668a39ec001d571a1719eb4e6959cbdce64a282887ab696e2ef4f9a4",
-      "a9428f2a3ee65f06e1b5e71869a32713a2448261c75f16fc72f396908f881621"
+      "71214e3f330e0979731fbfc7a68f6631b676b17d457af306fd25d4ac2f45d658"
     ]
   },
   {

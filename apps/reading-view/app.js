@@ -10,7 +10,10 @@ function load(){
  try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(['17','19','22'].includes(p.size))$('font-size').value=p.size;if(['1.5','1.7','2'].includes(p.line))$('line-height').value=p.line}catch{}
  applyReadingPrefs()
 }
-function persist(){localStorage.setItem(STORE_KEY,JSON.stringify(items))}
+function persist(next,status){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(next));return true}
+ catch{(status||$('add-status')).textContent='Could not save this change. Your previous reading list is unchanged.';return false}
+}
 function id(){return(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,24)}
 function host(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch{return'Pasted text'}}
 function selected(){return items.find(x=>x.id===active)}
@@ -24,26 +27,26 @@ function open(itemId){
  active=item.id;$('reader').hidden=false;$('read-title').textContent=item.title;$('read-text').textContent=item.text;$('note').value=item.note;$('summary').textContent=item.summary||'';$('reader-status').textContent=''
  const link=$('read-source');link.hidden=!item.url;link.textContent=item.url;link.href=item.url||'#';$('read-title').focus()
 }
-function applyReadingPrefs(){const size=$('font-size').value,line=$('line-height').value;$('reader').style.setProperty('--read-size',size+'px');$('reader').style.setProperty('--read-line',line);localStorage.setItem(PREF_KEY,JSON.stringify({size,line}))}
+function applyReadingPrefs(){const size=$('font-size').value,line=$('line-height').value;$('reader').style.setProperty('--read-size',size+'px');$('reader').style.setProperty('--read-line',line);try{localStorage.setItem(PREF_KEY,JSON.stringify({size,line}))}catch{}}
 function articleText(html){
  const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,nav,footer,header,aside,form,noscript,svg').forEach(x=>x.remove())
  const root=doc.querySelector('article,main,[role=main]')||doc.body,title=clean(doc.querySelector('h1')?.textContent||doc.title),blocks=[...(root?.querySelectorAll('p,h2,h3,h4,li,blockquote,pre')||[])].map(x=>clean(x.textContent)).filter(Boolean)
  const text=blocks.length?blocks.join('\n\n'):clean(root?.textContent||'')
- return{title,text:text.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').slice(0,120000)}
+ return{title:title.slice(0,240),text:text.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').slice(0,120000)}
 }
-$('save-form').onsubmit=e=>{e.preventDefault();const title=clean($('title').value),text=clean($('text').value),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()};items.unshift(item);items=items.slice(0,MAX_ITEMS);persist();renderList();e.target.reset();$('add-status').textContent='Saved privately.';open(item.id)}
+$('save-form').onsubmit=e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()},next=[item,...items].slice(0,MAX_ITEMS);if(!persist(next))return;items=next;renderList();e.target.reset();$('add-status').textContent='Saved privately.';open(item.id)}
 $('search').oninput=renderList
-$('save-note').onclick=()=>{const item=selected();if(!item)return;item.note=clean($('note').value);persist();renderList();$('reader-status').textContent='Note saved.'}
-$('remove').onclick=()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;items=items.filter(x=>x.id!==item.id);persist();active='';$('reader').hidden=true;renderList()}
+$('save-note').onclick=()=>{const item=selected();if(!item)return;const before=item.note;item.note=clean($('note').value);if(!persist(items,$('reader-status'))){item.note=before;return}renderList();$('reader-status').textContent='Note saved.'}
+$('remove').onclick=()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;const next=items.filter(x=>x.id!==item.id);if(!persist(next,$('reader-status')))return;items=next;active='';$('reader').hidden=true;renderList()}
 $('font-size').onchange=$('line-height').onchange=applyReadingPrefs
 $('fetch').onclick=async()=>{
  const url=clean($('url').value);if(!/^https:\/\//i.test(url)){$('add-status').textContent='Enter an https:// source link first.';return}
  if(typeof window.mu?.web?.fetch!=='function'){$('add-status').textContent='Open this app on Mu to fetch a source, or paste its text below.';return}
  $('fetch').disabled=true;$('add-status').textContent='Fetching article…'
- try{const r=await mu.web.fetch(url);if(!r||r.status<200||r.status>=300||typeof r.body!=='string')throw Error('The source did not return a readable page.');const found=articleText(r.body);if(found.text.length<80)throw Error('The page did not contain enough readable text. Paste the article instead.');if(!$('title').value.trim())$('title').value=found.title||host(url);$('text').value=found.text;$('add-status').textContent='Article loaded. Review it, then save.'}
+ try{const r=await mu.web.fetch(url);if(clean($('url').value)!==url){$('add-status').textContent='The source link changed while fetching. Fetch the new link when ready.';return}if(!r||r.status<200||r.status>=300||typeof r.body!=='string')throw Error('The source did not return a readable page.');const found=articleText(r.body);if(found.text.length<80)throw Error('The page did not contain enough readable text. Paste the article instead.');if(!$('title').value.trim())$('title').value=(found.title||host(url)).slice(0,240);$('text').value=found.text;$('add-status').textContent='Article loaded. Review it, then save.'}
  catch(e){$('add-status').textContent=e.message||'Could not fetch this source. Paste the article instead.'}
  finally{$('fetch').disabled=false}
 }
 ;(async()=>{const api=window.mu?.agents;if(!api?.available||!await api.available('reading-tutor'))return;summaryReady=true;$('summarise').hidden=false;$('summary-help').hidden=false})().catch(()=>{})
-$('summarise').onclick=async()=>{const item=selected();if(!item||!summaryReady)return;const before=item.text;$('summarise').disabled=true;$('reader-status').textContent='Preparing summary…';try{const answer=await window.mu.agents.run('reading-tutor','Title: '+item.title+'\nSource: '+item.url+'\n\n'+item.text.slice(0,24000));if(selected()!==item||item.text!==before){$('reader-status').textContent='The saved item changed. Run the summary again.';return}if(typeof answer!=='string'||!answer.trim())throw Error('No summary returned.');item.summary=answer.trim();persist();$('summary').textContent=item.summary;$('reader-status').textContent='Summary saved with this reading.'}catch(e){$('reader-status').textContent=e.message||'Summary unavailable. Your saved reading is unchanged.'}finally{$('summarise').disabled=false}}
+$('summarise').onclick=async()=>{const item=selected();if(!item||!summaryReady)return;const before=item.text;$('summarise').disabled=true;$('reader-status').textContent='Preparing summary…';try{const answer=await window.mu.agents.run('reading-tutor','Title: '+item.title+'\nSource: '+item.url+'\n\n'+item.text.slice(0,24000));if(selected()!==item||item.text!==before){$('reader-status').textContent='The saved item changed. Run the summary again.';return}if(typeof answer!=='string'||!answer.trim())throw Error('No summary returned.');const previous=item.summary;item.summary=answer.trim();if(!persist(items,$('reader-status'))){item.summary=previous;return}$('summary').textContent=item.summary;$('reader-status').textContent='Summary saved with this reading.'}catch(e){$('reader-status').textContent=e.message||'Summary unavailable. Your saved reading is unchanged.'}finally{$('summarise').disabled=false}}
 load();renderList();if(typeof window.mu?.web?.fetch!=='function')$('add-help').textContent='Paste text to use the app anywhere. Open it on Mu if you want to fetch an article from its link.'
