@@ -26,4 +26,5 @@ jobs:
       - name: Test meeting follow-through and optional workflow integration
         run: |
           node scripts/test_meeting_notes.cjs
+          node scripts/test_read_later.cjs
           node scripts/test_specialists.cjs

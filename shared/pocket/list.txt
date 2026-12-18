@@ -23,7 +23,6 @@
 3|Invoice Maker|Itemise work and export a simple PDF invoice.
 4|Sign Maker|Draw a signature on a transparent background and save it as a PNG.
 5|Plain Text Editor|Open, edit and save a UTF-8 text file.
-6|Reading View|Turn pasted text into a quiet page with adjustable type and line spacing.
 7|Teleprompter|Scroll a script at a speed you control.
 8|Markdown Preview|Preview headings, lists and paragraphs and save the source.
 # Text

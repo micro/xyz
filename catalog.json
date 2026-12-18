@@ -810,17 +810,20 @@
   },
   {
     "slug": "reading-view",
-    "name": "Reading View",
-    "description": "Turn pasted text into a quiet page with adjustable type and line spacing.",
-    "tags": "utilities,documents",
+    "name": "Read Later",
+    "description": "Keep a private reading queue with the source, readable text and your own notes.",
+    "tags": "productivity,reading,bookmarks,notes",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/reading-view/index.html",
     "requires_mu": false,
-    "package": "packages/reading-view-d6cf0e0cd4d55a15.json",
-    "sha256": "d6cf0e0cd4d55a15e7b936bf9285d00e5f8c80ec81ae19dd3613d0ee746999d5",
-    "version": "d6cf0e0cd4d5",
+    "requirements": "Saved reading uses personal app storage on Mu or this browser when run independently. Fetching a source and optional summaries require Mu and an explicit action.",
+    "package": "packages/reading-view-dd5e56852846140e.json",
+    "sha256": "dd5e56852846140e672c008022dfb7a50d142432d9f02042d6cdbf1856281d1e",
+    "version": "dd5e56852846",
     "prior_fingerprints": [
-      "5dc83969668a39ec001d571a1719eb4e6959cbdce64a282887ab696e2ef4f9a4"
+      "2bec62fe2917af0a7a6e1fdfa5bd5abc9b753fa111d5f11016d75dced3eeb888",
+      "5dc83969668a39ec001d571a1719eb4e6959cbdce64a282887ab696e2ef4f9a4",
+      "a9428f2a3ee65f06e1b5e71869a32713a2448261c75f16fc72f396908f881621"
     ]
   },
   {
