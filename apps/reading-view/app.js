@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id),STORE_KEY='xyz:read-later:v1',PREF_KEY='xyz:read-later:prefs',MAX_ITEMS=100
 const store=window.mu?.store
-let items=[],active='',summaryReady=false,storageBlocked=false,writes=Promise.resolve()
+let items=[],active='',summaryReady=false,storageBlocked=false,writes=Promise.resolve(),mutations=Promise.resolve()
 const clean=s=>String(s||'').replace(/\r/g,'').trim()
 function safeURL(value){if(!value)return true;try{return new URL(value).protocol==='https:'}catch{return false}}
 function validItem(x){return x&&typeof x.id==='string'&&typeof x.title==='string'&&x.title.length<=240&&typeof x.text==='string'&&x.text.length<=120000&&typeof x.url==='string'&&safeURL(x.url)&&typeof x.note==='string'&&x.note.length<=4000&&typeof x.created==='number'}
@@ -17,6 +17,10 @@ async function persist(next,status){
  const target=status||$('add-status');if(storageBlocked){target.textContent='Changes are paused because saved reading could not be loaded. Reload to try again.';return false}
  try{target.textContent='Saving…';await writeValue(STORE_KEY,JSON.stringify(next));return true}
  catch{target.textContent='Could not save this change. Your previous reading list is unchanged.';return false}
+}
+function mutate(makeNext,status,onSuccess){
+ const operation=mutations.then(async()=>{const next=makeNext(items);if(!next)return false;if(!await persist(next,status))return false;items=next;if(onSuccess)onSuccess(next);return true})
+ mutations=operation.catch(()=>{});return operation
 }
 function id(){return(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,24)}
 function host(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch{return'Pasted text'}}
@@ -38,10 +42,10 @@ function articleText(html){
  const text=blocks.length?blocks.join('\n\n'):clean(root?.textContent||'')
  return{title:title.slice(0,240),text:text.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').slice(0,120000)}
 }
-$('save-form').onsubmit=async e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()},next=[item,...items].slice(0,MAX_ITEMS);if(!await persist(next))return;items=next;renderList();e.target.reset();$('add-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.';open(item.id)}
+$('save-form').onsubmit=async e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()};await mutate(current=>[item,...current].slice(0,MAX_ITEMS),$('add-status'),()=>{renderList();e.target.reset();$('add-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.';open(item.id)})}
 $('search').oninput=renderList
-$('save-note').onclick=async()=>{const item=selected();if(!item)return;const before=item.note;item.note=clean($('note').value);if(!await persist(items,$('reader-status'))){item.note=before;return}renderList();$('reader-status').textContent='Note saved.'}
-$('remove').onclick=async()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;const next=items.filter(x=>x.id!==item.id);if(!await persist(next,$('reader-status')))return;items=next;active='';$('reader').hidden=true;renderList()}
+$('save-note').onclick=async()=>{const item=selected();if(!item)return;const note=clean($('note').value),itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.map(x=>x.id===itemId?{...x,note}:x):null,$('reader-status'),()=>{renderList();$('reader-status').textContent='Note saved.'})}
+$('remove').onclick=async()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;const itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.filter(x=>x.id!==itemId):null,$('reader-status'),()=>{active='';$('reader').hidden=true;renderList()})}
 $('font-size').onchange=$('line-height').onchange=applyReadingPrefs
 $('fetch').onclick=async()=>{
  const url=clean($('url').value);if(!/^https:\/\//i.test(url)){$('add-status').textContent='Enter an https:// source link first.';return}
@@ -52,5 +56,5 @@ $('fetch').onclick=async()=>{
  finally{$('fetch').disabled=false}
 }
 ;(async()=>{const api=window.mu?.agents;if(!api?.available||!await api.available('reading-tutor'))return;summaryReady=true;$('summarise').hidden=false;$('summary-help').hidden=false})().catch(()=>{})
-$('summarise').onclick=async()=>{const item=selected();if(!item||!summaryReady)return;const before=item.text;$('summarise').disabled=true;$('reader-status').textContent='Preparing summary…';try{const answer=await window.mu.agents.run('reading-tutor','Title: '+item.title+'\nSource: '+item.url+'\n\n'+item.text.slice(0,24000));if(selected()!==item||item.text!==before){$('reader-status').textContent='The saved item changed. Run the summary again.';return}if(typeof answer!=='string'||!answer.trim())throw Error('No summary returned.');const previous=item.summary;item.summary=answer.trim();if(!await persist(items,$('reader-status'))){item.summary=previous;return}$('summary').textContent=item.summary;$('reader-status').textContent='Summary saved with this reading.'}catch(e){$('reader-status').textContent=e.message||'Summary unavailable. Your saved reading is unchanged.'}finally{$('summarise').disabled=false}}
+$('summarise').onclick=async()=>{const item=selected();if(!item||!summaryReady)return;const before=item.text,itemId=item.id;$('summarise').disabled=true;$('reader-status').textContent='Preparing summary…';try{const answer=await window.mu.agents.run('reading-tutor','Title: '+item.title+'\nSource: '+item.url+'\n\n'+item.text.slice(0,24000));if(selected()!==item||item.text!==before){$('reader-status').textContent='The saved item changed. Run the summary again.';return}if(typeof answer!=='string'||!answer.trim())throw Error('No summary returned.');const summary=answer.trim();await mutate(current=>current.some(x=>x.id===itemId&&x.text===before)?current.map(x=>x.id===itemId?{...x,summary}:x):null,$('reader-status'),()=>{$('summary').textContent=summary;$('reader-status').textContent='Summary saved with this reading.'})}catch(e){$('reader-status').textContent=e.message||'Summary unavailable. Your saved reading is unchanged.'}finally{$('summarise').disabled=false}}
 ;(async()=>{await load();renderList();document.querySelector('main').inert=false;if(typeof window.mu?.web?.fetch!=='function')$('add-help').textContent='Paste text to use the app anywhere. Open it on Mu if you want to fetch an article from its link.'})()
