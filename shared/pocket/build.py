@@ -45,7 +45,7 @@ def build(root):
     group=family.lower()
     if group=='graphics':group='images';n+=10
     if slug=='pdf-editor':group='pdf'
-    logic=(HERE/('word-counter.js' if slug=='word-counter' else group+'.js')).read_text()
+    logic=(root/'app.js').read_text() if slug=='meeting-notes' else (HERE/('word-counter.js' if slug=='word-counter' else group+'.js')).read_text()
     note='Runs in this browser. Your input stays on this device.'
     if slug=='meeting-notes':note='Local unless you choose to send your notes to Micro.'
     if slug=='live-poll':note='Shared on your Mu server. No private polls.'
@@ -63,7 +63,7 @@ const {PDFDocument,degrees}=window.PDFLib
 })().catch(err=>msg.textContent='Unable to load PDF tools. '+err.message)
 """
     specialist={
-        'meeting-notes':'meeting-follow-up','csv-viewer':'dataset-brief','text-compare':'document-analyst',
+        'csv-viewer':'dataset-brief','text-compare':'document-analyst',
         'plain-text-editor':'document-review','markdown-preview':'documentation-writer',
         'word-counter':'writing-tutor','teleprompter':'script-writer','reading-view':'reading-tutor',
         'csv-to-json':'csv-analyst','json-formatter':'data-analyst','invoice-maker':'invoicing-assistant',
