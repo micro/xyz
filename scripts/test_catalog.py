@@ -22,6 +22,13 @@ class CatalogTests(unittest.TestCase):
    self.assertTrue((ROOT/'apps'/json.loads(p.read_text())['slug']/'app.json').is_file(),str(p))
  def test_source_fingerprint_encoding(self):
   self.assertEqual(source_fingerprint({'name':'A','description':'é','tags':'','html':'<p>✓</p>','icon':''}),'a0d3fc42790f49cd4394cb118d2acc79b1e5bab49605f9232a9ec505f01a7df0')
+ def test_learning_companion_historical_url_is_safely_superseded(self):
+  catalog={entry['slug']:entry for entry in json.loads((ROOT/'catalog.json').read_text())}
+  old=catalog['assistant']
+  self.assertEqual(old['superseded_by'],'learning-companion')
+  self.assertNotIn('assistant',{slug for entries in json.loads((ROOT/'placements.json').read_text()).values() for slug in entries})
+  self.assertIn('64b3d9d88e493042f954e46f16cd84eba6d2f701d76107c07b151e42e4428ff4',old['prior_fingerprints'])
+  self.assertEqual((ROOT/'apps/assistant/index.html').read_text(),(ROOT/'apps/learning-companion/index.html').read_text())
  def test_every_app_has_installable_package(self):
   catalog=json.loads((ROOT/'catalog.json').read_text())
   expected={json.loads(p.read_text())['slug'] for p in ROOT.glob('apps/*/app.json')}
