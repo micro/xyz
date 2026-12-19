@@ -812,9 +812,9 @@
     "placements": [
       "featured"
     ],
-    "package": "packages/quran-study-7e6ed31831700f93.json",
-    "sha256": "7e6ed31831700f9375fcc63281d782049880f756417b52d70a099ff7ad095d38",
-    "version": "7e6ed3183170"
+    "package": "packages/quran-study-63bd9641ffe97aac.json",
+    "sha256": "63bd9641ffe97aacf23c275d7f12bd6c7735ab3eaff5365e310dc8aabf04cfa6",
+    "version": "63bd9641ffe9"
   },
   {
     "slug": "rain-window",
