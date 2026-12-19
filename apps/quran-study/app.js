@@ -24,7 +24,7 @@ function passageFrom(response,path,title=''){
  return{path,title:clean(title)||`${chapterName||'Quran'} ${chapter}:${verse}`,reference:`${chapterName||'Quran'} · ${chapter}:${verse}`,arabic,translation,commentary,note:'',savedAt:Date.now()}
 }
 function showPassage(item){
- const existing=saved.find(x=>x.path===item.path),display={...item,note:existing?.note??item.note};current=display;$('reader').hidden=false;$('reader-title').textContent=display.title;$('reference').textContent=display.reference;$('arabic').textContent=display.arabic;$('translation').textContent=display.translation;$('commentary').textContent=display.commentary;$('commentary-section').hidden=!display.commentary
+ readID++;const existing=saved.find(x=>x.path===item.path),display={...item,note:existing?.note??item.note};current=display;$('reader').hidden=false;$('reader-title').textContent=display.title;$('reference').textContent=display.reference;$('arabic').textContent=display.arabic;$('translation').textContent=display.translation;$('commentary').textContent=display.commentary;$('commentary-section').hidden=!display.commentary
  const link=$('source');link.href='https://aslam.org'+display.path;$('note').value=display.note||''
  $('save').hidden=!!existing;$('note-section').hidden=!existing;$('reader-status').textContent='';$('app-status').textContent='';$('reader-title').focus()
 }
