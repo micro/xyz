@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-mu-theme="calm"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran Study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#263b33;font:16px/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(14px,4vw,40px) 14px 48px}header{margin-bottom:22px}.eyebrow{color:#8a5a2c;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.055em;line-height:1;margin:6px 0 10px}h2{font-size:1.22rem;margin:0 0 12px}h3{margin:0 0 8px}p{margin:8px 0;color:#52645d}.layout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:18px;align-items:start}.panel{min-width:0;background:#fff;border:1px solid #e8e2d8;border-radius:20px;padding:clamp(16px,3vw,25px);margin-bottom:18px;box-shadow:0 5px 18px #263b3308}.stack{display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}label{display:block;font-size:.9rem;font-weight:650}input,textarea,button{font:inherit;color:inherit}input,textarea{width:100%;padding:11px 12px;border:1px solid #b9c5bf;border-radius:11px;background:#fcfcfa}textarea{min-height:105px;resize:vertical}button{min-height:44px;padding:10px 14px;border:0;border-radius:11px;background:#e9efea;color:#24544a;font-weight:700;cursor:pointer}.primary{background:#28664f;color:#fff}.danger{background:#f8ece8;color:#8b3d37}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #c78132;outline-offset:3px}.status{min-height:1.5em;color:#8b3d37}.items{display:grid;gap:8px}.item{width:100%;text-align:left;background:#f2f5f1;overflow-wrap:anywhere}.item span{display:block;color:#66766f;font-size:.83rem;font-weight:400}.result{border-left:3px solid #d9c7a7;padding:12px 13px}.result button{width:100%;text-align:left;background:transparent;padding:0;min-height:0}.result p{overflow-wrap:anywhere}.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.9;text-align:right;color:#192d26}.translation{font-size:1.08rem;color:#263b33}.commentary{padding:14px;border-radius:12px;background:#f5f1e8;color:#3f4d47}.source{word-break:break-word}.empty{color:#6a7872}.note{font-size:.88rem}.reader-label{margin-top:18px;color:#8a5a2c;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}.reader{order:-1}}@media(max-width:390px){main{padding:12px 9px 34px}.panel{border-radius:15px;padding:14px}.row>*{flex:1 1 auto}.arabic{font-size:1.9rem}}
+</style></head>
+<body><main inert>
+<header><div class="eyebrow">Source-first reading</div><h1>Quran Study</h1><p>Find a passage, read its published source and keep a private note for later.</p></header><p id="app-status" class="status" role="status"></p>
+<div class="layout">
+<div>
+<section class="panel stack" aria-labelledby="search-heading"><h2 id="search-heading">Find a passage</h2>
+<form id="search-form" class="stack"><label>Search the Quran<input id="query" type="search" maxlength="200" placeholder="Patience, gratitude, prayer…" required></label><button class="primary" type="submit">Search sources</button></form>
+<p class="note">Results come from the Quran collection in the configured Islamic knowledge service. Search does not ask a model to interpret the text.</p><p id="search-status" class="status" role="status"></p><div id="results" class="items"></div>
+</section>
+<section class="panel" aria-labelledby="saved-heading"><h2 id="saved-heading">Your study list</h2><label>Search saved passages<input id="saved-search" type="search" placeholder="Reference, translation or note"></label><div id="saved" class="items"></div><p id="saved-empty" class="empty">No passages saved yet.</p></section>
+</div>
+<article id="reader" class="panel reader" hidden aria-labelledby="reader-title"><div class="eyebrow">Published Quran source</div><h2 id="reader-title" tabindex="-1"></h2><p id="reference"></p>
+<div class="reader-label">Arabic</div><div id="arabic" class="arabic" lang="ar" dir="rtl"></div>
+<div class="reader-label">Translation</div><p id="translation" class="translation"></p>
+<section id="commentary-section"><div class="reader-label">Commentary from source</div><p id="commentary" class="commentary"></p></section>
+<p class="source"><a id="source" target="_blank" rel="noopener noreferrer">Open source</a></p>
+<div class="row"><button id="save" class="primary">Save passage</button></div>
+<div id="note-section" class="stack" hidden><label>Your private note<textarea id="note" maxlength="4000" placeholder="What do you want to remember or revisit?"></textarea></label><div class="row"><button id="save-note" class="primary">Save note</button><button id="remove" class="danger">Remove from study list</button></div></div>
+<p id="reader-status" class="status" role="status"></p></article>
+</div>
+<footer class="note"><p>Quran text, translation and commentary remain separately labelled. Personal notes are private app data; this app does not generate religious rulings or interpretations.</p></footer>
+</main><script>/* APP */</script></body></html>
