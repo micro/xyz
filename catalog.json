@@ -801,6 +801,22 @@
     ]
   },
   {
+    "slug": "quran-study",
+    "name": "Quran Study",
+    "description": "Find Quran passages from published sources, keep a private reading list and add your own notes.",
+    "tags": "quran,islam,study,notes",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28664f\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" fill=\"white\">ق</text></svg>",
+    "path": "apps/quran-study/index.html",
+    "requires_mu": true,
+    "requirements": "Uses Mu's Islam service to read published Quran sources. Saved passages and notes use private app storage.",
+    "placements": [
+      "featured"
+    ],
+    "package": "packages/quran-study-820080e87bbe8960.json",
+    "sha256": "820080e87bbe89607da56ef3522739ed0f62a06cd1d38b14b3ed733ed42e673f",
+    "version": "820080e87bbe"
+  },
+  {
     "slug": "rain-window",
     "name": "Rain Window",
     "description": "Find a likely dry stretch for a walk, school run or time outside.",
