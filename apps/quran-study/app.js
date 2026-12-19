@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id),STORE_KEY='xyz:quran-study:v1',MAX_ITEMS=100
 const store=window.mu?.store
-let saved=[],current=null,readOnly=false,writes=Promise.resolve(),searchID=0,readID=0
+let saved=[],current=null,readOnly=false,writes=Promise.resolve(),mutations=Promise.resolve(),searchID=0,readID=0
 const clean=value=>String(value??'').replace(/\r/g,'').trim()
 function pathFromURL(value){
  try{const u=new URL(value,'https://aslam.org');if(u.origin!=='https://aslam.org'||!/^\/quran\/\d+\/\d+$/.test(u.pathname))return'';return u.pathname}catch{return''}
@@ -11,9 +11,10 @@ const readValue=()=>store?store.get(STORE_KEY):localStorage.getItem(STORE_KEY)
 function writeValue(value){const attempt=writes.then(()=>store?store.set(STORE_KEY,value):localStorage.setItem(STORE_KEY,value));writes=attempt.catch(()=>{});return attempt}
 async function load(){
  try{const raw=await readValue(),parsed=raw?JSON.parse(raw):[];if(!Array.isArray(parsed)||!parsed.every(validPassage))throw Error();saved=parsed.slice(0,MAX_ITEMS)}
- catch{saved=[];readOnly=true;$('reader-status').textContent='Your study list could not be loaded. Changes are paused so existing notes are not overwritten.'}
+ catch{saved=[];readOnly=true;$('app-status').textContent='Your study list could not be loaded. Changes are paused so existing notes are not overwritten.'}
 }
 async function persist(next,target=$('reader-status')){if(readOnly){target.textContent='Changes are paused because your study list could not be loaded. Reload to try again.';return false}try{target.textContent='Saving…';await writeValue(JSON.stringify(next));saved=next;renderSaved();return true}catch{target.textContent='Could not save this change. Your previous study list is unchanged.';return false}}
+function mutate(makeNext,target,onSuccess){const operation=mutations.then(async()=>{const next=makeNext(saved);if(!next)return false;if(!await persist(next,target))return false;if(onSuccess)onSuccess(next);return true});mutations=operation.catch(()=>{});return operation}
 function service(method,args){if(typeof window.mu?.service!=='function')throw Error('Open Quran Study on Mu to search the configured Islamic knowledge service.');return window.mu.service('islam',method,args)}
 function passageFrom(response,path,title=''){
  const resource=response?.resource;if(response?.kind!=='quran'||!resource||typeof resource!=='object')throw Error('The source did not return a Quran passage.')
@@ -23,9 +24,9 @@ function passageFrom(response,path,title=''){
  return{path,title:clean(title)||`${chapterName||'Quran'} ${chapter}:${verse}`,reference:`${chapterName||'Quran'} · ${chapter}:${verse}`,arabic,translation,commentary,note:'',savedAt:Date.now()}
 }
 function showPassage(item){
- current=item;$('reader').hidden=false;$('reader-title').textContent=item.title;$('reference').textContent=item.reference;$('arabic').textContent=item.arabic;$('translation').textContent=item.translation;$('commentary').textContent=item.commentary;$('commentary-section').hidden=!item.commentary
- const link=$('source');link.href='https://aslam.org'+item.path;$('note').value=item.note||''
- const existing=saved.find(x=>x.path===item.path);$('save').hidden=!!existing;$('note-section').hidden=!existing;$('reader-status').textContent='';$('reader-title').focus()
+ const existing=saved.find(x=>x.path===item.path),display={...item,note:existing?.note??item.note};current=display;$('reader').hidden=false;$('reader-title').textContent=display.title;$('reference').textContent=display.reference;$('arabic').textContent=display.arabic;$('translation').textContent=display.translation;$('commentary').textContent=display.commentary;$('commentary-section').hidden=!display.commentary
+ const link=$('source');link.href='https://aslam.org'+display.path;$('note').value=display.note||''
+ $('save').hidden=!!existing;$('note-section').hidden=!existing;$('reader-status').textContent='';$('app-status').textContent='';$('reader-title').focus()
 }
 function renderSaved(){
  const q=clean($('saved-search').value).toLowerCase(),list=saved.filter(x=>!q||[x.title,x.reference,x.translation,x.commentary,x.note].some(v=>v.toLowerCase().includes(q)))
@@ -38,13 +39,13 @@ function renderResults(results){
  if(!$('results').children.length)$('search-status').textContent='No Quran passages matched that search.'
 }
 async function openSource(path,title){
- const id=++readID;$('reader-status').textContent='Loading passage…'
+ const id=++readID;$('app-status').textContent='Loading passage…'
  try{const response=await service('Read',{path});if(id!==readID)return;showPassage(passageFrom(response,path,title))}
- catch(error){if(id===readID)$('reader-status').textContent=error?.message||'The passage could not be loaded.'}
+ catch(error){if(id===readID)$('app-status').textContent=error?.message||'The passage could not be loaded.'}
 }
 $('search-form').onsubmit=async event=>{event.preventDefault();const query=clean($('query').value);if(!query)return;const id=++searchID;$('search-status').textContent='Searching published sources…';$('results').replaceChildren();try{const response=await service('Search',{query,collection:'quran',limit:20});if(id!==searchID)return;const results=Array.isArray(response?.results)?response.results:[];renderResults(results);if($('results').children.length)$('search-status').textContent=`${$('results').children.length} Quran passage${$('results').children.length===1?'':'s'} found.`}catch(error){if(id===searchID)$('search-status').textContent=error?.message||'Search is unavailable.'}}
 $('saved-search').oninput=renderSaved
-$('save').onclick=async()=>{if(!current)return;const item={...current,note:'',savedAt:Date.now()},next=[item,...saved.filter(x=>x.path!==item.path)].slice(0,MAX_ITEMS);if(await persist(next)){current=item;showPassage(item);$('reader-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.'}}
-$('save-note').onclick=async()=>{if(!current)return;const note=clean($('note').value),path=current.path,next=saved.map(item=>item.path===path?{...item,note}:item);if(await persist(next)){current=next.find(item=>item.path===path);$('reader-status').textContent='Private note saved.'}}
-$('remove').onclick=async()=>{if(!current||!confirm(`Remove “${current.title}” from your study list?`))return;const path=current.path;if(await persist(saved.filter(item=>item.path!==path))){$('note-section').hidden=true;$('save').hidden=false;$('reader-status').textContent='Removed from your study list.'}}
+$('save').onclick=()=>{if(!current)return;const item={...current,note:'',savedAt:Date.now()},path=item.path;mutate(latest=>[item,...latest.filter(x=>x.path!==path)].slice(0,MAX_ITEMS),$('reader-status'),()=>{if(current?.path===path){current=item;showPassage(item);$('reader-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.'}})}
+$('save-note').onclick=()=>{if(!current)return;const note=clean($('note').value),path=current.path;mutate(latest=>latest.some(item=>item.path===path)?latest.map(item=>item.path===path?{...item,note}:item):null,$('reader-status'),next=>{if(current?.path===path){current={...current,note:next.find(item=>item.path===path).note};$('reader-status').textContent='Private note saved.'}})}
+$('remove').onclick=()=>{if(!current||!confirm(`Remove “${current.title}” from your study list?`))return;const path=current.path;mutate(latest=>latest.some(item=>item.path===path)?latest.filter(item=>item.path!==path):null,$('reader-status'),()=>{if(current?.path===path){$('note-section').hidden=true;$('save').hidden=false;$('reader-status').textContent='Removed from your study list.'}})}
 ;(async()=>{await load();renderSaved();document.querySelector('main').inert=false})()
