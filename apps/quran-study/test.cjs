@@ -22,7 +22,8 @@ const url = "file://" + path.join(__dirname, "index.html");
         window.mu = {
           store: {
             get: async (key) => {
-              if (failGet) throw Error("storage unavailable");
+              if (failGet || localStorage.getItem("xyz-test:fail-get") === "1")
+                throw Error("storage unavailable");
               return localStorage.getItem(key);
             },
             set: async (key, value) => {
