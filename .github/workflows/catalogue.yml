@@ -23,8 +23,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test sources and package integrity
         run: python3 scripts/test.py
-      - name: Test meeting follow-through and optional workflow integration
+      - name: Test reference product flows and optional integrations
         run: |
+          node scripts/test_focus_queue.cjs
           node scripts/test_meeting_notes.cjs
           node scripts/test_read_later.cjs
           node scripts/test_specialists.cjs
