@@ -1,3 +1,4 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict"),
   path = require("node:path");
@@ -136,6 +137,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         .getByLabel("Your private note")
         .fill("Return to this before a difficult task.");
       await page.getByRole("button", { name: "Save note" }).click();
+      await page.getByText("Private note saved.").waitFor();
       await page
         .getByRole("button", { name: "Al-Baqarah 2:45" })
         .first()
