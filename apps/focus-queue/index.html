@@ -90,7 +90,7 @@ function planItems(events,tasks,now=new Date()){
  for(const event of events?.external||[]){
   const when=event.start||event.when;
   if(dayKey(when)!==today)continue;
-  items.push({kind:'event',id:String(event.url||['external',event.source,when,event.title].join(':')),name:event.title||'Untitled event',meta:[clock(when),event.source].filter(Boolean).join(' · '),sort:dateValue(when)?.getTime()||0});
+  items.push({kind:'event',id:['external',event.source||'',event.url||'',when].join('|'),name:event.title||'Untitled event',meta:[clock(when),event.source].filter(Boolean).join(' · '),sort:dateValue(when)?.getTime()||0});
  }
  for(const task of tasks?.items||[]){
   const status=String(task.status||'').toLowerCase();
@@ -115,7 +115,7 @@ function normaliseState(value){
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);
  const store=window.mu?.store,key='xyz:focus-queue';
- let s,queue=Promise.resolve(),proposal=[];
+ let s,queue=Promise.resolve(),proposal=[],proposalSelection=new Set();
  let temporary=false;
  async function loadSaved(){
   try{return store?await store.get(key):localStorage.getItem(key)}
@@ -147,7 +147,9 @@ if(typeof document!=='undefined'){
   for(const item of proposal){
    const row=document.createElement('label'),check=document.createElement('input'),body=document.createElement('span'),name=document.createElement('span'),meta=document.createElement('small');
    const adopted=existing.has(item.kind+':'+item.id);
-   row.className='proposal';check.type='checkbox';check.checked=!adopted;check.disabled=adopted;check.dataset.kind=item.kind;check.dataset.id=item.id;
+   const key=item.kind+':'+item.id;
+   row.className='proposal';check.type='checkbox';check.checked=!adopted&&proposalSelection.has(key);check.disabled=adopted;check.dataset.kind=item.kind;check.dataset.id=item.id;
+   check.onchange=()=>check.checked?proposalSelection.add(key):proposalSelection.delete(key);
    name.textContent=item.name;meta.textContent=adopted?'Already in queue':[item.kind==='event'?'Event':'Task',item.meta].filter(Boolean).join(' · ');
    body.append(name,meta);row.append(check,body);list.append(row);
   }
@@ -196,6 +198,7 @@ if(typeof document!=='undefined'){
    const tasks=await window.mu.service('tasks','List',{offset:0,limit:100});
    proposal=planItems(events,tasks,new Date());
    if(!proposal.length){status.textContent='Nothing scheduled or open was found for today. Events and Tasks were not changed.';return}
+   proposalSelection=new Set(proposal.map(item=>item.kind+':'+item.id));
    renderProposal();$('proposal').hidden=false;status.textContent='Review this local proposal. Nothing is added until you choose Add selected to queue.';
   }catch(error){
    const message=String(error?.message||error).toLowerCase();

@@ -320,12 +320,12 @@
     "path": "apps/focus-queue/index.html",
     "requires_mu": false,
     "requirements": "The manual queue and timer run independently. Loading Events and Tasks requires a signed-in Mu workspace and explicit read-only approval.",
-    "package": "packages/focus-queue-781e174878913fce.json",
-    "sha256": "781e174878913fcef01b2fe4176c0150ddd7117e81a24fc87ea4ad39c44b83a8",
-    "version": "781e17487891",
+    "package": "packages/focus-queue-d6947c08fd2651b8.json",
+    "sha256": "d6947c08fd2651b86de0b40dc925651d83da98446b1faea397bcd61cd5486b66",
+    "version": "d6947c08fd26",
     "prior_fingerprints": [
       "0d5617f628d6d692432fe7d4d37903d275ee30cc6b3e3af81ec70fb008bf1e0c",
-      "48a8c63229305346709cb053fbb7a0d4ac49969bca22a33b2bba8abeaf39ca5a"
+      "fec20ffd69f0e2183fe2dfddbeb7b6ba438a2c9e5624aaa4351f2a384edcb493"
     ]
   },
   {

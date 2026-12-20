@@ -46,15 +46,18 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    for(const label of ['School run','Shared lunch','Send report','Book appointment'])assert.equal(await proposal.getByText(label,{exact:true}).count(),1)
    for(const label of ['Tomorrow meeting','Already done'])assert.equal(await proposal.getByText(label,{exact:true}).count(),0)
    await proposal.locator('label').filter({hasText:'Book appointment'}).getByRole('checkbox').uncheck()
+   await page.getByRole('button',{name:'Reset'}).click()
+   assert.equal(await proposal.locator('label').filter({hasText:'Book appointment'}).getByRole('checkbox').evaluate(input=>input.checked),false)
    await page.getByRole('button',{name:'Add selected to queue'}).click()
    await page.getByText('3 selected items added to your private queue. Events and Tasks were not changed.').waitFor()
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('xyz:focus-queue')))
    assert.deepEqual(saved.tasks.map(task=>task.name),['Existing manual task','School run','Shared lunch','Send report'])
    assert.deepEqual(saved.tasks.slice(1).map(task=>task.source),[
     {kind:'event',id:'event-today'},
-    {kind:'event',id:'calendar://shared-lunch'},
+    {kind:'event',id:saved.tasks[2].source.id},
     {kind:'task',id:'task-open'}
    ])
+   assert.match(saved.tasks[2].source.id,/external\|Family\|calendar:\/\/shared-lunch\|/)
    await page.reload()
    assert.equal(await page.locator('ul').getByText('Existing manual task',{exact:true}).count(),1)
    assert.equal(await page.locator('ul').getByText('School run',{exact:true}).count(),1)
