@@ -1,8 +1,9 @@
 {
   "slug": "focus-queue",
   "name": "Focus Queue",
-  "description": "Pick a task, run a focus session and take a short break. Track completed sessions and tasks.",
+  "description": "Plan today from your read-only Events and Tasks, adopt a local focus order, then work with a timer.",
   "tags": "productivity,planning,everyday,focus-queue",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#ae5034\"/><path d=\"M26 10H38M32 11V16M32 24V35L39 39M32 17A18 18 0 1 0 32.01 17\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-  "requires_mu": false
+  "requires_mu": false,
+  "requirements": "The manual queue and timer run independently. Loading Events and Tasks requires a signed-in Mu workspace and explicit read-only approval."
 }
