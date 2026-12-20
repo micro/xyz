@@ -107,9 +107,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         window.failRead = false;
       });
       await page.getByRole("button", { name: "Al-Baqarah 2:45" }).click();
-      await page
-        .getByText("وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِ")
-        .waitFor();
+      await page.getByText("وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِ").waitFor();
       assert.equal(
         await page.locator("#translation").textContent(),
         "And seek help through patience and prayer.",
@@ -206,12 +204,26 @@ const url = "file://" + path.join(__dirname, "index.html");
       await page
         .getByRole("button", { name: "Save passage" })
         .evaluate((button) => button.click());
-      await page.waitForTimeout(120);
+      await page.waitForFunction(() => {
+        const items = JSON.parse(
+          localStorage.getItem("xyz:quran-study:v1") || "[]",
+        );
+        return (
+          items.some(
+            (item) =>
+              item.path === "/quran/2/45" &&
+              item.note === "Updated while another save starts.",
+          ) && items.some((item) => item.path === "/quran/2/153")
+        );
+      });
       await page.evaluate(() => {
         window.slowStore = false;
       });
       await page.reload();
-      await page.getByRole("button", { name: "Al-Baqarah 2:45" }).click();
+      await page
+        .locator("#saved button")
+        .filter({ hasText: "Al-Baqarah 2:45" })
+        .click();
       assert.equal(
         await page.getByLabel("Your private note").inputValue(),
         "Updated while another save starts.",
@@ -308,6 +320,11 @@ const url = "file://" + path.join(__dirname, "index.html");
         localStorage.setItem("xyz:quran-study:v1", JSON.stringify(items));
       });
       await page.reload();
+      await page.waitForFunction(
+        () =>
+          !document.querySelector("main").inert &&
+          document.querySelectorAll("#saved button").length === 100,
+      );
       await page.getByLabel("Search the Quran").fill("patience");
       await page.getByRole("button", { name: "Search sources" }).click();
       await page
@@ -318,6 +335,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         .locator("#results button")
         .filter({ hasText: "Al-Baqarah 2:45" })
         .click();
+      await page.getByRole("heading", { name: "Al-Baqarah 2:45" }).waitFor();
       await page.getByRole("button", { name: "Save passage" }).click();
       await page
         .getByText(
