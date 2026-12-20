@@ -13,7 +13,7 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    await page.addInitScript(()=>{
     const now=new Date(),at=hour=>new Date(now.getFullYear(),now.getMonth(),now.getDate(),hour).toISOString()
     const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,9).toISOString()
-    localStorage.setItem('xyz:focus-queue',JSON.stringify({minutes:[25,5,15],mode:0,end:0,left:1500,sessions:0,tasks:[{name:'Existing manual task',done:false}]}))
+    if(!localStorage.getItem('xyz:focus-queue'))localStorage.setItem('xyz:focus-queue',JSON.stringify({minutes:[25,5,15],mode:0,end:0,left:1500,sessions:0,tasks:[{name:'Existing manual task',done:false}]}))
     window.calls=[];window.mode='ok'
     window.mu={
      store:{get:async key=>localStorage.getItem(key),set:async(key,value)=>localStorage.setItem(key,value)},
