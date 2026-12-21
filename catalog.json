@@ -1055,6 +1055,7 @@
     "path": "apps/specialists/index.html",
     "requires_mu": true,
     "requirements": "Needs an installed agent and workflow catalogue, a configured model and a signed-in account. Catalogue tasks cannot access private account data.",
+    "retired": true,
     "package": "packages/specialists-7c9bbcc338d7edac.json",
     "sha256": "7c9bbcc338d7edac88fcb5415b34b9678dc091b5c187ef666edcce90cab1f985",
     "version": "7c9bbcc338d7",

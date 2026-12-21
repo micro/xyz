@@ -4,7 +4,7 @@ Agents define instructions and the services they can use. Workflows are reusable
 
 Install this repository as a reviewed local checkout. Point MU_CATALOGUE_DIR at its root and restart [Mu](https://github.com/micro/mu). Configure a local or hosted model. You can also copy individual directories into a separate root, keeping the agents and workflows folders. Include every agent referenced by a workflow. There are no automatic model purchases or external registrations. Running a task may incur provider costs.
 
-Install the [catalogue runner](apps/specialists) (currently named Specialists) through the normal app catalogue. It lists the tasks available on the host, filters by description and loads editable sample requests. Review the submitted text and credit estimate before a run. The public service allowlist is enforced by Mu. An empty service list means text only. Model output needs review. Research prompts require sources but cannot guarantee their accuracy.
+Use Micro's native Agents and Studio → Workflows for everyday work. The optional [catalogue runner](apps/specialists) is archived from app discovery; existing installations and direct package links still work. It lists the tasks available on the host, filters by description and loads editable sample requests. Review the submitted text and credit estimate before a run. The public service allowlist is enforced by Mu. An empty service list means text only. Model output needs review. Research prompts require sources but cannot guarantee their accuracy.
 
 ## App integrations
 
@@ -40,7 +40,7 @@ Before enabling each offer, verify sources, recalculate figures, test missing da
 
 ### Run a Personal Brief
 
-Select **Personal Brief** in the catalogue runner, replace its sample with the current
+In an existing catalogue runner installation, select **Personal Brief**, replace its sample with the current
 date, local time/timezone and the events, tasks or message summaries you choose to
 share, then review the submitted text and quoted cost. The same workflow can be
 run from the catalogue API, on demand, at any time of day.
