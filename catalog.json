@@ -277,9 +277,7 @@
     "path": "apps/day-planner/index.html",
     "requires_mu": false,
     "requirements": "Personal planning works independently; calendar and task reads require permission on Mu, and weather may require credits.",
-    "placements": [
-      "featured"
-    ],
+    "retired": true,
     "package": "packages/day-planner-c04022908205afb8.json",
     "sha256": "c04022908205afb80f1634d4f4f9f4e73d27d33f1b1064175e1136c4ef616abe",
     "version": "c04022908205"
