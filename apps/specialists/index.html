@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Specialists</title>
+<title>Agents and workflows</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#1d3430;font:16px/1.5 system-ui}main{max-width:720px;margin:auto;padding:clamp(16px,5vw,40px)}
 h1{font-size:2rem;letter-spacing:-.04em;margin:0}p{margin:.5rem 0 1rem;color:#48635e}
@@ -11,18 +11,18 @@ button[aria-pressed=true],#run{color:white;background:#184d41;border-color:#184d
 nav,footer{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0}
 #result{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #34806b;padding:0 16px}#result:empty{display:none}
 </style></head>
-<body><main><h1>Specialists</h1><p id="status" role="status">Looking for installed specialists…</p>
-<section hidden id="panel"><nav aria-label="Type"><button id="agent" aria-pressed="true">Agents</button><button id="workflow" aria-pressed="false">Workflows</button></nav>
+<body><main><h1>Agents and workflows</h1><p id="status" role="status">Looking for installed workflows…</p>
+<section hidden id="panel"><nav aria-label="Type"><button id="workflow" aria-pressed="true">Workflows</button><button id="agent" aria-pressed="false">Agents</button></nav>
 <label>Search<input id="search" type="search" placeholder="Find a task"></label>
 <label>Choose a task<select id="choice"></select></label>
 <p id="description"></p>
 <label>Your request<textarea id="input" placeholder="Describe what you need or try an example"></textarea></label>
 <footer><button id="example">Use example</button><button id="run">Review and run</button></footer>
-<p>Sign in to run. Mu will show the request and any credit cost before you approve. Leave out private information.</p></section>
+<p>The chosen template receives only the text you review above. Catalogue tasks cannot access your private account data. Sign in to run; Micro will show the request and any credit cost before you approve.</p></section>
 <div id="result" role="status"></div></main>
 <script>
 const $=id=>document.getElementById(id)
-let entries=[],kind='agent',busy=false
+let entries=[],kind='workflow',busy=false
 function current(){return entries.find(e=>e.kind===kind&&e.slug===$('choice').value)}
 function describe(){
  const item=current()
@@ -32,7 +32,9 @@ function describe(){
 function update(){
  const q=$('search').value.trim().toLowerCase()
  $('choice').replaceChildren()
- for(const item of entries.filter(e=>e.kind===kind&&(e.name+' '+e.description).toLowerCase().includes(q))){
+ const matches=entries.filter(e=>e.kind===kind&&(e.name+' '+e.description).toLowerCase().includes(q))
+ matches.sort((a,b)=>(a.slug==='personal-brief'?-1:b.slug==='personal-brief'?1:a.name.localeCompare(b.name)))
+ for(const item of matches){
  $('choice').add(new Option(item.name,item.slug))
  }
  describe()
@@ -59,8 +61,8 @@ $('run').onclick=async()=>{
 async function load(){
  if(!window.mu?.agents||!window.mu?.workflows){$('status').textContent='Open this app on a Mu server with catalogue support.';return}
  entries=(await Promise.all([mu.agents.list(),mu.workflows.list()])).flat()
- if(!entries.length){$('status').textContent='No specialists installed. Ask your operator to configure a catalogue.';return}
- $('status').textContent='Choose one agent or a sequence of steps.'
+ if(!entries.length){$('status').textContent='No agents or workflows installed. Ask your operator to configure a catalogue.';return}
+ $('status').textContent=entries.some(e=>e.kind==='workflow'&&e.slug==='personal-brief')?'Personal Brief is ready. Use the example or replace it with context you choose.':'Choose a workflow or agent.'
  $('panel').hidden=false;update()
 }
 load().catch(()=>$('status').textContent='Could not load the installed catalogue.')
