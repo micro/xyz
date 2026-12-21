@@ -147,6 +147,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         "Return to this before a difficult task.",
       );
       await page.reload();
+      await page.waitForFunction(() => !document.querySelector("main")?.inert);
       await page.getByLabel("Search saved passages").fill("difficult");
       await page.getByRole("button", { name: "Al-Baqarah 2:45" }).click();
       assert.equal(
@@ -173,6 +174,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         window.failStore = false;
       });
       await page.reload();
+      await page.waitForFunction(() => !document.querySelector("main")?.inert);
       await page.getByRole("button", { name: "Al-Baqarah 2:45" }).click();
       assert.equal(
         await page.getByLabel("Your private note").inputValue(),
@@ -222,6 +224,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         window.slowStore = false;
       });
       await page.reload();
+      await page.waitForFunction(() => !document.querySelector("main")?.inert);
       await page
         .locator("#saved button")
         .filter({ hasText: "Al-Baqarah 2:45" })
