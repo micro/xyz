@@ -1012,16 +1012,19 @@
   },
   {
     "slug": "specialists",
-    "name": "Specialists",
-    "description": "Choose a specialist or a workflow installed on this server and review a result.",
+    "name": "Agents and workflows",
+    "description": "Run an installed workflow such as Personal Brief, or ask an agent, after reviewing exactly what will be sent.",
     "tags": "productivity,agents,workflows",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#184d41\"/><path d=\"M16 22h18m-18 10h28M16 42h12\" stroke=\"white\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"22\" r=\"5\" fill=\"#f5ca7a\"/></svg>",
     "path": "apps/specialists/index.html",
     "requires_mu": true,
-    "requirements": "Needs an installed specialist catalogue and a signed-in account to run.",
-    "package": "packages/specialists-0a274b596ce8c2b9.json",
-    "sha256": "0a274b596ce8c2b9d273d3440bfa4d3f2b0975046d6a5516c579353482019b68",
-    "version": "0a274b596ce8"
+    "requirements": "Needs an installed agent and workflow catalogue, a configured model and a signed-in account. Catalogue tasks cannot access private account data.",
+    "package": "packages/specialists-7c9bbcc338d7edac.json",
+    "sha256": "7c9bbcc338d7edac88fcb5415b34b9678dc091b5c187ef666edcce90cab1f985",
+    "version": "7c9bbcc338d7",
+    "prior_fingerprints": [
+      "9fe599b0073115efbb6e3fd78425b4607416647e2ae5916795226b73497f4aae"
+    ]
   },
   {
     "slug": "srt-to-vtt",
