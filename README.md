@@ -2,7 +2,7 @@
 
 Open apps for learning and everyday life. Run them yourself, change them, contribute
 improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
-[Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use the catalogue runner (currently named Specialists) to run installed definitions on your Mu server.
+[Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use the Agents and workflows catalogue runner to run installed definitions on your Mu server.
 
 
 ## Run locally
