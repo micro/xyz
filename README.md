@@ -2,7 +2,7 @@
 
 Open apps for learning and everyday life. Run them yourself, change them, contribute
 improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
-[Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use the Agents and workflows catalogue runner to run installed definitions on your Mu server.
+[Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use Micro's native Agents and Studio → Workflows for everyday work. The optional catalogue runner is archived; existing installations and integrations continue to work.
 
 
 ## Run locally
@@ -139,7 +139,7 @@ Mu can read the index at
 `https://raw.githubusercontent.com/micro/xyz/main/catalog.json` to discover apps
 without a runtime update. `python3 scripts/build.py` generates the index and a
 JSON installation package for every app directory containing `app.json`.
-Commit the index and packages together when publishing an app.
+Commit the index and packages together when publishing an app. A `retired: true` entry retains the package for existing installations but is omitted from new app discovery.
 
 Each entry includes `package` (relative to the index), `sha256` (the exact package
 bytes), a content-derived `version`, and any `requirements`. Package filenames

@@ -29,6 +29,13 @@ class CatalogTests(unittest.TestCase):
   self.assertNotIn('assistant',{slug for entries in json.loads((ROOT/'placements.json').read_text()).values() for slug in entries})
   self.assertIn('64b3d9d88e493042f954e46f16cd84eba6d2f701d76107c07b151e42e4428ff4',old['prior_fingerprints'])
   self.assertEqual((ROOT/'apps/assistant/index.html').read_text(),(ROOT/'apps/learning-companion/index.html').read_text())
+ def test_native_agents_launcher_is_archived(self):
+  catalog={entry['slug']:entry for entry in json.loads((ROOT/'catalog.json').read_text())}
+  self.assertTrue(catalog['specialists']['retired'])
+  self.assertTrue(json.loads((ROOT/'apps/specialists/app.json').read_text())['retired'])
+  self.assertNotIn('apps/specialists/index.html',(ROOT/'index.html').read_text())
+  self.assertTrue((ROOT/catalog['specialists']['package']).is_file())
+  self.assertNotIn('specialists',{slug for entries in json.loads((ROOT/'placements.json').read_text()).values() for slug in entries})
  def test_every_app_has_installable_package(self):
   catalog=json.loads((ROOT/'catalog.json').read_text())
   expected={json.loads(p.read_text())['slug'] for p in ROOT.glob('apps/*/app.json')}

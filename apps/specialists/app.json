@@ -5,5 +5,6 @@
   "tags":"productivity,agents,workflows",
   "icon":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#184d41\"/><path d=\"M16 22h18m-18 10h28M16 42h12\" stroke=\"white\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"22\" r=\"5\" fill=\"#f5ca7a\"/></svg>",
   "requires_mu":true,
+  "retired":true,
   "requirements":"Needs an installed agent and workflow catalogue, a configured model and a signed-in account. Catalogue tasks cannot access private account data."
 }
