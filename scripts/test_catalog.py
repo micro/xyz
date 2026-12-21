@@ -36,6 +36,14 @@ class CatalogTests(unittest.TestCase):
   self.assertNotIn('apps/specialists/index.html',(ROOT/'index.html').read_text())
   self.assertTrue((ROOT/catalog['specialists']['package']).is_file())
   self.assertNotIn('specialists',{slug for entries in json.loads((ROOT/'placements.json').read_text()).values() for slug in entries})
+ def test_duplicate_day_planner_is_archived(self):
+  catalog={entry['slug']:entry for entry in json.loads((ROOT/'catalog.json').read_text())}
+  self.assertTrue(catalog['day-planner']['retired'])
+  self.assertTrue(json.loads((ROOT/'apps/day-planner/app.json').read_text())['retired'])
+  self.assertNotIn('apps/day-planner/index.html',(ROOT/'index.html').read_text())
+  self.assertTrue((ROOT/catalog['day-planner']['package']).is_file())
+  self.assertNotIn('day-planner',{slug for entries in json.loads((ROOT/'placements.json').read_text()).values() for slug in entries})
+  self.assertFalse(catalog['focus-queue'].get('retired',False))
  def test_every_app_has_installable_package(self):
   catalog=json.loads((ROOT/'catalog.json').read_text())
   expected={json.loads(p.read_text())['slug'] for p in ROOT.glob('apps/*/app.json')}
