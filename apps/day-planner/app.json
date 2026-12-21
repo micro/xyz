@@ -1,0 +1,9 @@
+{
+  "slug": "day-planner",
+  "name": "Day Planner",
+  "description": "Plan your day with a personal checklist, upcoming events, tasks and a weather forecast.",
+  "tags": "productivity,calendar,tasks,weather",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#456955\"/><path d=\"M17 18H47V49H17ZM17 27H47M23 13V22M41 13V22M23 35L27 39L34 32M36 42H41\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "requires_mu": false,
+  "requirements": "Personal planning works independently; calendar and task reads require permission on Mu, and weather may require credits."
+}

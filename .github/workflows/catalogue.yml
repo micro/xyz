@@ -28,4 +28,5 @@ jobs:
           node scripts/test_focus_queue.cjs
           node scripts/test_meeting_notes.cjs
           node scripts/test_read_later.cjs
+          node scripts/test_flagships.cjs
           node scripts/test_specialists.cjs

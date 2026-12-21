@@ -1,0 +1,9 @@
+{
+  "slug": "travel-planner",
+  "name": "Travel Planner",
+  "description": "Save trips, itineraries and packing lists; check flights, journey times and destination weather.",
+  "tags": "travel,planning,flights,weather",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#56738a\"/><path d=\"M19 20H45V51H19ZM25 20V14H39V20M26 27V44M38 27V44\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "requires_mu": false,
+  "requirements": "Trip planning works independently. Flight status, journey estimates and forecasts use Mu services on request; provider configuration or credits may be required."
+}

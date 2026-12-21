@@ -1,9 +1,31 @@
 {
-  "home": ["shopping-list", "meal-planner", "learning-companion", "quiet-time"],
-  "kids-feature": ["pattern-play"],
-  "studio-board": ["showcase"],
+  "home": [
+    "shopping-list",
+    "meal-planner",
+    "learning-companion",
+    "quiet-time"
+  ],
+  "kids-feature": [
+    "pattern-play"
+  ],
+  "studio-board": [
+    "showcase"
+  ],
   "featured": [
-    "binary-stars", "colour-club", "kanban", "meal-planner", "pattern-play",
-    "pendulum-lab", "ping-pong", "quran-study", "saturn-rings", "whiteboard", "world-explorer"
+    "binary-stars",
+    "colour-club",
+    "day-planner",
+    "kanban",
+    "local-guide",
+    "meal-planner",
+    "pattern-play",
+    "pendulum-lab",
+    "ping-pong",
+    "quran-study",
+    "reading-view",
+    "saturn-rings",
+    "travel-planner",
+    "whiteboard",
+    "world-explorer"
   ]
 }

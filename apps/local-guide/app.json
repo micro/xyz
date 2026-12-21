@@ -1,0 +1,9 @@
+{
+  "slug": "local-guide",
+  "name": "Local Guide",
+  "description": "Explore nearby places, save a personal shortlist and check travel times or local weather.",
+  "tags": "travel,places,local,weather",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#9a694d\"/><path d=\"M32 52S18 35 18 27A14 14 0 0146 27C46 35 32 52 32 52ZM32 21A6 6 0 1032 33A6 6 0 0032 21Z\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "requires_mu": false,
+  "requirements": "Manual shortlists work independently. Places, routes and forecasts use Mu services on request and may require credits."
+}

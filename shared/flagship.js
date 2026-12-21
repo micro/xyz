@@ -1,0 +1,24 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const clean=(value,max=240)=>String(value??'').trim().slice(0,max);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+function dayKey(value=new Date()){return [value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-')}
+function humanDate(value){const d=new Date(value);return Number.isFinite(+d)?d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):''}
+function element(tag,text,cls){const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node}
+function action(label,fn){const b=element('button',label);b.type='button';b.onclick=fn;return b}
+function entry(parent,title,detail,actions=[],done=false){const row=element('div',null,'entry'+(done?' done':''));const body=element('div');body.append(element('strong',title));if(detail)body.append(element('p',detail));row.append(body,...actions);parent.append(row);return row}
+function empty(parent,message){parent.replaceChildren(element('p',message,'empty'))}
+function privateState(key,initial,valid,render){
+ const store=window.mu?.store;
+ let state=initial,blocked=false,queue=Promise.resolve();
+ async function load(){try{const raw=await(store?store.get(key):localStorage.getItem(key));if(raw!=null&&raw!==''){const parsed=JSON.parse(raw);if(!valid(parsed))throw Error('Invalid saved data');state=parsed}}catch{blocked=true;$('storage-status').textContent='Saved data could not be loaded. Changes are paused to protect it. Reload to retry.'}render(state);document.querySelector('main').inert=false}
+ function change(update,onSuccess){const op=queue.then(async()=>{if(blocked)return false;const next=update(state);if(!valid(next)){$('storage-status').textContent='That change is too large or invalid.';return false}try{const raw=JSON.stringify(next);if(raw.length>60000)throw Error('Storage limit');if(store)await store.set(key,raw);else localStorage.setItem(key,raw);state=next;$('storage-status').textContent='';render(state);onSuccess?.();return true}catch{$('storage-status').textContent='Could not save. Your previous data is unchanged.';return false}});queue=op.catch(()=>{});return op}
+ return {load,change,get:()=>state}
+}
+function serviceError(error){const msg=String(error?.message||error);if(/401|sign in|unauthori|authentication/i.test(msg))return 'Sign in to Micro to use this service.';if(/402|credit|balance|payment/i.test(msg))return 'This service needs credits. Check your Micro balance.';if(/403|declin|denied|permission/i.test(msg))return 'Access was not granted. You can try again when ready.';return msg}
+async function service(name,method,args){if(typeof window.mu?.service!=='function')throw Error('This lookup needs Micro. The saved planner works without it.');const result=await window.mu.service(name,method,args);if(!result||typeof result!=='object')throw Error('The service returned no readable result.');if(result.error)throw Error(typeof result.error==='string'?result.error:result.error.message||'Service unavailable.');return result}
+function lookup(button,status,work){return async e=>{e?.preventDefault();if(button.disabled)return;button.disabled=true;status.textContent='Loading…';try{await work();status.textContent=''}catch(err){status.textContent=serviceError(err)}finally{button.disabled=false}}}
+function outputText(result){return clean(result.text??result.Text,12000)}
+function weatherLine(result){const summary=clean(result.summary??result.Summary,12000);if(summary)return summary;const f=result.forecast??result.Forecast??result;const current=f.Current||f.current;const place=f.Location||f.location;const lines=[];if(typeof place==='string'&&place)lines.push(place);if(current){const t=current.TempC??current.tempC;lines.push([Number.isFinite(t)?t+'°C':'',current.Description||current.description].filter(Boolean).join(' · '))}const stamp=humanDate(f.GeneratedAt||f.generatedAt);if(stamp)lines.push('Updated '+stamp);return lines.filter(Boolean).join('\n')||outputText(result)||'No forecast was returned.'}
+function bindWeather(formId,placeId,buttonId,resultId,statusId){$(formId).onsubmit=lookup($(buttonId),$(statusId),async()=>{$(resultId).textContent='';const place=clean($(placeId).value,200);if(!place)throw Error('Enter a town or city.');$(resultId).textContent=weatherLine(await service('weather','Lookup',{place}))})}
+function bindRoute(formId,fromId,toId,modeId,buttonId,resultId,statusId){$(formId).onsubmit=lookup($(buttonId),$(statusId),async()=>{$(resultId).textContent='';const from=clean($(fromId).value),to=clean($(toId).value);if(!from||!to)throw Error('Enter a starting point and destination.');const result=await service('routes','ETA',{from,to,mode:$(modeId).value});$(resultId).textContent=outputText(result)||'No route estimate was returned.'})}
