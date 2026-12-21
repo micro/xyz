@@ -269,6 +269,22 @@
     ]
   },
   {
+    "slug": "day-planner",
+    "name": "Day Planner",
+    "description": "Plan your day with a personal checklist, upcoming events, tasks and a weather forecast.",
+    "tags": "productivity,calendar,tasks,weather",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#456955\"/><path d=\"M17 18H47V49H17ZM17 27H47M23 13V22M41 13V22M23 35L27 39L34 32M36 42H41\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/day-planner/index.html",
+    "requires_mu": false,
+    "requirements": "Personal planning works independently; calendar and task reads require permission on Mu, and weather may require credits.",
+    "placements": [
+      "featured"
+    ],
+    "package": "packages/day-planner-c04022908205afb8.json",
+    "sha256": "c04022908205afb80f1634d4f4f9f4e73d27d33f1b1064175e1136c4ef616abe",
+    "version": "c04022908205"
+  },
+  {
     "slug": "fact-cards",
     "name": "Fact Cards",
     "description": "4,000 source-linked questions about animals, Earth, space and world history. Search, shuffle and practise by subject.",
@@ -533,6 +549,22 @@
     "package": "packages/live-poll-9ec8f475e4780629.json",
     "sha256": "9ec8f475e4780629cdb91197bafa5e4a86f10e5f8eb2435e1acd172ab41e6322",
     "version": "9ec8f475e478"
+  },
+  {
+    "slug": "local-guide",
+    "name": "Local Guide",
+    "description": "Explore nearby places, save a personal shortlist and check travel times or local weather.",
+    "tags": "travel,places,local,weather",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#9a694d\"/><path d=\"M32 52S18 35 18 27A14 14 0 0146 27C46 35 32 52 32 52ZM32 21A6 6 0 1032 33A6 6 0 0032 21Z\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/local-guide/index.html",
+    "requires_mu": false,
+    "requirements": "Manual shortlists work independently. Places, routes and forecasts use Mu services on request and may require credits.",
+    "placements": [
+      "featured"
+    ],
+    "package": "packages/local-guide-ff987ec3dbc4e3d5.json",
+    "sha256": "ff987ec3dbc4e3d5587a651674201d3ab8923c9e757bee5a610effc9ba46f685",
+    "version": "ff987ec3dbc4"
   },
   {
     "slug": "markdown-preview",
@@ -849,18 +881,22 @@
   {
     "slug": "reading-view",
     "name": "Read Later",
-    "description": "Keep a private reading queue with the source, readable text and your own notes.",
+    "description": "Discover headlines and keep a private reading queue with source text and notes.",
     "tags": "productivity,reading,bookmarks,notes",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a23c36\"/><path d=\"M18 11H38L48 21V53H18ZM37 12V22H47M25 32H40M25 40H36\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/reading-view/index.html",
     "requires_mu": false,
-    "requirements": "Saved reading uses personal app storage on Mu or this browser when run independently. Fetching a source and optional summaries require Mu and an explicit action.",
-    "package": "packages/reading-view-ac32a2e661f62bde.json",
-    "sha256": "ac32a2e661f62bde8a6e350f0fc6c1c99bd204ad20b5f6fdfe8e6af0f86d5c78",
-    "version": "ac32a2e661f6",
+    "requirements": "Saved reading works in personal app storage on Mu or this browser. Loading headlines, fetching articles and optional summaries use Mu services only on request and may require credits.",
+    "placements": [
+      "featured"
+    ],
+    "package": "packages/reading-view-c4a1d5692c18f760.json",
+    "sha256": "c4a1d5692c18f7601bc27d3f117b1fe5ae7ab9fdc4056505f68ff745381908dc",
+    "version": "c4a1d5692c18",
     "prior_fingerprints": [
       "2bec62fe2917af0a7a6e1fdfa5bd5abc9b753fa111d5f11016d75dced3eeb888",
       "38ecbe28f1956d42fe2857b796f6fae164e8cb9abf168686ec293bbcff42bb52",
+      "54279d6d8a9956f1b53732fc0c2231c9e747ff456415d6f4f6b149d0636bb1f2",
       "5dc83969668a39ec001d571a1719eb4e6959cbdce64a282887ab696e2ef4f9a4",
       "71214e3f330e0979731fbfc7a68f6631b676b17d457af306fd25d4ac2f45d658",
       "8b197f0df23813139f6ef290bbc9e51f1724f6ccd7dcb97932d25d9236463dbc",
@@ -1119,6 +1155,22 @@
     "package": "packages/time-zone-buddy-fe91b5653c9bfc5c.json",
     "sha256": "fe91b5653c9bfc5c35a4c2cd4cb9dda83384992e42919c9178143d9e29d9799f",
     "version": "fe91b5653c9b"
+  },
+  {
+    "slug": "travel-planner",
+    "name": "Travel Planner",
+    "description": "Save trips, itineraries and packing lists; check flights, journey times and destination weather.",
+    "tags": "travel,planning,flights,weather",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#56738a\"/><path d=\"M19 20H45V51H19ZM25 20V14H39V20M26 27V44M38 27V44\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "path": "apps/travel-planner/index.html",
+    "requires_mu": false,
+    "requirements": "Trip planning works independently. Flight status, journey estimates and forecasts use Mu services on request; provider configuration or credits may be required.",
+    "placements": [
+      "featured"
+    ],
+    "package": "packages/travel-planner-4952ca75c8ebf28b.json",
+    "sha256": "4952ca75c8ebf28bc1525e2279d181d9fd3cd9c2d50d6206205e24beafcb58ed",
+    "version": "4952ca75c8eb"
   },
   {
     "slug": "trip-splitter",

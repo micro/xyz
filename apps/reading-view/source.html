@@ -10,9 +10,10 @@
 </head>
 <body>
 <main inert>
-<header><div class="eyebrow">Your private reading</div><h1>Read Later</h1><p>Save an article with its source, reopen it and keep your own note.</p></header>
+<header><div class="eyebrow">Your private reading</div><h1>Read Later</h1><p>Discover headlines, save articles and keep your own notes.</p></header>
 <div class="grid">
 <div>
+<section class="panel stack" aria-labelledby="news-heading"><h2 id="news-heading">Discover headlines</h2><div class="row"><label>Topic<select id="news-topic"><option value="">All topics</option><option value="tech">Technology</option><option value="business">Business</option><option value="science">Science</option><option value="world">World</option></select></label><button id="load-news" class="primary" type="button">Load headlines</button></div><p class="note">Uses Micro news on request; may require credits. Save a headline to read it later.</p><div id="headlines" class="items"></div><p id="news-status" class="status" role="status"></p></section>
 <section class="panel stack" aria-labelledby="add-heading">
 <h2 id="add-heading">Add something to read</h2>
 <form id="save-form" class="stack">
@@ -34,7 +35,7 @@
 <div class="eyebrow">Saved reading</div><h2 id="read-title" tabindex="-1"></h2>
 <p class="source"><a id="read-source" target="_blank" rel="noopener noreferrer"></a></p>
 <div class="row"><label>Text size<select id="font-size"><option value="17">Small</option><option value="19" selected>Medium</option><option value="22">Large</option></select></label><label>Line spacing<select id="line-height"><option value="1.5">Compact</option><option value="1.7" selected>Comfortable</option><option value="2">Wide</option></select></label></div>
-<div id="read-text" class="article"></div>
+<p id="preview-label" class="note" hidden>Saved headline preview, not the full article.</p><button id="fetch-full" type="button" hidden>Fetch full article</button><div id="read-text" class="article"></div>
 <label>Private note<textarea id="note" maxlength="4000" rows="4" placeholder="What do you want to remember?"></textarea></label>
 <div class="row"><button id="save-note" class="primary">Save note</button><button id="summarise" hidden>Summarise with reading tutor</button><button id="remove" class="danger">Remove</button></div>
 <p id="summary-help" class="note" hidden>Optional. Sends this saved text to the installed reading tutor and may use credits.</p>
