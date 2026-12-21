@@ -4,11 +4,12 @@ const store=window.mu?.store
 let items=[],active='',summaryReady=false,storageBlocked=false,writes=Promise.resolve(),mutations=Promise.resolve()
 const clean=s=>String(s||'').replace(/\r/g,'').trim()
 function safeURL(value){if(!value)return true;try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password}catch{return false}}
+function normalizeSavedURL(item){if(!item||typeof item.url!=='string'||!item.url)return item;try{const url=new URL(item.url);if(url.protocol==='https:'&&(url.username||url.password)){url.username='';url.password='';return {...item,url:url.href}}}catch{}return item}
 function validItem(x){return x&&typeof x.id==='string'&&typeof x.title==='string'&&x.title.length<=240&&typeof x.text==='string'&&x.text.length<=120000&&typeof x.url==='string'&&safeURL(x.url)&&typeof x.note==='string'&&x.note.length<=4000&&typeof x.created==='number'}
 const readValue=key=>store?store.get(key):localStorage.getItem(key)
 function writeValue(key,value){const attempt=writes.then(()=>store?store.set(key,value):localStorage.setItem(key,value));writes=attempt.catch(()=>{});return attempt}
 async function load(){
- try{const parsed=JSON.parse(await readValue(STORE_KEY)||'[]');if(!Array.isArray(parsed)||!parsed.every(validItem))throw Error();items=parsed.slice(0,MAX_ITEMS)}
+ try{const raw=JSON.parse(await readValue(STORE_KEY)||'[]');if(!Array.isArray(raw))throw Error();const parsed=raw.map(normalizeSavedURL);if(!parsed.every(validItem))throw Error();items=parsed.slice(0,MAX_ITEMS)}
  catch{items=[];storageBlocked=true;$('add-status').textContent='Saved reading could not be loaded. New changes are paused so existing data is not overwritten. Reload to try again.';$('save-form').querySelector('button[type=submit]').disabled=true}
  try{const p=JSON.parse(await readValue(PREF_KEY)||'{}');if(['17','19','22'].includes(p.size))$('font-size').value=p.size;if(['1.5','1.7','2'].includes(p.line))$('line-height').value=p.line}catch{}
  applyReadingPrefs()
@@ -42,13 +43,13 @@ function articleText(html){
  const text=blocks.length?blocks.join('\n\n'):clean(root?.textContent||'')
  return{title:title.slice(0,240),text:text.replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').slice(0,120000)}
 }
-$('save-form').onsubmit=async e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!/^https:\/\//i.test(url)){$('add-status').textContent='Use an https:// source link, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()},submitted={title:$('title').value,text:$('text').value,url:$('url').value},activeAtSubmit=active;await mutate(current=>[item,...current].slice(0,MAX_ITEMS),$('add-status'),()=>{renderList();if($('title').value===submitted.title&&$('text').value===submitted.text&&$('url').value===submitted.url)e.target.reset();$('add-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.';if(active===activeAtSubmit)open(item.id)})}
+$('save-form').onsubmit=async e=>{e.preventDefault();const title=clean($('title').value).slice(0,240),text=clean($('text').value).slice(0,120000),url=clean($('url').value);if(!title||!text)return;if(url&&!safeURL(url)){$('add-status').textContent='Use an https:// source link without credentials, or leave it empty.';return}const item={id:id(),title,url,text,note:'',summary:'',created:Date.now()},submitted={title:$('title').value,text:$('text').value,url:$('url').value},activeAtSubmit=active;await mutate(current=>[item,...current].slice(0,MAX_ITEMS),$('add-status'),()=>{renderList();if($('title').value===submitted.title&&$('text').value===submitted.text&&$('url').value===submitted.url)e.target.reset();$('add-status').textContent=store?'Saved privately to Micro.':'Saved privately on this device.';if(active===activeAtSubmit)open(item.id)})}
 $('search').oninput=renderList
 $('save-note').onclick=async()=>{const item=selected();if(!item)return;const note=clean($('note').value),itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.map(x=>x.id===itemId?{...x,note}:x):null,$('reader-status'),()=>{renderList();$('reader-status').textContent='Note saved.'})}
 $('remove').onclick=async()=>{const item=selected();if(!item||!confirm('Remove “'+item.title+'” from your reading list?'))return;const itemId=item.id;await mutate(current=>current.some(x=>x.id===itemId)?current.filter(x=>x.id!==itemId):null,$('reader-status'),()=>{active='';$('reader').hidden=true;renderList()})}
 $('font-size').onchange=$('line-height').onchange=applyReadingPrefs
 $('fetch').onclick=async()=>{
- const url=clean($('url').value);if(!/^https:\/\//i.test(url)){$('add-status').textContent='Enter an https:// source link first.';return}
+ const url=clean($('url').value);if(!url||!safeURL(url)){$('add-status').textContent='Enter an https:// source link without credentials.';return}
  if(typeof window.mu?.web?.fetch!=='function'){$('add-status').textContent='Open this app on Mu to fetch a source, or paste its text below.';return}
  $('fetch').disabled=true;$('add-status').textContent='Fetching article…'
  try{const r=await mu.web.fetch(url);if(clean($('url').value)!==url){$('add-status').textContent='The source link changed while fetching. Fetch the new link when ready.';return}if(!r||r.status<200||r.status>=300||typeof r.body!=='string')throw Error('The source did not return a readable page.');const found=articleText(r.body);if(found.text.length<80)throw Error('The page did not contain enough readable text. Paste the article instead.');if(!$('title').value.trim())$('title').value=(found.title||host(url)).slice(0,240);$('text').value=found.text;$('add-status').textContent='Article loaded. Review it, then save.'}
