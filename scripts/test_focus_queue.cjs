@@ -50,6 +50,7 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    assert.equal(await proposal.locator('label').filter({hasText:'Book appointment'}).getByRole('checkbox').evaluate(input=>input.checked),false)
    await page.getByRole('button',{name:'Add selected to queue'}).click()
    await page.getByText('3 selected items added to your private queue. Events and Tasks were not changed.').waitFor()
+   await page.getByText('Saved to Micro',{exact:true}).waitFor()
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('xyz:focus-queue')))
    assert.deepEqual(saved.tasks.map(task=>task.name),['Existing manual task','School run','Shared lunch','Send report'])
    assert.deepEqual(saved.tasks.slice(1).map(task=>task.source),[
