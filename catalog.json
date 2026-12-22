@@ -608,9 +608,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28636b\"/><path d=\"M14 16H50V50H14ZM21 32L29 40L44 24\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/meeting-notes/index.html",
     "requires_mu": false,
-    "package": "packages/meeting-notes-641c53fd4d970b4c.json",
-    "sha256": "641c53fd4d970b4c3a6ef1dbab07401789fdb1d3d5ef1184f78d650e6ce1a996",
-    "version": "641c53fd4d97",
+    "package": "packages/meeting-notes-a3baa8ec5ffb438d.json",
+    "sha256": "a3baa8ec5ffb438ddd5f35e74ed999bede08ed3a60d336dad7ba102e543ac259",
+    "version": "a3baa8ec5ffb",
     "prior_fingerprints": [
       "11ba26b7787ef875d862639356d28fbb66b7f324fd2510ff32cda14985f3bb5c",
       "9ce50940db1cdaa7799cdc385a7b14d665abab2d78569ffa2a195dea34484efd",
