@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shopping List</title>
-<style>[hidden]{display:none!important}select{font:inherit;width:100%;min-height:44px;margin:8px 0 16px}label{display:block;margin-top:16px}.actions{gap:8px;flex-wrap:wrap} :focus-visible{outline:3px solid #9b5c10;outline-offset:3px}
+<style>[hidden]{display:none!important}select{font:inherit;width:100%;min-height:44px;margin:8px 0 12px}label{display:block;margin-top:12px}.actions{gap:8px;flex-wrap:wrap} :focus-visible{outline:3px solid #9b5c10;outline-offset:3px}
   :root{--ink:#111;--muted:#6b6b6b;--line:#e4e4e4;--ok:#1a7f37;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);min-height:100vh;}
@@ -30,6 +30,10 @@
   .actions{display:flex;justify-content:flex-end;margin-top:20px;}
   .actions button{padding:8px 10px;font-size:13px;border-color:#ccc;color:var(--muted);}
   .empty{color:var(--muted);font-size:14px;text-align:center;padding:40px 0;}
+  .manage{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;}
+  .manage h2{font-size:16px;font-weight:600;}
+  .manage .actions{justify-content:flex-start;margin:0 0 12px;}
+  @media(max-width:380px){.wrap{padding:20px 16px 56px}header{margin-bottom:12px}.empty{padding:24px 0}}
 </style>
 </head>
 <body>
@@ -39,17 +43,24 @@
     <span class="count" id="count">0 items</span>
   </header>
 
-  <label for="lists">Your lists</label><select id="lists"></select><div class="actions"><button id="rename-list" type="button">Rename</button><button id="delete-list" type="button">Delete list</button></div><label for="template">Start with a template</label><select id="template"><option value="empty">Empty list</option><option value="school">School bag</option><option value="trip">Overnight trip</option><option value="shopping">Shopping</option></select><button id="new-list" type="button">Create new list</button><p id="save-status" role="status"></p><form id="add-form">
+  <label for="lists">Your lists</label><select id="lists"></select><p id="save-status" role="status"></p><form id="add-form">
     <input type="text" id="new-item" placeholder="Add an item…" autocomplete="off" autofocus>
     <button type="submit">Add</button>
   </form>
   <div class="hint" id="hint"></div>
 
   <ul id="list"></ul>
+  <p class="empty" id="empty">Add an item to start this list.</p>
 
   <div class="actions" id="clear-wrap" hidden>
     <button id="clear">Clear completed</button>
   </div>
+
+  <section class="manage" aria-labelledby="manage-title">
+    <h2 id="manage-title">Manage lists</h2>
+    <div class="actions"><button id="rename-list" type="button">Rename</button><button id="delete-list" type="button">Delete list</button></div>
+    <label for="template">Start with a template</label><select id="template"><option value="empty">Empty list</option><option value="school">School bag</option><option value="trip">Overnight trip</option><option value="shopping">Shopping</option></select><button id="new-list" type="button">Create new list</button>
+  </section>
 </div>
 
 <script>// Mu seeds localStorage with this viewer's app data before the app starts.
@@ -77,6 +88,7 @@ function xyzSave(key,value){try{const raw=JSON.stringify(value);if(encodeURIComp
   const input = document.getElementById('new-item');
   const clearWrap = document.getElementById('clear-wrap');
   const clearBtn = document.getElementById('clear');
+  const emptyEl = document.getElementById('empty');
 
   function save(){current.items=items;data.selected=current.id;xyzSave('lists',data)}
 
@@ -110,6 +122,7 @@ function xyzSave(key,value){try{const raw=JSON.stringify(value);if(encodeURIComp
 
     const done=items.filter(i=>i.done).length;
     countEl.textContent = items.length ? `${items.length} item${items.length===1?'':'s'} · ${done} done` : '0 items';
+    emptyEl.hidden=items.length>0;
     clearWrap.hidden = done===0;
   }
 
