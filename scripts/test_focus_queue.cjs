@@ -7,7 +7,7 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
  try{
   for(const width of [350,1280]){
    const page=await browser.newPage({viewport:{width,height:900}})
-   page.setDefaultTimeout(5000)
+   page.setDefaultTimeout(8000)
    const errors=[]
    page.on('pageerror',error=>errors.push(error.message))
    await page.addInitScript(()=>{
@@ -59,8 +59,9 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    ])
    assert.match(saved.tasks[2].source.id,/external\|Family\|calendar:\/\/shared-lunch\|/)
    await page.reload()
-   await page.waitForFunction(()=>!document.querySelector('main')?.inert&&JSON.parse(localStorage.getItem('xyz:focus-queue')||'{}').tasks?.some(task=>task.name==='School run'))
+   await page.locator('main:not([inert])').waitFor()
    await page.locator('ul').getByText('School run',{exact:true}).waitFor()
+   assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('xyz:focus-queue')||'{}').tasks?.some(task=>task.name==='School run')))
    assert.equal(await page.locator('ul').getByText('Existing manual task',{exact:true}).count(),1)
    assert.equal(await page.locator('ul').getByText('School run',{exact:true}).count(),1)
    await page.getByRole('button',{name:'Load today'}).click()

@@ -979,10 +979,11 @@
     "placements": [
       "home"
     ],
-    "package": "packages/shopping-list-a81d011cfa87d395.json",
-    "sha256": "a81d011cfa87d395362a68d1486cd48a1f57bcc6d85eb0bfe4559f8990494be7",
-    "version": "a81d011cfa87",
+    "package": "packages/shopping-list-2686c9677f5ba702.json",
+    "sha256": "2686c9677f5ba702b1876083a3767da4b1da2289c19bfde195838896c8c8cbcb",
+    "version": "2686c9677f5b",
     "prior_fingerprints": [
+      "1b2e951265760c2bc2fc430b9175067dc1fcc6dd9e454598b2c14237ecd5ea1f",
       "a6b5e329e9bf0bbe2dd2eee339e6eb9760b3991fa7ee18f9855056389da2b70d"
     ]
   },
