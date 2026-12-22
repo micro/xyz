@@ -608,11 +608,12 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#28636b\"/><path d=\"M14 16H50V50H14ZM21 32L29 40L44 24\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"58\" r=\"2\" fill=\"#ffd696\"/></svg>",
     "path": "apps/meeting-notes/index.html",
     "requires_mu": false,
-    "package": "packages/meeting-notes-92b322ae071fb54b.json",
-    "sha256": "92b322ae071fb54b63ec27d22207e85d84ac65734fb66d262b5bdd503585823b",
-    "version": "92b322ae071f",
+    "package": "packages/meeting-notes-f3c194c0ab428159.json",
+    "sha256": "f3c194c0ab428159155367b9e554e1ee5fa1248a61e499167534711beb217d81",
+    "version": "f3c194c0ab42",
     "prior_fingerprints": [
       "11ba26b7787ef875d862639356d28fbb66b7f324fd2510ff32cda14985f3bb5c",
+      "9ce50940db1cdaa7799cdc385a7b14d665abab2d78569ffa2a195dea34484efd",
       "ed0a9a023d3fa2c4315dd4e7fe6dc09562d9e6a177a5f0998143b554cc8d0453"
     ]
   },
