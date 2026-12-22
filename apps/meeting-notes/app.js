@@ -52,11 +52,18 @@ btn('Save meeting notes',async()=>{
 const clearButton=btn('Clear meeting',async()=>{
  if(!hasNotes()&&!meetingFields[0].value.trim()&&!draft.value.trim())return
  if(!confirm('Clear this meeting and its saved draft?'))return
+ const previous=currentState(), previousOutput=out.textContent
  meetingFields.forEach(x=>{x.value=''})
  clearDraft()
  out.textContent=''
  msg.textContent=''
  if(await persist())storageStatus.textContent='Meeting cleared.'
+ else{
+  meetingFields.forEach((x,i)=>{x.value=previous.fields[i]})
+  draft.value=previous.draft
+  draftBox.hidden=!previous.draft
+  out.textContent=previousOutput
+ }
 })
 clearButton.type='button'
 save.hidden=true
