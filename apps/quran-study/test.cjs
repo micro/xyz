@@ -209,6 +209,7 @@ const url = "file://" + path.join(__dirname, "index.html");
       await page
         .getByRole("button", { name: "Save passage" })
         .evaluate((button) => button.click());
+      await page.getByText("Saved privately to Micro.").waitFor();
       await page.waitForFunction(() => {
         const items = JSON.parse(
           localStorage.getItem("xyz:quran-study:v1") || "[]",
