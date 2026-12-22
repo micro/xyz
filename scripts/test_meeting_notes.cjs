@@ -21,9 +21,9 @@ const url='file://'+path.join(__dirname,'../apps/meeting-notes/index.html')
    assert.equal(download.suggestedFilename(),'meeting-notes.txt')
    assert.match(require('node:fs').readFileSync(await download.path(),'utf8'),/Ada agreed/)
    await p.addInitScript(()=>{
-    window.calls=[];window.saved=[];window.fail=false;window.delay=false;window.failStore=false
+    window.calls=[];window.saved=[];window.fail=false;window.delay=false;window.failStore=false;window.slowStore=false
     window.mu={
-     store:{get:async key=>localStorage.getItem(key),set:async(key,value)=>{if(failStore)throw Error('store unavailable');localStorage.setItem(key,value)}},
+     store:{get:async key=>localStorage.getItem(key),set:async(key,value)=>{if(slowStore)await new Promise(r=>window.finishStore=r);if(failStore)throw Error('store unavailable');localStorage.setItem(key,value)}},
      agent:()=>{throw Error('Unexpected extra model request')},
      workflows:{available:async slug=>slug==='meeting-follow-up',run:async(slug,input)=>{
       calls.push({slug,input})
@@ -98,10 +98,14 @@ const url='file://'+path.join(__dirname,'../apps/meeting-notes/index.html')
    await p.waitForFunction(()=>JSON.parse(localStorage.getItem('xyz:meeting-notes:v1')).draft==='Reviewed retryable draft')
    // A rejected clear restores the page so it remains retryable after recovery.
    const savedBeforeClear=await p.evaluate(()=>localStorage.getItem('xyz:meeting-notes:v1'))
-   await p.evaluate(()=>{failStore=true})
+   await p.evaluate(()=>{failStore=true;slowStore=true})
    p.once('dialog',dialog=>dialog.accept())
    await p.getByRole('button',{name:'Clear meeting'}).click()
+   await p.waitForFunction(()=>typeof finishStore==='function')
+   assert.equal(await p.locator('main').evaluate(node=>node.inert),true)
+   await p.evaluate(()=>{slowStore=false;finishStore()})
    await p.getByText(/Could not save\. Your previous saved notes are unchanged/).waitFor()
+   assert.equal(await p.locator('main').evaluate(node=>node.inert),false)
    assert.equal(await p.getByLabel('Decisions',{exact:true}).inputValue(),'Decision agreed')
    assert.equal(await p.getByLabel('Notes',{exact:true}).inputValue(),'Updated notes')
    assert.equal(await draft.inputValue(),'Reviewed retryable draft')
