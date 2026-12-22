@@ -8,29 +8,39 @@ const url = "file://" + path.join(__dirname, "index.html");
   });
   try {
     for (const width of [350, 1280]) {
+      let stored = null,
+        failStoredRead = false;
       const page = await browser.newPage({ viewport: { width, height: 850 } }),
         errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
+      await page.exposeFunction("testStoreGet", () => stored);
+      await page.exposeFunction("testStoreSet", (value) => {
+        stored = value;
+      });
+      await page.exposeFunction("testStoreShouldFailGet", () => failStoredRead);
+      await page.exposeFunction("testStoreSetFailGet", (value) => {
+        failStoredRead = Boolean(value);
+      });
       await page.addInitScript(() => {
         window.calls = [];
         window.failSearch = false;
         window.failRead = false;
         window.failStore = false;
-        window.failGet = localStorage.getItem("xyz-test:fail-get") === "1";
+        window.failGet = false;
         window.slowStore = false;
         window.delayRead = false;
         window.mu = {
           store: {
             get: async (key) => {
-              if (failGet || localStorage.getItem("xyz-test:fail-get") === "1")
+              if (failGet || (await window.testStoreShouldFailGet()))
                 throw Error("storage unavailable");
-              return localStorage.getItem(key);
+              return window.testStoreGet(key);
             },
             set: async (key, value) => {
               if (slowStore)
                 await new Promise((resolve) => setTimeout(resolve, 40));
               if (failStore) throw Error("storage unavailable");
-              localStorage.setItem(key, value);
+              await window.testStoreSet(value);
             },
           },
           service: async (name, method, args) => {
@@ -210,9 +220,9 @@ const url = "file://" + path.join(__dirname, "index.html");
         .getByRole("button", { name: "Save passage" })
         .evaluate((button) => button.click());
       await page.getByText("Saved privately to Micro.").waitFor();
-      await page.waitForFunction(() => {
+      await page.waitForFunction(async () => {
         const items = JSON.parse(
-          localStorage.getItem("xyz:quran-study:v1") || "[]",
+          (await window.testStoreGet()) || "[]",
         );
         return (
           items.some(
@@ -222,7 +232,7 @@ const url = "file://" + path.join(__dirname, "index.html");
           ) && items.some((item) => item.path === "/quran/2/153")
         );
       });
-      await page.evaluate(() => {
+      await page.evaluate(async () => {
         window.slowStore = false;
       });
       await page.reload();
@@ -314,7 +324,7 @@ const url = "file://" + path.join(__dirname, "index.html");
         await page.getByRole("button", { name: "Al-Baqarah 2:45" }).count(),
         1,
       );
-      await page.evaluate(() => {
+      await page.evaluate(async () => {
         const items = Array.from({ length: 100 }, (_, i) => ({
           path: `/quran/1/${i + 1}`,
           title: `Saved ${i + 1}`,
@@ -325,7 +335,7 @@ const url = "file://" + path.join(__dirname, "index.html");
           note: `Note ${i + 1}`,
           savedAt: i + 1,
         }));
-        localStorage.setItem("xyz:quran-study:v1", JSON.stringify(items));
+        await window.testStoreSet(JSON.stringify(items));
       });
       await page.reload();
       await page.waitForFunction(
@@ -351,13 +361,13 @@ const url = "file://" + path.join(__dirname, "index.html");
         )
         .waitFor();
       assert.deepEqual(
-        await page.evaluate(() => {
-          const items = JSON.parse(localStorage.getItem("xyz:quran-study:v1"));
+        await page.evaluate(async () => {
+          const items = JSON.parse(await window.testStoreGet());
           return [items.length, items[0].note, items.at(-1).note];
         }),
         [100, "Note 1", "Note 100"],
       );
-      await page.evaluate(() => localStorage.setItem("xyz-test:fail-get", "1"));
+      await page.evaluate(() => window.testStoreSetFailGet(true));
       await page.reload();
       await page
         .getByText(
