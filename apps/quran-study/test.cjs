@@ -225,6 +225,7 @@ const url = "file://" + path.join(__dirname, "index.html");
       });
       await page.reload();
       await page.waitForFunction(() => !document.querySelector("main")?.inert);
+      await page.getByLabel("Search saved passages").fill("");
       await page
         .locator("#saved button")
         .filter({ hasText: "Al-Baqarah 2:45" })
