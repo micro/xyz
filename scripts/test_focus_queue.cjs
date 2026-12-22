@@ -6,17 +6,20 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
  try{
   for(const width of [350,1280]){
+   let stored=JSON.stringify({minutes:[25,5,15],mode:0,end:0,left:1500,sessions:0,tasks:[{name:'Existing manual task',done:false}]}),writes=0
    const page=await browser.newPage({viewport:{width,height:900}})
    page.setDefaultTimeout(8000)
    const errors=[]
    page.on('pageerror',error=>errors.push(error.message))
+   await page.exposeFunction('getTestStore',()=>stored)
+   await page.exposeFunction('setTestStore',value=>{stored=value;writes++})
+   await page.exposeFunction('getTestStoreWrites',()=>writes)
    await page.addInitScript(()=>{
     const now=new Date(),at=hour=>new Date(now.getFullYear(),now.getMonth(),now.getDate(),hour).toISOString()
     const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,9).toISOString()
-    if(!localStorage.getItem('xyz:focus-queue'))localStorage.setItem('xyz:focus-queue',JSON.stringify({minutes:[25,5,15],mode:0,end:0,left:1500,sessions:0,tasks:[{name:'Existing manual task',done:false}]}))
     window.calls=[];window.mode='ok'
     window.mu={
-     store:{get:async key=>localStorage.getItem(key),set:async(key,value)=>localStorage.setItem(key,value)},
+     store:{get:async()=>window.getTestStore(),set:async(_key,value)=>window.setTestStore(value)},
      service:async(name,method,args)=>{
       calls.push({name,method,args})
       if(mode==='denied')throw Error('Permission denied')
@@ -47,11 +50,13 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    for(const label of ['Tomorrow meeting','Already done'])assert.equal(await proposal.getByText(label,{exact:true}).count(),0)
    await proposal.locator('label').filter({hasText:'Book appointment'}).getByRole('checkbox').uncheck()
    await page.getByRole('button',{name:'Reset'}).click()
+   await page.waitForFunction(async()=>await window.getTestStoreWrites()>=1)
    assert.equal(await proposal.locator('label').filter({hasText:'Book appointment'}).getByRole('checkbox').evaluate(input=>input.checked),false)
+   const writesBeforeAdoption=writes
    await page.getByRole('button',{name:'Add selected to queue'}).click()
    await page.getByText('3 selected items added to your private queue. Events and Tasks were not changed.').waitFor()
-   await page.getByText('Saved to Micro',{exact:true}).waitFor()
-   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('xyz:focus-queue')))
+   await page.waitForFunction(async expected=>await window.getTestStoreWrites()>expected,writesBeforeAdoption)
+   const saved=JSON.parse(stored)
    assert.deepEqual(saved.tasks.map(task=>task.name),['Existing manual task','School run','Shared lunch','Send report'])
    assert.deepEqual(saved.tasks.slice(1).map(task=>task.source),[
     {kind:'event',id:'event-today'},
@@ -62,17 +67,17 @@ const url='file://'+path.join(__dirname,'../apps/focus-queue/index.html')
    await page.reload()
    await page.locator('main:not([inert])').waitFor()
    await page.locator('ul').getByText('School run',{exact:true}).waitFor()
-   assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('xyz:focus-queue')||'{}').tasks?.some(task=>task.name==='School run')))
+   assert(JSON.parse(stored).tasks?.some(task=>task.name==='School run'))
    assert.equal(await page.locator('ul').getByText('Existing manual task',{exact:true}).count(),1)
    assert.equal(await page.locator('ul').getByText('School run',{exact:true}).count(),1)
    await page.getByRole('button',{name:'Load today'}).click()
    await page.getByText('Already in queue',{exact:true}).first().waitFor()
    assert.equal(await proposal.locator('input:disabled').count(),3)
-   const before=await page.evaluate(()=>localStorage.getItem('xyz:focus-queue'))
+   const before=stored
    await page.evaluate(()=>{mode='denied'})
    await page.getByRole('button',{name:'Load today'}).click()
    await page.getByText('Read-only Events and Tasks access was not approved. Your existing queue is unchanged.').waitFor()
-   assert.equal(await page.evaluate(()=>localStorage.getItem('xyz:focus-queue')),before)
+   assert.equal(stored,before)
    await page.evaluate(()=>{mode='empty'})
    await page.getByRole('button',{name:'Load today'}).click()
    await page.getByText('Nothing scheduled or open was found for today. Events and Tasks were not changed.').waitFor()
