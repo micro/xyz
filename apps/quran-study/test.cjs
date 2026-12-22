@@ -175,6 +175,7 @@ const url = "file://" + path.join(__dirname, "index.html");
       });
       await page.reload();
       await page.waitForFunction(() => !document.querySelector("main")?.inert);
+      await page.getByLabel("Search saved passages").fill("");
       await page.getByRole("button", { name: "Al-Baqarah 2:45" }).click();
       assert.equal(
         await page.getByLabel("Your private note").inputValue(),
