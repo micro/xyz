@@ -70,6 +70,10 @@ function persist(){
  const state=currentState()
  const attempt=writeQueue.then(async()=>{
   try{
+   if(!validState(state)){
+    storageStatus.textContent='Could not save. Keep each field under 20,000 characters and the draft under 30,000; your previous saved notes are unchanged.'
+    return false
+   }
    const raw=JSON.stringify(state)
    if(raw.length>60000)throw Error('Storage limit')
    storageStatus.textContent='Saving…'
