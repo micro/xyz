@@ -972,7 +972,7 @@
   {
     "slug": "shopping-list",
     "name": "Shopping List",
-    "description": "Personal named checklists with shopping, school bag and overnight-trip templates.",
+    "description": "Personal named checklists with quick multi-item entry and shopping, school-bag and overnight-trip templates.",
     "tags": "shopping,list,everyday",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#4e7564\"/><path d=\"M19 21h26v30H19zM25 22v-5a7 7 0 0114 0v5\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/></svg>",
     "path": "apps/shopping-list/index.html",
@@ -980,11 +980,13 @@
     "placements": [
       "home"
     ],
-    "package": "packages/shopping-list-2686c9677f5ba702.json",
-    "sha256": "2686c9677f5ba702b1876083a3767da4b1da2289c19bfde195838896c8c8cbcb",
-    "version": "2686c9677f5b",
+    "package": "packages/shopping-list-e6bbb06e2902e11d.json",
+    "sha256": "e6bbb06e2902e11d64fd81c32f8e870f67745c38dd657f44a7272dbcf19c425c",
+    "version": "e6bbb06e2902",
     "prior_fingerprints": [
       "1b2e951265760c2bc2fc430b9175067dc1fcc6dd9e454598b2c14237ecd5ea1f",
+      "62c7bfc6860bca51d516ce67093988b95049015111326ba83da581422dc6995d",
+      "63cf75e1718a508a2e367472d4059fe99b8065f34d5229c7ef341f86541503a2",
       "a6b5e329e9bf0bbe2dd2eee339e6eb9760b3991fa7ee18f9855056389da2b70d"
     ]
   },
