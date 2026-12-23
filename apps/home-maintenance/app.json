@@ -1,0 +1,8 @@
+{
+  "slug": "home-maintenance",
+  "name": "Home Maintenance",
+  "description": "Track recurring household jobs, see what is due, and advance the next date when work is completed.",
+  "tags": "home,maintenance,household,planning,recurring",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#315d54\"/><path d=\"M13 31 32 14l19 17v20H13zM24 51V36h16v15M20 27h24\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "requires_mu": false
+}
