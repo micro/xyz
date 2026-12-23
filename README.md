@@ -26,7 +26,7 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 | Kanban | Personal boards with draggable cards, priorities, due dates and checklists | No |
 | Whiteboard | Sketch, arrange sticky notes and export a PNG | No |
 | Focus Queue | Time focus sessions and breaks alongside a task queue | No |
-| Shopping List | Multiple personal lists, school/trip templates, check and clear | No |
+| Shopping List | Multiple personal lists, quick multi-item entry, school/trip templates, check and clear | No |
 | Notebook | Write and organise personal notes | No; uses Mu storage when available |
 | Read Later | Keep source-linked reading, private notes and optional summaries | Only to fetch a source or request a summary |
 | Video Playlists | Save video lists, search, watch and listen | Search/playback require Mu |
