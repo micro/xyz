@@ -362,9 +362,9 @@
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#315d54\"/><path d=\"M13 31 32 14l19 17v20H13zM24 51V36h16v15M20 27h24\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
     "path": "apps/home-maintenance/index.html",
     "requires_mu": false,
-    "package": "packages/home-maintenance-955edec8c186637f.json",
-    "sha256": "955edec8c186637f0b9fc343af6df8b7a8e58e1094371458b223b1d7fb4c4181",
-    "version": "955edec8c186"
+    "package": "packages/home-maintenance-78e867037f9cb3ba.json",
+    "sha256": "78e867037f9cb3ba88e3df60aec6faaf2e758c8259888bdebeba99a4674e5092",
+    "version": "78e867037f9c"
   },
   {
     "slug": "image-converter",

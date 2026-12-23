@@ -120,7 +120,7 @@ function render(){
     actions.append(complete,edit,remove);card.append(head,detail);if(task.lastDone)card.append(history);card.append(actions);$('tasks').append(card)
   }
 }
-function completeTask(id){const task=tasks.find(t=>t.id===id);if(!task)return;const completed=todayISO();task.lastDone=completed;task.due=advance(completed,task.every,task.unit);persist();render();$('list-status').textContent=task.title+' completed. Next due '+readable(task.due)+'.'}
+function completeTask(id){const task=tasks.find(t=>t.id===id);if(!task)return;const completed=todayISO();task.lastDone=completed;task.due=advance(completed,task.every,task.unit);if(editing===id)resetEditor();persist();render();$('list-status').textContent=task.title+' completed. Next due '+readable(task.due)+'.'}
 function editTask(id){const task=tasks.find(t=>t.id===id);if(!task)return;editing=id;$('title').value=task.title;$('area').value=task.area;$('due').value=task.due;$('interval').value=task.every;$('unit').value=task.unit;$('editor-title').textContent='Edit task';$('save-task').textContent='Save changes';$('cancel-edit').hidden=false;$('editor').scrollIntoView();$('title').focus()}
 function resetEditor(){editing='';$('editor').reset();$('interval').value=1;$('unit').value='months';$('due').value=addDays(todayISO(),7);$('editor-title').textContent='Add a task';$('save-task').textContent='Add task';$('cancel-edit').hidden=true;$('form-error').textContent=''}
 function deleteTask(id){const task=tasks.find(t=>t.id===id);if(!task||!confirm('Delete '+task.title+'?'))return;tasks=tasks.filter(t=>t.id!==id);if(editing===id)resetEditor();persist();render();$('list-status').textContent=task.title+' deleted.'}

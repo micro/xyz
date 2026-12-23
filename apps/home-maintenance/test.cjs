@@ -37,9 +37,15 @@ assert(pkg.html.endsWith(fs.readFileSync(path.join(__dirname,'index.html'),'utf8
 
       const first=page.locator('.task').first()
       const before=await first.innerText()
-      await first.locator('.complete').click()
+      const firstId=await first.getAttribute('data-id')
+      await first.getByText('Edit',{exact:true}).click()
+      assert.equal(await page.innerText('#editor-title'),'Edit task')
+      await page.locator(`[data-id="${firstId}"] .complete`).click()
       assert.match(await page.innerText('#list-status'),/completed\. Next due/)
       assert.notEqual(await page.locator('.task').first().innerText(),before)
+      assert.equal(await page.innerText('#editor-title'),'Add a task')
+      assert.equal(await page.innerText('#save-task'),'Add task')
+      assert(await page.locator('#cancel-edit').isHidden())
 
       await page.fill('#title','Inspect loft hatch')
       await page.fill('#area','Loft')
