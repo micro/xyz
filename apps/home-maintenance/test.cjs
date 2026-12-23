@@ -26,6 +26,8 @@ assert(pkg.html.endsWith(fs.readFileSync(path.join(__dirname,'index.html'),'utf8
       await page.reload()
       await fits()
       assert((await page.locator('#add-starter').boundingBox()).y<height)
+      assert.match(await page.innerText('#storage-copy'),/Tasks stay in this browser on this device/)
+      assert(await page.locator('#sign-in').isHidden())
 
       // The 10-task starter is created in two actions: select, then add.
       await page.selectOption('#starter','flat')
@@ -65,5 +67,26 @@ assert(pkg.html.endsWith(fs.readFileSync(path.join(__dirname,'index.html'),'utf8
       assert.deepEqual(errors,[])
       await page.close()
     }
+
+    // Hosted signed-out apps get Mu's deliberately temporary guest store.
+    // Say that before entry and never imply the starter survives a reload.
+    const guest=await browser.newPage({viewport:{width:320,height:360}})
+    const guestErrors=[]
+    guest.on('pageerror',e=>guestErrors.push(e.message))
+    await guest.addInitScript(()=>{
+      const values=new Map()
+      window.mu={store:{temporary:true,get:async k=>values.get(String(k)),set:async(k,v)=>values.set(String(k),v),del:async k=>values.delete(String(k)),keys:async()=>Array.from(values.keys())}}
+    })
+    await guest.goto(pathToFileURL(path.join(__dirname,'index.html')).href)
+    assert.match(await guest.innerText('#storage-copy'),/temporary guest list/)
+    assert(await guest.locator('#sign-in').isVisible())
+    await guest.selectOption('#starter','flat')
+    await guest.click('#add-starter')
+    assert.equal(await guest.locator('.task').count(),10)
+    await guest.reload()
+    assert.equal(await guest.locator('.task').count(),0)
+    assert.match(await guest.innerText('#storage-copy'),/cleared when you reload or leave/)
+    assert.deepEqual(guestErrors,[])
+    await guest.close()
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

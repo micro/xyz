@@ -24,7 +24,7 @@
 @media(max-width:430px){.summary{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.task-head{display:block}.badge{display:inline-block;margin-top:4px}}
 @media print{body{background:white}.starter,.toolbar,#editor,.task .actions,.intro,.note{display:none!important}.task{break-inside:avoid}.summary{grid-template-columns:repeat(3,1fr)}}
 </style>
-<p class="intro">Keep periodic household work out of a crowded calendar. Your tasks stay on this device, or in your personal app storage when signed in to Mu.</p>
+<p class="intro" id="storage-note"><span id="storage-copy">Keep periodic household work out of a crowded calendar. Tasks stay in this browser on this device.</span> <a id="sign-in" href="/login" target="_blank" rel="noopener" hidden>Sign in to Micro to keep them.</a></p>
 <p id="save-status" role="status"></p>
 
 <section class="starter" aria-labelledby="starter-title">
@@ -57,6 +57,8 @@
 
 <script>
 const $=id=>document.getElementById(id),DAY=86400000,KEY='home-maintenance';
+if(window.mu?.store?.temporary){$('storage-copy').textContent='This is a temporary guest list. It will be cleared when you reload or leave.';$('sign-in').hidden=false}
+else if(window.mu?.store){$('storage-copy').textContent='Keep periodic household work out of a crowded calendar. Tasks save to your private Home Maintenance app storage.'}
 const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+'T00:00:00Z'));
 const validTask=t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&typeof t.area==='string'&&validDate(t.due)&&Number.isInteger(t.every)&&t.every>0&&t.every<=100&&['weeks','months','years'].includes(t.unit)&&(t.lastDone===undefined||validDate(t.lastDone));
 let tasks=xyzRead(KEY,[],value=>Array.isArray(value)&&value.every(validTask)),editing='';
