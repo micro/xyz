@@ -980,13 +980,14 @@
     "placements": [
       "home"
     ],
-    "package": "packages/shopping-list-e6bbb06e2902e11d.json",
-    "sha256": "e6bbb06e2902e11d64fd81c32f8e870f67745c38dd657f44a7272dbcf19c425c",
-    "version": "e6bbb06e2902",
+    "package": "packages/shopping-list-10efcb7b07243cc3.json",
+    "sha256": "10efcb7b07243cc3501b2694e9f7ac413a2c416480294b28e0c2c0a28266199f",
+    "version": "10efcb7b0724",
     "prior_fingerprints": [
       "1b2e951265760c2bc2fc430b9175067dc1fcc6dd9e454598b2c14237ecd5ea1f",
       "62c7bfc6860bca51d516ce67093988b95049015111326ba83da581422dc6995d",
-      "a6b5e329e9bf0bbe2dd2eee339e6eb9760b3991fa7ee18f9855056389da2b70d"
+      "a6b5e329e9bf0bbe2dd2eee339e6eb9760b3991fa7ee18f9855056389da2b70d",
+      "dab6a26323886e31b098f6f5f568bcd034c142501de48b43b802a173e0fc47d8"
     ]
   },
   {
