@@ -37,6 +37,17 @@ def definitions(kind):
 
 
 def check():
+    from studio_brief import snapshot
+    brief = json.loads(snapshot("Planning", ["shared-list"]))
+    assert brief["pending_public_work"] == ["shared-list"]
+    slugs = set(sum(brief["categories"].values(), [])) | set(brief["other_catalogue_entries"])
+    assert slugs == {app["slug"] for app in json.loads((ROOT / "catalog.json").read_text())}
+    try:
+        snapshot("界" * 5000, [])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Mu input limit must count bytes")
     agents, workflows = definitions('agent'), definitions('workflow')
     assert len(agents) >= 100 and len(workflows) >= 10
     assert set(CHECKS) == set(PILOT) <= agents.keys()
