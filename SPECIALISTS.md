@@ -156,3 +156,13 @@ Digest, and it is not a paid public job in the pilot configuration.
 - [Video Planner](agents/video-planner/AGENT.md) — Convert the idea into a shot list with duration, camera direction, sound and continuity requirements.
 - [Weekly Planner](agents/weekly-planner/AGENT.md) — Place tasks into realistic time blocks around fixed commitments.
 - [Writing Tutor](agents/writing-tutor/AGENT.md) — Give feedback on one supplied paragraph.
+
+## Studio commissioning
+
+[Studio Commission](workflows/studio-commission/WORKFLOW.md) pairs Trend Researcher with [Studio Editor](agents/studio-editor/AGENT.md). Use a current checkout and run the following before each decision.
+
+    python3 scripts/studio_brief.py --focus "Household planning" --pending "shared-shopping-list"
+
+Replace the example with current public work. Supply the JSON as workflow input on a Mu host with this catalogue and public news and web tools available. The workflow uses two model calls. A saved recurring input goes stale. Refresh the snapshot and check existing work before acting.
+
+Carry a selected brief into a single XYZ issue or PR. Follow [the Mu SDK guide](docs/MU_SDK.md), update source, generated assets and tests together, then verify catalogue sync and the real visitor journey. Record the source revision, deployed URL and result separately. A workflow response alone performs no repository write or deployment.
