@@ -1,0 +1,8 @@
+{
+  "slug": "shift-rota",
+  "name": "Shift Rota",
+  "description": "Turn a repeating pattern of days, nights and rest days into a dated rota to share or print.",
+  "tags": "productivity,work,family,calendar",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#186057\"/><path d=\"M16 21h32v27H16zM16 29h32M24 15v9m16-9v9M24 38l5 5 10-10\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "requires_mu": false
+}

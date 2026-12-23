@@ -21,6 +21,8 @@ Arabic voice or external speech request is needed. Host over HTTPS when sharing 
 
 | App | What it does | Needs Mu? |
 | --- | --- | --- |
+| Shift Rota | Turn a repeating work pattern into a printable schedule for the family | No |
+| Weekly Spelling | Practise a custom word list and repeat only the missed words | No |
 | Showcase | Submit a free public app and upvote weekly favourites | Yes |
 | Inbox Zero | Review unread Micro mail one message at a time | Yes |
 | Kanban | Personal boards with draggable cards, priorities, due dates and checklists | No |
@@ -69,11 +71,15 @@ Each app owns `apps/<slug>/`: `app.json` metadata, `build.py`, built `index.html
 `test.cjs`, and its own content and assets. Only reusable page-building helpers
 live in `shared/`; repository-wide orchestration lives in `scripts/`.
 
+List each active app once in `categories.json`. This controls the standalone category filter. Mu uses the tags in `app.json`.
+
 Build one app with `python3 scripts/build.py world-explorer`, or all apps below.
 
 ```sh
 python3 scripts/build.py
 python3 scripts/test_publish.py
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install chromium
 python3 scripts/test.py  # content/audio checks also require ffprobe (FFmpeg)
 ```
 
@@ -144,12 +150,19 @@ Commit the index and packages together when publishing an app. A `retired: true`
 Each entry includes `package` (relative to the index), `sha256` (the exact package
 bytes), a content-derived `version`, and any `requirements`. Package filenames
 include a content hash. Keep previous packages available for installations with
-cached indexes; publishing a new version does not update installed apps.
+cached indexes.
 
-Mu downloads an app only when an administrator chooses Install. It verifies the
-checksum and uses its existing private app installation and sandbox. The index
-is metadata, not installed code. Forks can host the same index/package format
-and configure Mu's `APPS_CATALOG_URL` to point to it.
+For managed public apps, merge the tested sources, packages and index into
+`micro/xyz` on `main`. No second Git push or production token is required.
+[Mu's updater](https://github.com/micro/mu/blob/main/service/apps/updates.go)
+checks hourly when enabled. [XYZ sync](https://github.com/micro/mu/blob/main/service/apps/xyz_catalog.go)
+defaults on at micro.mu and off elsewhere. It verifies the default catalogue's
+packages and can create public listings, so never submit private apps or data.
+Local modifications and unrelated apps are protected. Verify the actual public
+listing after sync. A green workflow alone only confirms the repository checks.
+
+Manual catalogue installs are private. Forks can serve the same package format
+and point `APPS_CATALOG_URL` at their own index.
 
 Arabic audio and World Explorer images remain externally hosted. Package builds
 default to XYZ's jsDelivr asset URLs; set `XYZ_ASSETS_BASE` to an HTTPS copy of the

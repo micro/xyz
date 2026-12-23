@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASK_TITLE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f6;color:#222622;font:16px/1.5 system-ui}
+main{margin:auto;max-width:640px;padding:clamp(12px,4vw,32px)}
+h1,h2,p{margin:0 0 12px;overflow-wrap:anywhere}
+h1{font-size:1.55rem;letter-spacing:-.04em}
+h2{font-size:1.15rem}
+label{display:block;font-weight:600}
+input,textarea,select,button{font:inherit;color:inherit;background:white;border:1px solid #c4c8c4;border-radius:10px;padding:10px;min-height:44px;max-width:100%}
+input,textarea,select{width:100%;display:block;min-width:0;margin:4px 0 12px}
+button{padding-inline:16px;cursor:pointer}
+.primary{background:TASK_COLOR;border-color:TASK_COLOR;color:white;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+:focus-visible{outline:3px solid #ad6210;outline-offset:2px}
+small{color:#555}
+[hidden]{display:none!important}
+@media print{.actions,form,small{display:none}}
+</style>
+<main><h1>TASK_TITLE</h1>
+TASK_BODY
+</main></html>

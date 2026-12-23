@@ -1,0 +1,8 @@
+{
+  "slug": "weekly-spelling",
+  "name": "Weekly Spelling",
+  "description": "Practise your own spelling list with look, cover, write and check. Retry only missed words.",
+  "tags": "kids,learning,spelling,english",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#554790\"/><path d=\"M12 18q10-4 20 3 10-7 20-3v29q-10-4-20 3-10-7-20-3zM32 21v29M18 28h7m-7 7h7\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "requires_mu": false
+}

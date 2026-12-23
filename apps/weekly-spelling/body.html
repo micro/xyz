@@ -1,0 +1,92 @@
+<style>
+#word{padding:22px 8px;text-align:center;font-size:clamp(1.6rem,6vw,2.5rem);background:#ece8fa;color:#443572;border-radius:14px;font-weight:600}
+</style>
+<form id="setup">
+<label>This week’s words<textarea id="words" rows="4" required maxlength="1600" placeholder="friend, because, school"></textarea></label>
+<small>Use commas or new lines. Up to 40 words.</small>
+<div class="actions"><button class="primary">Start practice</button><button type="button" id="example">Try an example</button></div>
+</form>
+<p id="message" role="status"></p>
+<section hidden id="practice">
+<p id="word"></p>
+<form id="answer" hidden autocomplete="off">
+<label>Write the word<input required id="guess" maxlength="64" autocapitalize="none" autocomplete="off" spellcheck="false" autocorrect="off"></label>
+<button class="primary">Check</button>
+</form>
+<div class="actions"><button class="primary" id="next"></button><button id="edit">Edit list</button></div>
+</section>
+<script>
+function list(value) {
+  const words=value.normalize('NFC').split(/[,\n]/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean)
+  return [...new Map(words.map(w=>[w.toLowerCase(),w])).values()]
+}
+const el=id=>document.getElementById(id)
+let round, missed, index
+function action(label,fn) {
+  el('next').textContent=label
+  el('next').onclick=fn
+  el('next').hidden=false
+  el('next').focus()
+}
+function show(){
+  el('message').textContent='Look closely · '+(index+1)+' of '+round.length
+  el('word').textContent=round[index]
+  action('Cover and write',()=>{
+    el('word').textContent=''
+    el('word').hidden=true
+    el('message').textContent='Word '+(index+1)+' of '+round.length
+    el('next').hidden=true
+    el('answer').hidden=false
+    el('guess').value=''
+    el('guess').focus()
+  })
+}
+function begin(words){
+  round=words
+  missed=[]
+  index=0
+  el('setup').hidden=true
+  el('practice').hidden=false
+  show()
+}
+el('example').onclick=()=>{el('words').value='friend, because, school';el('words').focus()}
+el('setup').onsubmit=e=>{
+  e.preventDefault()
+  const words=list(el('words').value)
+  if(!words.length||words.length>40||words.some(w=>w.length>64)){
+    el('message').textContent='Enter 1–40 items of up to 64 characters each.'
+    return
+  }
+  begin(words)
+}
+el('answer').onsubmit=e=>{
+  e.preventDefault()
+  const expected=round[index]
+  const guess=el('guess').value.trim().normalize('NFC').replace(/\s+/g,' ')
+  if(!guess) return
+  const correct=guess.toLowerCase()===expected.toLowerCase()
+  if(!correct) missed.push(expected)
+  el('answer').hidden=true
+  el('word').hidden=false
+  el('word').textContent=expected
+  index++
+  const feedback=correct?'Correct!':'You wrote “'+guess+'”. Check the spelling below.'
+  if(index<round.length){
+    el('message').textContent=feedback
+    action('Next word',show)
+  }else{
+    el('message').textContent=feedback+' Round complete · '+(index-missed.length)+' of '+index+' correct.'
+    if(missed.length) action('Retry missed words',()=>begin(missed))
+    else action('Practise all again',()=>begin(list(el('words').value)))
+  }
+}
+el('edit').onclick=()=>{
+  el('answer').reset()
+  el('answer').hidden=true
+  el('word').hidden=false
+  el('practice').hidden=true
+  el('setup').hidden=false
+  el('message').textContent=''
+  el('words').focus()
+}
+</script>
