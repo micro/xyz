@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift Rota</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f6;color:#222622;font:16px/1.5 system-ui}
+main{margin:auto;max-width:640px;padding:clamp(12px,4vw,32px)}
+h1,h2,p{margin:0 0 12px;overflow-wrap:anywhere}
+h1{font-size:1.55rem;letter-spacing:-.04em}
+h2{font-size:1.15rem}
+label{display:block;font-weight:600}
+input,textarea,select,button{font:inherit;color:inherit;background:white;border:1px solid #c4c8c4;border-radius:10px;padding:10px;min-height:44px;max-width:100%}
+input,textarea,select{width:100%;display:block;min-width:0;margin:4px 0 12px}
+button{padding-inline:16px;cursor:pointer}
+.primary{background:#186057;border-color:#186057;color:white;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+:focus-visible{outline:3px solid #ad6210;outline-offset:2px}
+small{color:#555}
+[hidden]{display:none!important}
+@media print{.actions,form,small{display:none}}
+</style>
+<main><h1>Shift Rota</h1>
+<style>
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:6px 0 14px}
+.week span{display:grid;text-align:center;background:#eeeae5;border-radius:6px;font-size:.82rem;padding:6px 0}
+.week .D{background:#cfeae0;color:#154937}
+.week .N{background:#343d63;color:white}
+.week b{font-size:1rem}
+</style>
+<form id="editor">
+<label>First day of cycle<input type="date" min="1900-01-01" max="9998-12-31" required id="start"></label>
+<label>Pattern <small>· D day, N night, O off</small>
+<input id="pattern" value="DDNNOOOO" maxlength="84" required spellcheck="false"></label>
+<label>Show<select id="weeks"><option value="4">4 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
+<button class="primary">Build rota</button>
+</form>
+<p id="status" role="status"></p>
+<section id="result" hidden>
+<div class="actions"><button id="edit">Edit</button><button id="copy">Copy rota</button><button id="print">Print</button></div>
+<div id="calendar"></div>
+<label id="manual" hidden>Copy this text<textarea readonly rows="6"></textarea></label>
+</section>
+<script>
+function rota(start, pattern, weeks) {
+  const cycle = pattern.toUpperCase().replace(/[ ,]/g,'')
+  if (!/^[DNO]{1,42}$/.test(cycle)) return []
+  return Array.from({length:weeks*7},(_,i)=>({
+    date:new Date(Date.parse(start+'T00:00:00Z') + i*86400000),
+    code:cycle[i%cycle.length]
+  }))
+}
+const el=id=>document.getElementById(id)
+const today=new Date()
+el('start').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
+const labels={D:'Day',N:'Night',O:'Off'}
+const fmt=(date,options)=>date.toLocaleDateString('en-GB',{timeZone:'UTC',...options})
+let share=''
+el('editor').onsubmit=e=>{
+  e.preventDefault()
+  const days=rota(el('start').value,el('pattern').value,+el('weeks').value)
+  if (!days.length) {
+    el('status').textContent='Use 1–42 letters from D, N and O. Spaces and commas are optional.'
+    el('pattern').focus()
+    return
+  }
+  el('editor').hidden=true
+  el('result').hidden=false
+  el('manual').hidden=true
+  const count=c=>days.filter(d=>d.code===c).length
+  el('status').textContent=count('D')+' day shifts · '+count('N')+' nights · '+count('O')+' off'
+  const calendar=el('calendar')
+  calendar.replaceChildren()
+  share=days.map(d=>fmt(d.date,{dateStyle:'full'})+' — '+labels[d.code]).join('\n')
+  let row
+  days.forEach(({date,code},i)=>{
+    if(i%7===0){
+      const title=document.createElement('h2')
+      title.textContent='Week of '+fmt(date,{dateStyle:'medium'})
+      row=document.createElement('div')
+      row.className='week'
+      calendar.append(title,row)
+    }
+    const cell=document.createElement('span')
+    cell.className=code
+    cell.setAttribute('aria-label',fmt(date,{dateStyle:'full'})+' '+labels[code])
+    const number=document.createElement('b')
+    number.textContent=date.getUTCDate()
+    cell.append(fmt(date,{weekday:'short'}),number,labels[code])
+    row.append(cell)
+  })
+  el('edit').focus()
+}
+el('edit').onclick=()=>{
+  el('editor').hidden=false
+  el('result').hidden=true
+  el('status').textContent=''
+  el('start').focus()
+}
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(share);el('copy').textContent='Copied'}
+  catch{el('manual').hidden=false;const box=el('manual').querySelector('textarea');box.value=share;box.select()}
+}
+el('editor').oninput=()=>el('copy').textContent='Copy rota'
+el('print').onclick=()=>window.print()
+</script>
+
+</main></html>

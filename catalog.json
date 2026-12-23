@@ -970,6 +970,18 @@
     "version": "e5a7af7bf055"
   },
   {
+    "slug": "shift-rota",
+    "name": "Shift Rota",
+    "description": "Turn a repeating pattern of days, nights and rest days into a dated rota to share or print.",
+    "tags": "productivity,work,family,calendar",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#186057\"/><path d=\"M16 21h32v27H16zM16 29h32M24 15v9m16-9v9M24 38l5 5 10-10\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+    "path": "apps/shift-rota/index.html",
+    "requires_mu": false,
+    "package": "packages/shift-rota-f9ffb6414a955c0d.json",
+    "sha256": "f9ffb6414a955c0db7e65ad0096457a638f91c73cfe11a7179d108f5910524d2",
+    "version": "f9ffb6414a95"
+  },
+  {
     "slug": "shopping-list",
     "name": "Shopping List",
     "description": "Personal named checklists with quick multi-item entry and shopping, school-bag and overnight-trip templates.",
@@ -1271,6 +1283,18 @@
     "prior_fingerprints": [
       "c0f8a848bf68182070809910360c39fd73b042e98ce7938d5a0c4a41c76d3f63"
     ]
+  },
+  {
+    "slug": "weekly-spelling",
+    "name": "Weekly Spelling",
+    "description": "Practise your own spelling list with look, cover, write and check. Retry only missed words.",
+    "tags": "kids,learning,spelling,english",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#554790\"/><path d=\"M12 18q10-4 20 3 10-7 20-3v29q-10-4-20 3-10-7-20-3zM32 21v29M18 28h7m-7 7h7\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+    "path": "apps/weekly-spelling/index.html",
+    "requires_mu": false,
+    "package": "packages/weekly-spelling-246b73f6e8fd3e3a.json",
+    "sha256": "246b73f6e8fd3e3a0981ec814b877d561226a066a3e24f806782aba26e5e3aa7",
+    "version": "246b73f6e8fd"
   },
   {
     "slug": "whiteboard",

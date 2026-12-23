@@ -1,0 +1,113 @@
+{
+  "Home & food": [
+    "shopping-list",
+    "meal-planner",
+    "recipe-scale",
+    "unit-price"
+  ],
+  "Work & planning": [
+    "calendar-invite",
+    "focus-queue",
+    "focus-timer",
+    "inbox-zero",
+    "invoice-maker",
+    "kanban",
+    "letter-writer",
+    "live-poll",
+    "meeting-notes",
+    "meeting-slots",
+    "notes",
+    "reading-view",
+    "shift-rota",
+    "time-zone-buddy",
+    "whiteboard"
+  ],
+  "Travel": [
+    "local-guide",
+    "packing-checklist",
+    "travel-planner",
+    "trip-splitter",
+    "world-explorer"
+  ],
+  "Learning": [
+    "arabic-basics",
+    "binary-stars",
+    "fact-cards",
+    "learning-companion",
+    "pattern-play",
+    "pendulum-lab",
+    "phonics-play",
+    "quran-study",
+    "saturn-rings",
+    "science-lab",
+    "space-explorer",
+    "story-time-library",
+    "weather-explorer",
+    "weekly-spelling",
+    "wiki-explorer"
+  ],
+  "Photo & design": [
+    "aspect-ratio",
+    "avatar-maker",
+    "caption-maker",
+    "colour-club",
+    "colour-picker",
+    "contact-sheet",
+    "contrast-checker",
+    "favicon-maker",
+    "image-converter",
+    "image-cropper",
+    "image-inspector",
+    "image-resizer",
+    "palette-extractor",
+    "photo-compressor",
+    "photo-filters",
+    "photo-rotator",
+    "pixel-art-maker",
+    "sign-maker",
+    "social-cover",
+    "watermark-studio"
+  ],
+  "Audio & video": [
+    "audio-fades",
+    "audio-normaliser",
+    "audio-to-wav",
+    "audio-trimmer",
+    "srt-to-vtt",
+    "subtitle-shift",
+    "teleprompter",
+    "video-frame",
+    "video-playlists"
+  ],
+  "Writing & files": [
+    "csv-to-json",
+    "csv-viewer",
+    "json-formatter",
+    "json-to-csv",
+    "markdown-preview",
+    "pdf-editor",
+    "photos-to-pdf",
+    "plain-text-editor",
+    "text-compare",
+    "unix-time",
+    "word-counter"
+  ],
+  "Games & leisure": [
+    "countdown-clock",
+    "lap-timer",
+    "ping-pong",
+    "quiet-time",
+    "rain-window",
+    "random-picker",
+    "scoreboard",
+    "team-mixer"
+  ],
+  "Community": [
+    "community",
+    "creators",
+    "feedback",
+    "leaderboard",
+    "requests",
+    "showcase"
+  ]
+}
