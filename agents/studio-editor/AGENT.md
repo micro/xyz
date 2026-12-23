@@ -1,7 +1,7 @@
 ---
 {
   "name": "Studio Editor",
-  "description": "Choose one catalogue improvement or decline to commission work using public evidence and a current portfolio snapshot.",
+  "description": "Review public evidence and existing apps to decide what to build or improve next.",
   "services": [],
   "example": "Review Shopping List against the proposed shared grocery checklist. No verified demand supplied."
 }
