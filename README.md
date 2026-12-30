@@ -5,6 +5,12 @@ improvements, or publish them on your own [Mu](https://github.com/micro/mu) serv
 [Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use Micro's native Agents and Studio → Workflows for everyday work. The optional catalogue runner is archived; existing installations and integrations continue to work.
 
 
+## Generate an app in Micro Studio
+
+[Expense Tracker](definitions/apps/expense-tracker/APP.md) is a Markdown-only experiment. In a compatible Mu installation, choose **Studio → Apps → New app → Expense Tracker**. Review or customise the instructions, check the displayed build cost and choose **Generate app**. Try the checks in the definition before relying on the result.
+
+Studio builds a private app on request. Opening it again uses the saved implementation. A new build creates a separate app with separate data. Definitions live outside the prebuilt catalogue and do not run on the static site.
+
 ## Run locally
 
 No account, API key or build step is needed for the standalone apps:
