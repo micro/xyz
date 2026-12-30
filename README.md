@@ -1,4 +1,6 @@
-# Micro XYZ
+# Micro Studio
+
+[Our mission and operating brief](STUDIO.md) · Apps, agents and workflows by Micro XYZ Ltd.
 
 Open apps for learning and everyday life. Run them yourself, change them, contribute
 improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
