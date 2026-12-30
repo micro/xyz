@@ -9,6 +9,8 @@ improvements, or publish them on your own [Mu](https://github.com/micro/mu) serv
 
 ## Generate an app in Micro Studio
 
+See the [open alternatives product plan](PRODUCTS.md) for the first builds, their definitions and acceptance checks.
+
 [Expense Tracker](definitions/apps/expense-tracker/APP.md) is a Markdown-only experiment. In a compatible Mu installation, choose **Studio → Apps → New app → Expense Tracker**. Review or customise the instructions, check the displayed build cost and choose **Generate app**. Try the checks in the definition before relying on the result.
 
 Studio builds a private app on request. Opening it again uses the saved implementation. A new build creates a separate app with separate data. Definitions live outside the prebuilt catalogue and do not run on the static site.
