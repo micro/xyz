@@ -4,7 +4,9 @@ Micro XYZ Ltd runs Micro Studio. XYZ means the things we make — apps, agents a
 
 ## Mission
 
-Give individuals and small teams open tools they can run, adapt and share independently of an app store. Start with a recurring job people already do by hand.
+Build an open, self-hostable alternative to Google Workspace and other closed software ecosystems for individuals, families and small teams. Let people move one everyday task at a time, keep their data and leave with usable exports. Micro Studio produces apps, agents and workflows. Micro makes them available where people need them.
+
+Follow the [product plan](PRODUCTS.md). Prioritise repeat use and sustainable revenue from hosting, automation and collaboration.
 
 ## Operating brief
 
