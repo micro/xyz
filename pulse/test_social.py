@@ -54,6 +54,13 @@ with sync_playwright() as pw:
     click("Catch up with Micro")
     click("Summarise posts")
     assert p.inner_text("aside")=="A summary"
+    p.evaluate(r"""()=>showSummary(document.querySelector("aside"),"### Today\n- **@micro** reports *news*\n\n- [Source](https://example.org/)\n- <img src=x> [unsafe](javascript:bad)")""")
+    assert p.locator("aside li").count()==3
+    assert p.inner_text("aside strong")=="@micro"
+    assert p.inner_text("aside em")=="news"
+    assert p.inner_text("aside h3")=="Today"
+    assert p.locator("aside a").count()==1 and not p.locator("aside img").count()
+    assert "**" not in p.inner_text("aside")
     p.evaluate("()=>{mu.service=async()=>{throw Error()}}")
     click("New post")
     p.fill("textarea","retain me")
