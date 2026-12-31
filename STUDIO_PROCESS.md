@@ -31,3 +31,14 @@ Run `python3 check_studio.py` to check all three directory layouts and edition s
 ## Fourth example — Pulse
 
 Pulse consumes a live service and accepts viewer actions. It has no fixed edition or schedule. Separate product structure checks from optional editorial checks. Importing a directory must never grant permission to impersonate the creator or a viewer. Test with simulated writes. Check visibility, private preferences, draft preservation and the confirmation step for public actions.
+
+## Commissioning Circles and Town
+
+Studio owns the idea, greenlight, resource allocation, review, distribution and decision to keep operating a product. A maker is a separate person or tool. It can be an external assistant, Studio's own generator or a developer. Changing maker should preserve the Studio record, viewer data and canonical URL.
+
+1. Studio records the audience, unmet need, success test, allowed resources, costs and visibility in the product README. Decline duplicate ideas before building.
+2. The maker receives that brief, SDK contracts and reusable examples. It delivers a runnable app, policies, workflow definitions, tests and declared dependencies. Service permissions still require viewer consent.
+3. Studio imports the candidate privately, checks source and behaviour, then compares the result with the original success test. Review private data boundaries and the empty experience as well as the happy path.
+4. Studio owns the release decision. Set price and visibility deliberately, submit for platform moderation, then check audience access. Keep the last good release available. Recheck usefulness and operating costs before commissioning more work.
+
+Circles tests membership and revocation. Town tests public participation with limited local supply. Both reuse native destinations. Neither requires a scheduled agent. The policy files describe local behaviour. This is a manual commissioning process until Studio can enforce it.

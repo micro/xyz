@@ -25,5 +25,5 @@ def check(name, slot, items):
     print(name, issue["date"], len(rows), items)
 
 if __name__=="__main__":
-    for spec in [("reel","edition","picks"),("brief","issue","stories"),("wave","programme","tracks"),("pulse",None,None)]:
+    for spec in [("reel","edition","picks"),("brief","issue","stories"),("wave","programme","tracks"),("pulse",None,None),("circles",None,None),("town",None,None)]:
         check(*spec)
