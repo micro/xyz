@@ -42,3 +42,9 @@ Studio owns the idea, greenlight, resource allocation, review, distribution and 
 4. Studio owns the release decision. Set price and visibility deliberately, submit for platform moderation, then check audience access. Keep the last good release available. Recheck usefulness and operating costs before commissioning more work.
 
 Circles tests membership and revocation. Town tests public participation with limited local supply. Both reuse native destinations. Neither requires a scheduled agent. The policy files describe local behaviour. This is a manual commissioning process until Studio can enforce it.
+
+## Release assets and distribution
+
+Deliver icon.svg beside the product README. Supply it as the icon on apps_create or apps_edit, with a concise description and accurate tags. Review the private preview, price, scope and icon before requesting public visibility. Public submission is distinct from catalogue approval. Check the current revision in Studio after each change, including artwork changes. Keep editorial jobs in draft mode while content updates still replace public HTML.
+
+Home uses approved listings only. New apps are ordered by creation date. Popular uses recorded launches. Topic shelves use tags. A creator cannot buy or claim a ranking with a tag.
