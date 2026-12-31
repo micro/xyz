@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-31",
+  "title": "What did the investment boom buy?",
+  "summary": "Investors put billion-dollar valuations on nearly 190 startups this year. Fusion companies offer a useful test of what that optimism buys. Can better software actually bring a power plant online sooner? In Britain, a separate question is who gets the capital to try.",
+  "stories": [
+    {
+      "section": "Capital",
+      "title": "Nearly 190 startups reached a $1bn valuation",
+      "body": "TechCrunch’s year-end count gives a sense of investor appetite. The next question is how many of those companies can turn funding into repeat sales.",
+      "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/"
+    },
+    {
+      "section": "Energy",
+      "title": "Fusion founders put AI to a harder test",
+      "body": "New teams say AI could shorten the path to commercial power. Look for evidence in construction costs and electricity delivered to the grid.",
+      "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/"
+    },
+    {
+      "section": "Britain",
+      "title": "Where public investment lands",
+      "body": "Demos found that London received four times as much per person as the West Midlands from public financial institutions. A national total can hide that gap.",
+      "url": "https://www.theguardian.com/politics/2026/dec/31/growth-in-every-postcode-demands-investment-outside-london-report"
+    }
+  ]
+}

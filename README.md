@@ -19,6 +19,8 @@ Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, p
 
 [Reel](reel) pairs a weekly selection of three videos with personal recommendations from Micro Video.
 
+[Brief](brief) connects three reports in one short edition. See [how Studio builds Reel and Brief](STUDIO_PROCESS.md) for the common process and remaining work.
+
 ## Generate an app in Micro Studio
 
 See the [open alternatives product plan](PRODUCTS.md) for the first builds, their definitions and acceptance checks.
