@@ -1,0 +1,20 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Focus timer</title>
+<style>body{font:18px system-ui;text-align:center;margin:10vh auto;color:#17392e}output{display:block;font:600 clamp(56px,18vw,108px) system-ui;font-variant-numeric:tabular-nums}button{font:inherit;padding:12px 24px;margin:6px;border:1px solid #17392e;border-radius:30px;background:white;color:inherit}#toggle{background:#17392e;color:white}</style>
+<h1>Focus timer</h1><output>25:00</output><button id="toggle">Start</button><button id="reset">Reset</button>
+<script>
+const action=document.querySelector('#toggle'), clock=document.querySelector('output')
+let left=1500000, end, interval
+function pause(){clearInterval(interval); interval=null; action.textContent='Start'}
+function tick(){
+  if(interval) left=Math.max(0,end-Date.now())
+  const s=Math.ceil(left/1000)
+  clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+  if(!s) pause()
+}
+action.onclick=()=>{
+  if(interval){tick();pause();return}
+  end=Date.now()+(left||1500000)
+  action.textContent='Pause';interval=setInterval(tick,200);tick()
+}
+document.querySelector('#reset').onclick=()=>{pause();left=1500000;tick()}
+</script>
