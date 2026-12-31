@@ -11,6 +11,11 @@ def check(name, slot, items):
         if not files or any(not f.read_text().strip() for f in files):
             raise ValueError(f"{name} missing {pattern}")
     html, = (product/"apps").glob("*/*.html")
+    if slot is None:
+        if not html.read_text().strip():
+            raise ValueError("Empty app")
+        print(name, "live feed")
+        return
     body, = re.findall(r'<script(?=[^>]*id="'+slot+r'")(?=[^>]*type="application/json")[^>]*>(.*?)</script>',html.read_text(),re.S)
     issue = json.loads((product/"edition.json").read_text() if body.strip()=="EDITION_JSON" else body)
     rows = issue[items]
@@ -20,5 +25,5 @@ def check(name, slot, items):
     print(name, issue["date"], len(rows), items)
 
 if __name__=="__main__":
-    for spec in [("reel","edition","picks"),("brief","issue","stories"),("wave","programme","tracks")]:
+    for spec in [("reel","edition","picks"),("brief","issue","stories"),("wave","programme","tracks"),("pulse",None,None)]:
         check(*spec)
