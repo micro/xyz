@@ -2,8 +2,12 @@
 
 [Our mission and operating brief](STUDIO.md) · Apps, agents and workflows by Micro XYZ Ltd.
 
-Open apps for learning and everyday life. Run them yourself, change them, contribute
-improvements, or publish them on your own [Mu](https://github.com/micro/mu) server.
+XYZ is the catalogue behind Micro Studio. It contains app definitions, runnable examples, agents and workflows.
+
+- [Browse apps](https://micro.mu/apps) to use them on Micro.
+- [Create in Studio](https://micro.mu/studio) or [bring your own assistant](https://micro.mu/developers#own-assistant) to build and share an app.
+- [Install Mu](https://github.com/micro/mu/blob/main/docs/INSTALL.md) to run your own server. Choose an app below to adapt or publish there.
+
 [Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use Micro's native Agents and Studio → Workflows for everyday work. The optional catalogue runner is archived; existing installations and integrations continue to work.
 
 
