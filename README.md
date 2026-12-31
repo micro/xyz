@@ -25,6 +25,8 @@ Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, p
 
 [Pulse](pulse) brings public Micro Social conversations into a personal feed.
 
+[Circles](circles) brings private groups together. [Town](town) explores local conversations and places.
+
 ## Generate an app in Micro Studio
 
 See the [open alternatives product plan](PRODUCTS.md) for the first builds, their definitions and acceptance checks.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circles</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:16px clamp(12px,4vw,28px) 50px;background:white;color:#192522;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header,nav,.row,form{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{margin-bottom:17px}
+h1{font-size:31px;letter-spacing:-1.6px;margin:0 auto 0 0}h1:before{content:'◎';display:inline-grid;place-items:center;vertical-align:4px;font-size:23px;letter-spacing:0;width:35px;height:35px;border-radius:12px;background:var(--ink);color:white;margin-right:9px}
+button,.btn,input,textarea{font:600 14px system-ui;background:#f2f4f4;color:#22302c;border:0;border-radius:22px;padding:11px 15px;min-height:42px;cursor:pointer}
+input,textarea{background:white;border:1px solid #c9cfce;font:16px system-ui;flex:1;min-width:110px;cursor:text;width:100%}
+textarea{border-radius:14px;resize:vertical}
+button[aria-pressed=true],.primary{background:var(--ink);color:white}
+button:hover,.btn:hover{opacity:.83}button:disabled{opacity:.55}a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}a:hover{text-decoration:underline}
+section{padding:22px;border-radius:20px;background:var(--wash);margin-bottom:18px}
+h2,h3,p{margin:0 0 10px}h2{font-size:25px;line-height:1.15;letter-spacing:-.7px}h3{font-size:19px;line-height:1.25}
+p{white-space:pre-wrap}article{padding:18px 0;border-bottom:1px solid #e1e6e5}
+small,#status{font-size:14px;color:#53635f}#status:not(:empty){padding:10px 0}
+nav{margin:16px 0;gap:5px}nav button{padding:10px 13px}
+@media(max-width:400px){button,.btn,nav button{padding:10px;font-size:13px}h1{font-size:27px}section{padding:16px}}
+:root{--ink:#544198;--wash:#f3f0ff}
+.tile{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--ink);font-weight:700;font-size:20px}
+.row h3{margin:0;flex:1;min-width:90px}.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:13px}
+details{margin-top:12px}summary{cursor:pointer;font-size:14px;color:#524c69}details button{margin:6px 4px 0 0}
+</style>
+<header><h1>Circles</h1><a class="btn primary" href="/groups?new=1" target="_blank" rel="noopener">New circle</a></header>
+<section id="intro"><h2>Bring your groups together</h2><p>Pin your closest circles and pick up a conversation, plan an event or invite someone.</p>
+<button id="connect" class="primary">Load my groups</button>
+<p><small>Only names and IDs are requested. Messages and member lists stay in Micro.</small></p></section>
+<div class="row"><a href="/groups" target="_blank" rel="noopener">Groups & invitations ↗</a><button id="refresh" hidden>Refresh</button></div>
+<div id="status" role="status"></div>
+<div id="controls" hidden><nav></nav><input type="search" placeholder="Find a circle" aria-label="Find a circle"></div>
+<main></main>
+<script>
+const $=s=>document.querySelector(s),main=$('main')
+function add(parent,tag,text,cls){
+ const e=document.createElement(tag)
+ e.textContent=text
+ if(cls)e.className=cls
+ parent.append(e)
+ return e
+}
+function button(parent,label,fn,active){
+ const b=add(parent,'button',label)
+ b.onclick=fn
+ if(active!==undefined)b.setAttribute('aria-pressed',active)
+ return b
+}
+function link(parent,label,url,cls){
+ const a=add(parent,'a',label,cls)
+ a.href=url;a.rel='noopener noreferrer';a.target='_blank'
+ return a
+}
+function say(message){$('#status').textContent=message}
+let groups=[],pins=[],view='All',ready=false,busy=false
+const drafts=new Map()
+const formats=['All','Pinned']
+async function pin(id){
+ if(busy||!ready)return
+ busy=true
+ const next=pins.includes(id)?pins.filter(x=>x!==id):[id,...pins]
+ try{await mu.store.set('pins',JSON.stringify(next));pins=next;say('');render()}
+ catch{say('Could not save that pin. Your previous pins are unchanged.')}
+ finally{busy=false}
+}
+function render(){
+ main.replaceChildren();$('nav').replaceChildren()
+ for(const v of formats)button($('nav'),v,()=>{view=v;render()},v===view)
+ const q=$('input').value.trim().toLowerCase()
+ const list=groups.filter(g=>g.name.toLowerCase().includes(q)&&(view==='All'||pins.includes(g.id)))
+ const rank=g=>pins.includes(g.id)?pins.indexOf(g.id):Infinity
+ list.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name))
+ if(!list.length)add(main,'p',q?'No matching circles.':view==='Pinned'?'Pin a group from All for quick access.':'Create a circle or check your invitations.')
+ for(const g of list){
+  const a=add(main,'article',''),r=add(a,'div','','row'),base='/groups?id='+g.id
+  add(r,'span',Array.from(g.name)[0]?.toUpperCase()||'◎','tile')
+  add(r,'h3',g.name)
+  button(r,pins.includes(g.id)?'Pinned':'Pin',()=>pin(g.id),pins.includes(g.id)).disabled=!ready
+  const links=add(a,'div','','actions')
+  link(links,'Chat','/chat?id=group_'+g.id,'btn primary')
+  for(const v of ['Events','Members','Agents'])link(links,v,base+'&view='+v.toLowerCase())
+  const more=add(a,'details','')
+  add(more,'summary','Plan together')
+  add(more,'small','Prepare a conversation starter here. Copy it into your group chat when ready.')
+  const prompts=add(more,'div','')
+  const draft=add(more,'textarea','')
+  draft.setAttribute('aria-label','Private draft for '+g.name)
+  draft.rows=4;draft.value=drafts.get(g.id)||''
+  draft.oninput=()=>drafts.set(g.id,draft.value)
+  for(const [label,t] of [['Meet up','When can we meet this week? Please suggest two times and a place.'],['Check in','What went well this week, and where could you use a hand?'],['Decide','What should we do next? Share one option and the biggest trade-off.']]){
+   button(prompts,label,()=>{draft.value+=(draft.value?'\n':'')+t;draft.oninput();draft.focus();draft.select()})
+  }
+  button(more,'Select text',()=>{draft.focus();draft.select()})
+ }
+}
+async function load(){
+ $('#connect').disabled=$('#refresh').disabled=true
+ groups=[];main.replaceChildren();$('#controls').hidden=true;say('Loading your circles…')
+ try{
+  const result=await mu.service('groups','List',{})
+  if(!Array.isArray(result.groups))throw Error()
+  groups=result.groups.filter(g=>g&&/^[a-f0-9]{32}$/.test(g.id)&&typeof g.name==='string')
+  for(const id of drafts.keys())if(!groups.some(g=>g.id===id))drafts.delete(id)
+  $('#intro').hidden=true;$('#controls').hidden=false;$('#refresh').hidden=false
+  say(ready?'':'Pin storage unavailable. You can still open groups.');render()
+ }catch{$('#intro').hidden=false;$('#refresh').hidden=true;say('Directory unavailable. Open Groups & invitations to use your circles directly.')}
+ finally{$('#connect').disabled=$('#refresh').disabled=false}
+}
+$('input').oninput=render
+$('#connect').onclick=$('#refresh').onclick=load
+;(async()=>{
+ try{
+  const raw=await mu.store.get('pins'),list=raw?JSON.parse(raw):[]
+  if(Array.isArray(list)){pins=list;ready=true;if(groups.length)render()}
+ }catch{}
+})()
+</script></html>

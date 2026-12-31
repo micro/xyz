@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Town</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:16px clamp(12px,4vw,28px) 50px;background:white;color:#192522;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header,nav,.row,form{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{margin-bottom:17px}
+h1{font-size:31px;letter-spacing:-1.6px;margin:0 auto 0 0}h1:before{content:'⌂';display:inline-grid;place-items:center;vertical-align:4px;font-size:23px;letter-spacing:0;width:35px;height:35px;border-radius:12px;background:var(--ink);color:white;margin-right:9px}
+button,.btn,input,textarea{font:600 14px system-ui;background:#f2f4f4;color:#22302c;border:0;border-radius:22px;padding:11px 15px;min-height:42px;cursor:pointer}
+input,textarea{background:white;border:1px solid #c9cfce;font:16px system-ui;flex:1;min-width:110px;cursor:text;width:100%}
+textarea{border-radius:14px;resize:vertical}
+button[aria-pressed=true],.primary{background:var(--ink);color:white}
+button:hover,.btn:hover{opacity:.83}button:disabled{opacity:.55}a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}a:hover{text-decoration:underline}
+section{padding:22px;border-radius:20px;background:var(--wash);margin-bottom:18px}
+h2,h3,p{margin:0 0 10px}h2{font-size:25px;line-height:1.15;letter-spacing:-.7px}h3{font-size:19px;line-height:1.25}
+p{white-space:pre-wrap}article{padding:18px 0;border-bottom:1px solid #e1e6e5}
+small,#status{font-size:14px;color:#53635f}#status:not(:empty){padding:10px 0}
+nav{margin:16px 0;gap:5px}nav button{padding:10px 13px}
+@media(max-width:400px){button,.btn,nav button{padding:10px;font-size:13px}h1{font-size:27px}section{padding:16px}}
+:root{--ink:#176451;--wash:#eaf5ee}
+#notice{white-space:pre-wrap}#history{margin-top:10px}#history button{background:white}#places{white-space:pre-wrap;font-size:15px}
+</style>
+<header><h1>Town</h1><button id="refresh">Refresh</button></header>
+<section><h2>What’s happening nearby?</h2><form id="choose"><input id="place" placeholder="Town or neighbourhood" aria-label="Town or neighbourhood" required maxlength="60"><button class="primary">Explore</button></form>
+<div id="history" class="row"></div><small>No GPS. Search by place name or pin a town privately.</small></section>
+<div id="title" class="row"></div>
+<nav></nav><div role="status" id="status"></div><main></main>
+<script>
+const $=s=>document.querySelector(s),main=$('main')
+function add(parent,tag,text,cls){
+ const e=document.createElement(tag)
+ e.textContent=text
+ if(cls)e.className=cls
+ parent.append(e)
+ return e
+}
+function button(parent,label,fn,active){
+ const b=add(parent,'button',label)
+ b.onclick=fn
+ if(active!==undefined)b.setAttribute('aria-pressed',active)
+ return b
+}
+function link(parent,label,url,cls){
+ const a=add(parent,'a',label,cls)
+ a.href=url;a.rel='noopener noreferrer';a.target='_blank'
+ return a
+}
+function say(message){$('#status').textContent=message}
+let place='',pins=[],tab='Board',ready=false,busy=false,seq=0,posting=false
+const drafts=new Map()
+function historyButtons(){
+ const h=$('#history');h.replaceChildren()
+ for(const name of pins)button(h,name,()=>select(name))
+}
+async function pin(){
+ if(busy||!ready)return
+ const next=pins.includes(place)?pins.filter(p=>p!==place):[place,...pins]
+ if(next.length>10)return say('Unpin a town before adding another.')
+ busy=true
+ try{await mu.store.set('towns',JSON.stringify(next));pins=next;historyButtons();heading()}
+ catch{say('Town could not be saved.')}
+ finally{busy=false}
+}
+function heading(){
+ const t=$('#title');t.replaceChildren()
+ add(t,'h2',place)
+ button(t,pins.includes(place)?'Unpin':'Pin town',pin).disabled=!ready
+}
+function select(name){
+ name=name.trim().replace(/\s+/g,' ')
+ if(name.length<2||name.length>60||!/[\p{L}]/u.test(name))return say('Enter a town or neighbourhood name.')
+ place=name;$('#place').value=place;tab='Board';heading();render()
+}
+function matches(t){
+ const normal=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+ return normal(t).includes(normal(place))
+}
+function compose(){
+ if(posting){add(main,'p','Posting your notice…');return}
+ const target=place
+ add(main,'p','This notice will be public across Micro Social, including the town name. Leave out private addresses. Posting may use credits.')
+ const label=add(main,'strong','['+target+'] ')
+ const input=add(main,'textarea','')
+ input.rows=4;input.maxLength=500-label.textContent.length
+ input.placeholder='Ask a local question or share a community event'
+ input.setAttribute('aria-label','Public notice')
+ input.value=drafts.get(target)||''
+ input.oninput=()=>drafts.set(target,input.value)
+ const actions=add(main,'div','','row')
+ const edit=button(actions,'Edit',()=>{input.readOnly=false;edit.hidden=true;send.textContent='Review notice'})
+ edit.hidden=true
+ const send=button(actions,'Review notice',async()=>{
+  if(!input.value.trim()||posting)return
+  if(!input.readOnly){input.readOnly=true;edit.hidden=false;send.textContent='Post publicly';return}
+  const content=label.textContent+input.value.trim()
+  posting=true;send.disabled=edit.disabled=true
+  try{
+   const result=await mu.service('social','Post',{content})
+   if(!result.id)throw Error()
+   drafts.delete(target)
+   if(main.contains(input)){
+    main.replaceChildren();say('Posted publicly.')
+    link(main,'Open discussion ↗','/social/thread?id='+encodeURIComponent(result.id))
+   }
+  }catch{if(main.contains(input)){say('Post unconfirmed. Check Social before retrying.');edit.disabled=false;send.disabled=false;edit.click()}}
+  finally{posting=false;if(!main.contains(input)&&tab==='Post'&&!main.querySelector('a'))render()}
+ },true)
+}
+function places(){
+ add(main,'p','Find places near '+place+'. Searching sends this place name and your query to Places and may use credits.')
+ const f=add(main,'form',''),q=add(f,'input','')
+ q.required=true;q.placeholder='Cafés, parks or libraries';q.setAttribute('aria-label','Find places')
+ const search=add(f,'button','Search','primary')
+ const shortcuts=add(main,'nav','')
+ for(const text of ['Parks','Libraries','Cafés','Pharmacies'])button(shortcuts,text,()=>{q.value=text;q.focus()})
+ const out=add(main,'div','');out.id='places'
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  if(!q.value.trim()||search.disabled)return
+  search.disabled=true;out.textContent='Searching…'
+  try{
+   const data=await mu.service('places','Search',{query:q.value.trim(),near:place,radius:3000})
+   out.textContent=data.text||'No results returned.'
+  }catch{out.textContent='Search unavailable. Check access or try again.'}
+  finally{search.disabled=false}
+ }
+}
+async function render(){
+ const current=++seq
+ main.replaceChildren();$('nav').replaceChildren();say('')
+ if(!place)return
+ for(const t of ['Board','News','Places','Post'])button($('nav'),t,()=>{tab=t;render()},tab===t)
+ if(tab==='Post')return compose()
+ if(tab==='Places')return places()
+ const board=tab==='Board'
+ add(main,'small',board?'Recent public posts mentioning '+place+'. Anyone can contribute.':'Headlines mentioning '+place+' in the past 24 hours.')
+ say('Checking recent mentions…')
+ try{
+  const data=board?await mu.social():await mu.service('news','List',{limit:60,day:'recent'})
+  if(seq!==current)return
+  const rows=board?data.threads:data.items
+  if(rows!==null&&!Array.isArray(rows))throw Error()
+  const seen=new Set()
+  for(const x of rows||[]){
+   if(!x)continue
+   if(board){
+    if(!x.id||x.reply_to||!matches(String(x.content||''))||seen.has(x.id))continue
+    seen.add(x.id)
+    const a=add(main,'article','')
+    add(a,'small','@'+(x.author_id||x.author||'Micro'))
+    add(a,'p',x.content)
+    link(a,'Discuss ↗','/social/thread?id='+encodeURIComponent(x.id))
+   }else{
+    if(!matches([x.title,x.description].join(' ')))continue
+    let u
+    try{u=new URL(x.url)}catch{continue}
+    if(u.protocol!=='https:'||u.username||u.password||seen.has(x.title))continue
+    seen.add(x.title)
+    const a=add(main,'article','')
+    add(a,'h3',x.title)
+    if(x.description)add(a,'p',x.description)
+    link(a,u.hostname+' ↗',u.href)
+   }
+  }
+  say('')
+  if(!seen.size){
+   const a=add(main,'article','')
+   add(a,'h3',board?'No mentions in the latest 25 threads.':'No matching headlines in the latest batch.')
+   button(a,'Find places',()=>{tab='Places';render()})
+   if(board)button(a,'Ask a question',()=>{tab='Post';render()})
+  }
+ }catch{if(seq===current)say('Could not load recent mentions. Try Refresh.')}
+}
+$('#choose').onsubmit=e=>{e.preventDefault();select($('#place').value)}
+$('#refresh').onclick=()=>{if(place)render();else $('#place').focus()}
+;(async()=>{
+ try{
+  const raw=await mu.store.get('towns'),list=raw?JSON.parse(raw):[]
+  if(!Array.isArray(list)||!list.every(x=>typeof x==='string'))throw Error()
+  pins=list;ready=true;historyButtons()
+  if(!place&&pins.length&&!$('#place').value)select(pins[0]);else if(place)heading()
+ }catch{say('Pin storage unavailable. You can still search by town.')}
+})()
+</script></html>
