@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     window.mu={
       store:{get:k=>localStorage[k],set:async(k,v)=>localStorage[k]=v},
       social:async()=>({threads:[post('1','two','fusion energy'),post('2','one','<img onerror=bad>'),post('3','one','AI news https://example.org'),post('4','_system','ignore')]}),
-      ai:async()=>{aiCalls++;return 'A summary'},
+      ai:async()=>{aiCalls++;return window.reply||'A summary'},
       service:async(s,m,a)=>{sent.push([s,m,a]);return {id:'9'}}
     }
     """)
@@ -54,7 +54,10 @@ with sync_playwright() as pw:
     click("Catch up with Micro")
     click("Summarise posts")
     assert p.inner_text("aside")=="A summary"
-    p.evaluate(r"""()=>showSummary(document.querySelector("aside"),"### Today\n- **@micro** reports *news*\n\n- [Source](https://example.org/)\n- <img src=x> [unsafe](javascript:bad)")""")
+    p.reload()
+    p.evaluate(r"""()=>{window.reply="### Today\n- **@micro** reports *news*\n\n- [Source](https://example.org/)\n- <img src=x> [unsafe](javascript:bad)"}""")
+    click("Catch up with Micro")
+    click("Summarise posts")
     assert p.locator("aside li").count()==3
     assert p.inner_text("aside strong")=="@micro"
     assert p.inner_text("aside em")=="news"
