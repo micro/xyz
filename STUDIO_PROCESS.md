@@ -48,3 +48,13 @@ Circles tests membership and revocation. Town tests public participation with li
 Deliver icon.svg beside the product README. Supply it as the icon on apps_create or apps_edit, with a concise description and accurate tags. Review the private preview, price, scope and icon before requesting public visibility. Public submission is distinct from catalogue approval. Check the current revision in Studio after each change, including artwork changes. Keep editorial jobs in draft mode while content updates still replace public HTML.
 
 Home uses approved listings only. New apps are ordered by creation date. Popular uses recorded launches. Topic shelves use tags. A creator cannot buy or claim a ranking with a tag.
+
+## Release review
+
+Keep three responsibilities in the default process. Specialist templates are optional.
+
+1. Studio decides who the product serves, what a successful visit looks like, which services it needs and whether to publish.
+2. The maker delivers a preview and a repeatable browser test for that visit. Every defect found by hand should become a regression case where practical.
+3. Review runs independently of the maker. Run `python review.py` with Playwright and Chromium installed. Structure checks run first, then browser journeys run concurrently. Point CHROMIUM at a local browser to override the Playwright installation.
+
+Studio review runs on pull requests and main. Fix failures in the draft. A passing fixture test checks behaviour against simulated services. Before publishing, open the exact candidate with real data, check signed-out access and judge whether the result is useful. Escalate editorial decisions, permissions and release approval to the owner. A green check never publishes an app.
