@@ -1,11 +1,15 @@
 """Check XYZ product structure and edition boundaries without executing product code."""
 from pathlib import Path
 import json
+import xml.etree.ElementTree as ET
 import re
 
 root = Path(__file__).parent
 def check(name, slot, items):
     product = root/name
+    icon = ET.parse(product/"icon.svg").getroot()
+    if icon.tag != "{http://www.w3.org/2000/svg}svg" or not icon.get("viewBox") or not len(icon):
+        raise ValueError(f"{name} missing SVG artwork")
     for pattern in ("README.md","apps/*/APP.md","agents/*/AGENT.md","workflows/*/WORKFLOW.md"):
         files = list(product.glob(pattern))
         if not files or any(not f.read_text().strip() for f in files):
