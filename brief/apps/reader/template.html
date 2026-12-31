@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief</title>
+<style>
+*{box-sizing:border-box}body{max-width:820px;margin:auto;padding:16px clamp(14px,4vw,38px) 44px;color:#202321;background:white;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+header,nav,footer,#prices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:3px solid;padding-bottom:12px}
+b{font:bold 37px/1 Georgia;letter-spacing:-1.8px;margin-right:auto}
+button{font:550 14px system-ui;color:inherit;border:none;background:#f2f3f1;padding:10px 14px;border-radius:22px;cursor:pointer}
+button[aria-pressed=true]{background:#203b34;color:white}
+button:disabled{opacity:.55}h1,h2,h3,p{margin:0}
+h1{font:normal clamp(33px,6vw,54px)/1.05 Georgia;letter-spacing:-1.2px;margin:12px 0}
+h2,small{font:bold 12px system-ui;color:#346254;text-transform:uppercase;letter-spacing:1.3px}
+h2{margin:24px 0 10px}#lead{font:20px/1.5 Georgia;margin-bottom:22px}
+article{border-top:1px solid #dfe3de;padding:17px 0}
+h3{font:bold 23px/1.2 Georgia;margin:4px 0 7px}
+footer{justify-content:space-between;margin-top:12px;font-size:14px}
+a{color:#215e50;text-underline-offset:4px}footer button{font-size:13px;padding:9px 14px}
+#prices{font-size:14px;background:#f3f6f3;justify-content:space-around;border-radius:9px}
+#prices span{padding:9px 3px}nav{margin:12px 0}#notice,#quotes{color:#646963;font-size:14px;margin:8px 0}
+@media(max-width:400px){button{padding:10px}b{font-size:31px}}
+</style>
+<header><b>Brief</b><button id="edition">Edition</button><button id="saved">Saved</button></header>
+<div id="notice" role="status"></div><main></main>
+<script type="application/json" id="issue">EDITION_JSON</script>
+<script>
+const issue=JSON.parse(document.getElementById('issue').textContent)
+const $=s=>document.querySelector(s), main=$('main')
+let view='edition', library={saved:[],topic:'All'}, ready=false, writing=false, news=null, prices=null, loading=false
+function add(parent,tag,value,id){
+ const el=document.createElement(tag)
+ el.textContent=value
+ if(id)el.id=id
+ parent.append(el)
+ return el
+}
+function btn(parent,label,fn,active){
+ const el=add(parent,'button',label)
+ el.onclick=fn
+ if(active!==undefined)el.setAttribute('aria-pressed',active)
+ return el
+}
+function link(raw){
+ try{
+  const u=new URL(raw)
+  if(u.protocol!=='https:'||u.username||u.password)return null
+  u.hash=''
+  for(const k of [...u.searchParams.keys()])if(/^(utm_|at_)/i.test(k))u.searchParams.delete(k)
+  return u
+ }catch{return null}
+}
+async function update(next){
+ if(writing)return
+ if(!ready){library.topic=next.topic;render();return}
+ writing=true
+ try{
+  const value=JSON.stringify(next)
+  if(new TextEncoder().encode(JSON.stringify(value)).length>60000)throw Error()
+  await mu.store.set('reading',value)
+  library=next
+  $('#notice').textContent=''
+ }catch{$('#notice').textContent='Change could not be saved. Check storage or remove a saved article.'}
+ finally{writing=false;render()}
+}
+function story(s){
+ const u=link(s.url)
+ if(!u)return
+ const row=add(main,'article','')
+ add(row,'small',s.section)
+ add(row,'h3',s.title)
+ if(s.body)add(row,'p',s.body)
+ const foot=add(row,'footer','')
+ const a=add(foot,'a',u.hostname.replace(/^www\./,'')+' ↗')
+ a.href=u.href;a.rel='noopener noreferrer';a.target='_blank'
+ const saved=library.saved.some(x=>x.url===u.href)
+ btn(foot,saved?'Saved ✓':'＋ Save',()=>update({...library,saved:saved?library.saved.filter(x=>x.url!==u.href):[{...s,url:u.href},...library.saved]}),saved).disabled=!ready
+}
+function render(){
+ main.replaceChildren()
+ for(const id of ['edition','saved'])$('#'+id).setAttribute('aria-pressed',id===view)
+ if(view==='saved'){
+  add(main,'h2','Reading list')
+  if(!library.saved.length)add(main,'p',ready?'Save a story to read later.':'Reading list unavailable.')
+  library.saved.forEach(story)
+  return
+ }
+ const date=new Date(issue.date+'T12:00:00Z').toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'UTC'})
+ add(main,'h2',date)
+ add(main,'h1',issue.title)
+ add(main,'p',issue.summary,'lead')
+ issue.stories.forEach(story)
+ const valid=(prices||[]).filter(v=>v.currency==='USD'&&Number.isFinite(v.price)&&!v.stale&&Date.now()-Date.parse(v.updated)<86400000&&Date.parse(v.updated)<=Date.now()).slice(0,3)
+ if(valid.length){
+  add(main,'h2','Markets · USD')
+  const row=add(main,'div','','prices')
+  valid.forEach(v=>add(row,'span',v.symbol+'  $'+v.price.toFixed(2)))
+  add(main,'div','Oldest quote · '+new Date(Math.min(...valid.map(v=>Date.parse(v.updated)))).toUTCString(),'quotes')
+ }
+ add(main,'h2','Your headlines · past 24 hours')
+ const filters=add(main,'nav','')
+ for(const topic of ['All','World','UK','Tech','Finance','Dev','Politics']){
+  btn(filters,topic,()=>update({...library,topic}),library.topic===topic)
+ }
+ const seen=new Set(issue.stories.map(s=>link(s.url)?.href)), hosts=new Map()
+ let count=0
+ for(const v of news||[]){
+  const u=link(v.url), title=String(v.title||'').trim().slice(0,190)
+  const key=title.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+  if(!u||!key||seen.has(u.href)||seen.has(key)||(library.topic!=='All'&&v.category!==library.topic))continue
+  const n=hosts.get(u.hostname)||0
+  if(library.topic==='All'&&n>=2)continue
+  hosts.set(u.hostname,n+1);seen.add(u.href);seen.add(key)
+  story({title,section:String(v.category||'News').slice(0,30),body:String(v.description||'').slice(0,320),url:u.href})
+  if(++count===5)break
+ }
+ if(!count)add(main,'p',loading?'Checking headlines…':news?'No additional stories for this topic.':'Headlines unavailable. Check News access and retry.')
+ if(!loading)btn(main,'Refresh headlines and markets',refresh)
+}
+async function refresh(){
+ if(loading)return
+ loading=true;render()
+ const read=async(name,args)=>{
+  try{const r=await mu.service(name,'List',args);return Array.isArray(r.items)?r.items.filter(Boolean):null}catch{return null}
+ }
+ await Promise.all([read('news',{day:'recent',limit:60}).then(x=>{news=x;render()}),read('markets',{category:'commodities',limit:3}).then(x=>prices=x)])
+ loading=false;render()
+}
+for(const id of ['edition','saved'])$('#'+id).onclick=()=>{view=id;render();window.scrollTo(0,0)}
+async function start(){
+ render()
+ try{
+  const raw=await mu.store.get('reading'), data=raw?JSON.parse(raw):library
+  if(!Array.isArray(data.saved)||!data.saved.every(s=>s&&link(s.url))||typeof data.topic!=='string')throw Error()
+  library=data;ready=true
+ }catch{$('#notice').textContent='Storage unavailable. You can still read and filter.'}
+ refresh()
+}
+start()
+</script></html>
