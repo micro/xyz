@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:16px clamp(12px,3vw,32px) 50px;max-width:980px;font:15px/1.45 system-ui;color:#18181a}
+header,form,nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:30px;letter-spacing:-1.6px;margin:0 auto 0 0}h1:before{content:'▶';display:inline-block;background:#ed5031;color:white;font-size:14px;padding:5px 11px 5px 12px;border-radius:9px;margin-right:8px;vertical-align:5px}
+button,input{font:inherit;color:inherit;border:0;border-radius:24px;padding:9px 14px;background:#f3f3f4;min-height:40px}
+button{cursor:pointer;font-weight:550}button:hover{opacity:.8}button[aria-pressed=true],form button{background:#18181a;color:white}
+button:disabled{opacity:.55}input{min-width:0;flex:1;background:#fff;border:1px solid #ddd}form{margin:18px 0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;margin:26px 0 12px;color:#656569}
+article{display:grid;grid-template-columns:32% 1fr;gap:20px;padding:16px 0;border-bottom:1px solid #eee}
+.hero{grid-template-columns:55% 1fr;align-items:center;border:0;padding:0}
+.art{padding:0;position:relative;aspect-ratio:16/9;width:100%;align-self:start;overflow:hidden;border-radius:13px;background:linear-gradient(125deg,#191823,#754032)}
+img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.art:after{content:'▶';display:grid;place-items:center;position:absolute;inset:0;margin:auto;color:white;background:#111b;border:1px solid #fff8;border-radius:100%;width:38px;height:38px;font-size:15px;padding-left:2px}
+.hero .art:after{width:56px;height:56px;font-size:21px}
+h3{font-size:18px;letter-spacing:-.4px;line-height:1.2;margin:5px 0 9px;overflow-wrap:anywhere}
+.hero h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.8px}
+small,#status,p{color:#626267;overflow-wrap:anywhere}p{margin:6px 0 12px}
+.actions button,nav button{font-size:14px;padding:7px 13px}
+#status:empty{display:none}#status{margin-top:12px}nav{margin-top:12px}
+@media(max-width:650px){.hero{display:block}.hero .art{margin-bottom:10px}article{gap:12px;grid-template-columns:37% 1fr}h3{font-size:16px}p{font-size:14px}header button{padding:7px 11px;font-size:14px}nav{gap:5px}nav button{padding:6px 10px}}
+</style>
+<header><h1>Reel</h1><button id="home">Picks</button><button id="saved">Saved</button></header>
+<form><input type="search" placeholder="Search videos" aria-label="Search videos" maxlength="160" required><button>Search</button></form>
+<div id="status" role="status"></div><main></main>
+<script id="edition" type="application/json">
+{"date": "31 Dec 2026", "theme": "Who captures the value?", "picks": [{"id": "mrEyeZy1HDw", "title": "Open source AI is booming. Hugging Face explains who profits. | Equity Podcast", "category": "Tech", "channel": "TechCrunch", "why": "If anyone can run the model, who gets paid? Start with the view from Hugging Face."}, {"id": "EgWnOHcr_XQ", "title": "Xendit Built A Company Doing $70B In Payments By Starting With Lego", "category": "Dev", "channel": "Y Combinator", "why": "Follow a payments company back to its first experiment with Lego."}, {"id": "udrS7eQJwlI", "title": "Inequality 'a big concern' in Asia's K-shaped economy: Milken Institute", "category": "Finance", "channel": "CNBC Television", "why": "A wider lens on the same question. Who benefits when AI spending accelerates across Asia?"}]}
+</script>
+<script>
+const $=s=>document.querySelector(s), main=$('main'), edition=JSON.parse($('#edition').textContent)
+let state={saved:[],hidden:[]}, ready=false, writing=false, view='home', pool=[], results=[], serial=0, topic='All', busy=false
+const say=s=>$('#status').textContent=s
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag)
+ el.textContent=text
+ if(cls)el.className=cls
+ parent.append(el)
+ return el
+}
+function button(parent,label,fn,active){
+ const b=add(parent,'button',label)
+ b.onclick=fn
+ if(active!==undefined)b.setAttribute('aria-pressed',active)
+ return b
+}
+function clean(items){
+ const seen=new Set()
+ return items.filter(v=>v && /^[\w-]{11}$/.test(v.id) && v.title && !seen.has(v.id) && seen.add(v.id))
+ .map(v=>({id:v.id,title:String(v.title).slice(0,180),channel:String(v.channel||'Video').slice(0,80),category:String(v.category||'Other').slice(0,32)}))
+}
+async function change(next){
+ if(!ready||writing)return
+ writing=true
+ try{
+  const json=JSON.stringify(next)
+  if(new TextEncoder().encode(JSON.stringify(json)).length>60000)throw Error()
+  await mu.store.set('library',json)
+  state=next
+  say('')
+ }catch{say('Could not save changes. Check storage or remove a saved video.')}
+ finally{writing=false;render()}
+}
+function card(v,hero=false,why=''){
+ const a=add(main,'article','',hero?'hero':'')
+ const play=button(a,'',async()=>{
+  try{await mu.media.play(v.id,{audio:false,title:v.title});say('')}
+  catch{say('Player unavailable. Check Micro playback permissions and try again.')}
+ })
+ play.className='art'
+ play.setAttribute('aria-label','Play '+v.title)
+ const img=add(play,'img','')
+ img.alt=''
+ img.onerror=()=>img.remove()
+ img.src='/video/thumb?id='+encodeURIComponent(v.id)
+ const box=add(a,'div','')
+ add(box,'small',v.channel)
+ add(box,'h3',v.title)
+ if(why)add(box,'p',why)
+ const actions=add(box,'div','','actions')
+ const saved=state.saved.some(x=>x.id===v.id)
+ button(actions,saved?'Saved ✓':'＋ Save',()=>change({...state,saved:saved?state.saved.filter(x=>x.id!==v.id):[v,...state.saved]}),saved).disabled=!ready
+ if(view==='home')button(actions,'Hide',()=>change({...state,hidden:[v.id,...state.hidden].slice(0,150)})).disabled=!ready
+}
+function render(){
+ main.replaceChildren()
+ for(const id of ['home','saved'])$('#'+id).setAttribute('aria-pressed',view===id)
+ if(view!=='home'){
+  const list=view==='saved'?state.saved:results
+  add(main,'h2',view==='saved'?'Saved videos':'Search results')
+  if(!list.length)add(main,'p',view==='saved'?(ready?'Save a pick to watch it here.':'Library unavailable.'):'No videos found.')
+  list.forEach(v=>card(v))
+  return
+ }
+ const picks=edition.picks.filter(v=>!state.hidden.includes(v.id))
+ if(picks.length)add(main,'h2',edition.theme+' · '+edition.date)
+ picks.forEach((v,i)=>card(v,i===0,v.why))
+ add(main,'h2','From Micro')
+ const nav=add(main,'nav','')
+ for(const t of ['All','Dev','Tech','World','Finance','Islam']){
+  button(nav,t,()=>{topic=t;refresh()},topic===t).disabled=busy
+ }
+ const seen=new Set(edition.picks.map(v=>v.id)), channels=new Set()
+ const fav=new Set(state.saved.map(v=>v.category))
+ let count=0
+ for(const v of [...pool].sort((a,b)=>Number(fav.has(b.category))-Number(fav.has(a.category)))){
+  const key=v.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+  if(!key||seen.has(key)||seen.has(v.id)||state.hidden.includes(v.id)||state.saved.some(x=>x.id===v.id))continue
+  if(/#short|#fyp|breaking news|sign up|link in bio|watch live/i.test(v.title))continue
+  if(topic==='All'&&channels.has(v.channel))continue
+  channels.add(v.channel);seen.add(key)
+  card(v,false,fav.has(v.category)?'You saved a '+v.category+' video.':v.category)
+  if(++count===5)break
+ }
+ if(busy)add(main,'p','Finding videos…')
+ else if(!count)add(main,'p','No more picks here. Try a different topic.')
+ if(!busy)button(main,'Refresh',refresh)
+ if(state.hidden.length)button(main,'Restore hidden',()=>change({...state,hidden:[]}))
+}
+async function refresh(){
+ if(busy)return
+ if(ready)say('');busy=true;pool=[];render()
+ try{
+  const data=await mu.service('video','List',topic==='All'?{limit:60}:{category:topic,limit:15})
+  pool=clean(data.items)
+ }catch{if(view==='home')say('Live picks unavailable. Allow Video access and refresh.')}
+ finally{busy=false;render()}
+}
+for(const id of ['home','saved'])$('#'+id).onclick=()=>{serial++;view=id;say('');render()}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ const query=$('input').value.trim()
+ if(!query)return
+ const request=++serial
+ say('Searching…')
+ try{
+  const data=await mu.service('video','Search',{query})
+  if(request!==serial)return
+  results=clean(data.items).slice(0,12)
+  view='search';say('');render()
+ }catch{if(request===serial)say('Search unavailable. Check access or try again later.')}
+}
+async function start(){
+ render()
+ try{
+  const raw=await mu.store.get('library')
+  const data=raw?JSON.parse(raw):state
+  if(!Array.isArray(data.saved)||!Array.isArray(data.hidden))throw Error()
+  state={saved:clean(data.saved),hidden:data.hidden}
+  ready=true
+ }catch{say('Library unavailable. Reload to enable saving.')}
+ await refresh()
+}
+start()
+</script></html>

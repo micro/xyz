@@ -17,6 +17,8 @@ Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, p
 [Browse 100 agents and 11 workflows](SPECIALISTS.md). Workflows describe reusable processes executed by agents. Use Micro's native Agents and Studio → Workflows for everyday work. The optional catalogue runner is archived; existing installations and integrations continue to work.
 
 
+[Reel](reel) pairs a weekly selection of three videos with personal recommendations from Micro Video.
+
 ## Generate an app in Micro Studio
 
 See the [open alternatives product plan](PRODUCTS.md) for the first builds, their definitions and acceptance checks.
