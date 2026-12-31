@@ -27,3 +27,7 @@ Today a connected assistant does the editorial work. All three hosted readers st
 Wave reuses the template and edition split from Brief and the Video service from Reel. The producer owns the weekly sequence. The programmer is a local policy. The host owns playback and advancement. Test starting midway, preserving order across reloads, and declining history access. A play request does not establish listening time.
 
 Run `python3 check_studio.py` to check all three directory layouts and edition slots without executing imported app code. It checks structure only. Each product still needs its own behavioural tests and editorial review.
+
+## Fourth example — Pulse
+
+Pulse consumes a live service and accepts viewer actions. It has no fixed edition or schedule. Separate product structure checks from optional editorial checks. Importing a directory must never grant permission to impersonate the creator or a viewer. Test with simulated writes. Check visibility, private preferences, draft preservation and the confirmation step for public actions.
