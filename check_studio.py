@@ -1,0 +1,24 @@
+"""Check XYZ product structure and edition boundaries without executing product code."""
+from pathlib import Path
+import json
+import re
+
+root = Path(__file__).parent
+def check(name, slot, items):
+    product = root/name
+    for pattern in ("README.md","apps/*/APP.md","agents/*/AGENT.md","workflows/*/WORKFLOW.md"):
+        files = list(product.glob(pattern))
+        if not files or any(not f.read_text().strip() for f in files):
+            raise ValueError(f"{name} missing {pattern}")
+    html, = (product/"apps").glob("*/*.html")
+    body, = re.findall(r'<script(?=[^>]*id="'+slot+r'")(?=[^>]*type="application/json")[^>]*>(.*?)</script>',html.read_text(),re.S)
+    issue = json.loads((product/"edition.json").read_text() if body.strip()=="EDITION_JSON" else body)
+    rows = issue[items]
+    keys = [r.get("id") or r.get("url") for r in rows]
+    if len(rows)!=3 or not all(keys) or len(set(keys))!=3 or not issue["date"]:
+        raise ValueError(f"{name} invalid edition")
+    print(name, issue["date"], len(rows), items)
+
+if __name__=="__main__":
+    for spec in [("reel","edition","picks"),("brief","issue","stories"),("wave","programme","tracks")]:
+        check(*spec)

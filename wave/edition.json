@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-31",
+  "title": "What powers the AI boom?",
+  "intro": "From a local planning meeting to the global economy, follow the energy behind the software.",
+  "tracks": [
+    {
+      "id": "_zIecbHpdcw",
+      "title": "Why the data center you dread might never even be built | Equity Podcast",
+      "channel": "TechCrunch",
+      "note": "Start with a planning problem. What happens when a proposed data centre needs more electricity than the local grid can supply?"
+    },
+    {
+      "id": "dO25yERFnNQ",
+      "title": "Rapidan Energy Group's Scott Modell discusses oil outlook for 2027",
+      "channel": "CNBC Television",
+      "note": "Scott Modell shifts the focus to oil and the forces behind his outlook for 2027."
+    },
+    {
+      "id": "3gbF5YqYdFk",
+      "title": "What’s next for the global economy in 2027? | Counting the Cost",
+      "channel": "Al Jazeera English",
+      "note": "Finish with the wider picture. How do an oil shock and an AI boom play out in the same economy?"
+    }
+  ]
+}

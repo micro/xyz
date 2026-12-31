@@ -1,6 +1,6 @@
 # From an XYZ directory to a running product
 
-Reel and Brief are the first two examples. Studio should treat a top-level directory as the unit of work. Its name is the default slug. Read README.md for purpose, apps/*/APP.md for interfaces, agents/*/AGENT.md for decisions and workflows/*/WORKFLOW.md for triggers and effects.
+Reel, Brief and Wave are the first three examples. Studio should treat a top-level directory as the unit of work. Its name is the default slug. Read README.md for purpose, apps/*/APP.md for interfaces, agents/*/AGENT.md for decisions and workflows/*/WORKFLOW.md for triggers and effects.
 
 | Step | Reel | Brief | Studio responsibility |
 | --- | --- | --- | --- |
@@ -18,6 +18,12 @@ Import a pinned revision and show a plan before provisioning. Resolve each compo
 
 Separate app revisions from dated content. Provide an editor with permission to propose data for one collection only. Validate its schema and provenance and moderate the content independently. Atomically switch the reader to the approved edition. Keep the previous edition if validation, review or delivery fails. Changes to executable code still require app review.
 
-Prove it by importing both directories into a clean workspace, rerunning the import, then delivering a second edition to each while preserving the app revision, visibility, saves and active schedule. Verify a malformed edition leaves readers on the last good version. A creator should see the last successful run, next due time and any decision awaiting them.
+Prove it by importing all three directories into a clean workspace, rerunning the import, then delivering a second edition to each while preserving the app revision, visibility, saves and active schedule. Verify a malformed edition leaves readers on the last good version. A creator should see the last successful run, next due time and any decision awaiting them.
 
-Today a connected assistant does the editorial work. Both hosted readers still embed JSON. These directories describe the intended operations and supply working interfaces. They do not install schedules themselves.
+Today a connected assistant does the editorial work. All three hosted readers still embed JSON. These directories describe the intended operations and supply working interfaces. They do not install schedules themselves.
+
+## Third example — Wave
+
+Wave reuses the template and edition split from Brief and the Video service from Reel. The producer owns the weekly sequence. The programmer is a local policy. The host owns playback and advancement. Test starting midway, preserving order across reloads, and declining history access. A play request does not establish listening time.
+
+Run `python3 check_studio.py` to check all three directory layouts and edition slots without executing imported app code. It checks structure only. Each product still needs its own behavioural tests and editorial review.

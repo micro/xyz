@@ -21,6 +21,8 @@ Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, p
 
 [Brief](brief) connects three reports in one short edition. See [how Studio builds Reel and Brief](STUDIO_PROCESS.md) for the common process and remaining work.
 
+[Wave](wave) programmes spoken-word listening from Micro Video.
+
 ## Generate an app in Micro Studio
 
 See the [open alternatives product plan](PRODUCTS.md) for the first builds, their definitions and acceptance checks.
