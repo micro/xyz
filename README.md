@@ -2,7 +2,13 @@
 
 [Our mission and operating brief](STUDIO.md) · Apps, agents and workflows by Micro XYZ Ltd.
 
-XYZ is the catalogue behind Micro Studio. It contains app definitions, runnable examples, agents and workflows.
+Build, run and distribute apps, agents and workflows using your favourite AI. Micro provides the runtime, storage and services. XYZ contains the definitions, skills and working examples.
+
+**Build with your own AI** · [ChatGPT](integrations/chatgpt) · [Claude](integrations/claude) · [Cursor](integrations/cursor)
+
+Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, pause and reset. Check apps_sdk and give me a free preview using apps_preview.” Try the result without a Micro account. Anyone with the unlisted link can keep a copy for 24 hours. Leave out sensitive data.
+
+[Build an app skill](skills/build-app/SKILL.md) · [Package and test the integrations](integrations)
 
 - [Browse apps](https://micro.mu/apps) to use them on Micro.
 - [Create in Studio](https://micro.mu/studio) or [bring your own assistant](https://micro.mu/developers#own-assistant) to build and share an app.

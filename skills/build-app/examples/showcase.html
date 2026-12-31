@@ -1,0 +1,21 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly showcase</title>
+<style>body{max-width:34rem;margin:auto;padding:1rem;font:17px system-ui}li{padding:12px 0;border-bottom:1px solid #ddd}button{font:inherit;padding:8px}</style>
+<h1>Weekly showcase</h1><button>Load apps</button><p role="status"></p><ol></ol>
+<script>
+const load=document.querySelector('button'),notice=document.querySelector('p'),list=document.querySelector('ol')
+load.onclick=async()=>{
+  load.disabled=true;list.replaceChildren();notice.textContent='Loading…'
+  try{
+    const services=await window.mu.services()
+    if(!services.some(s=>s.name==='apps' && s.methods.includes('showcase')))throw Error()
+    const {items=[]}=await mu.service('apps','Showcase',{})
+    notice.textContent=items.length?'':'No submissions this week.'
+    for(const item of items){
+      const row=document.createElement('li')
+      row.textContent=item.name+' · '+item.votes+' votes'
+      list.append(row)
+    }
+  }catch{notice.textContent='Showcase unavailable. Check service access in the saved app.'}
+  finally{load.disabled=false}
+}
+</script>

@@ -1,0 +1,19 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Packing list</title>
+<style>body{max-width:34rem;margin:2rem auto;padding:1rem;font:18px system-ui}textarea,button{font:inherit;padding:10px}textarea{width:100%;box-sizing:border-box;display:block;margin:12px 0}</style>
+<h1>Packing list</h1><label>One item per line<textarea rows="8" disabled></textarea></label><button disabled>Save</button> <span role="status">Loading…</span>
+<script>
+const items=document.querySelector('textarea'),save=document.querySelector('button'),message=document.querySelector('span')
+async function load(){
+  try{
+    items.value=await window.mu.store.get('packing')||''
+    items.disabled=save.disabled=false;message.textContent=''
+  }catch{message.textContent='Open the saved app while signed in to load your list.'}
+}
+save.onclick=async()=>{
+  save.disabled=items.disabled=true
+  try{await window.mu.store.set('packing',items.value);message.textContent='Saved'}
+  catch{message.textContent='Save failed. Your edits are still here.'}
+  finally{save.disabled=items.disabled=false}
+}
+load()
+</script>

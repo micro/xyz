@@ -1,0 +1,8 @@
+{
+  "name": "micro-studio",
+  "version": "0.1.0",
+  "description": "Build, preview and save web apps on Micro.",
+  "author": {"name": "Micro XYZ Ltd"},
+  "homepage": "https://micro.mu/developers",
+  "repository": "https://github.com/micro/xyz"
+}

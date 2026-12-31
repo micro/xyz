@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "micro-studio",
+  "version": "0.1.0",
+  "description": "Build and preview small web apps on Micro using your own AI.",
+  "author": {"name":"Micro XYZ Ltd","url":"https://micro.mu"},
+  "homepage": "https://micro.mu/developers",
+  "repository": "https://github.com/micro/xyz",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Micro Studio",
+        "shortDescription": "Build and preview web apps",
+        "longDescription": "Write a self-contained HTML app in chat and try it on Micro with a 24-hour unlisted link. Anyone with the link can save a private copy. Keep sensitive information out of previews. Connect your Micro account to manage saved apps.",
+        "developerName": "Micro XYZ Ltd",
+        "category": "Developer Tools",
+        "websiteURL": "https://micro.mu/studio",
+        "supportURL": "https://github.com/micro/xyz/issues",
+        "privacyPolicyURL": "https://micro.mu/privacy",
+        "defaultPrompt": ["Make a focus timer and give me a Micro preview link.","Show which services a saved Micro app can use."]
+      }
+    }
+  }
+}
