@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:16px clamp(12px,4vw,32px) 48px;max-width:820px;color:#17172a;font:15px/1.5 system-ui;background:white}
+header,nav,article,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:18px}b{font-size:29px;letter-spacing:-1.6px;margin-right:auto}
+button{font:600 14px system-ui;color:inherit;border:0;border-radius:24px;background:#f1f1f6;min-height:42px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true],.primary{background:#222139;color:white}button:hover{filter:brightness(.91)}button:disabled{opacity:.45}
+section{position:relative;overflow:hidden;background:linear-gradient(125deg,#161631,#403079 72%,#6652ab);color:white;padding:clamp(18px,4vw,32px);border-radius:20px;isolation:isolate}
+svg{position:absolute;right:0;bottom:0;width:60%;height:100%;z-index:-1;opacity:.45}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.06;letter-spacing:-1.4px;max-width:12em;margin:13px 0}
+section p{max-width:28em;color:#efecff;margin-bottom:20px}section button{color:#191933;background:white;padding:12px 21px}
+h2,small{font:bold 12px system-ui;letter-spacing:1.4px;text-transform:uppercase}h2{margin:26px 0 10px;color:#565571}
+article{border-bottom:1px solid #e8e8ee;align-items:flex-start;padding:17px 0;gap:12px}
+.play{background:#eeebff;color:#49389b;width:44px;padding:0;min-height:44px;font-size:17px}
+.copy{flex:1;min-width:0;overflow-wrap:anywhere}h3{font-size:17px;line-height:1.3;margin:3px 0 6px;letter-spacing:-.25px}p{margin:4px 0;color:#565568}
+.buttons button{padding:7px 12px;min-height:38px}.buttons{margin-top:9px}
+#notice{color:#614195}nav{margin:12px 0}nav button{padding:8px 12px}
+@media(max-width:430px){header button{font-size:13px;padding:8px 10px}header{gap:4px}b{font-size:24px}article{gap:8px}svg{opacity:.24}}
+</style>
+<header><b>Wave</b><button id="radio">Radio</button><button id="queue">Queue</button><button id="recent">Recent</button></header>
+<div id="notice" role="status"></div><main></main>
+<script id="programme" type="application/json">EDITION_JSON</script>
+<script>
+const $=s=>document.querySelector(s), main=$('main'), issue=JSON.parse($('#programme').textContent)
+const stations={Technology:'Tech',Founders:'Dev',World:'World',Business:'Finance',Faith:'Islam'}
+let mode='radio', station='', tracks=[], queue=[], recent=[], loaded=false, busy=false, ready=false, request=0
+const say=t=>$('#notice').textContent=t
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag)
+ el.textContent=text
+ if(cls)el.className=cls
+ parent.append(el)
+ return el
+}
+function btn(parent,label,fn,cls){
+ const b=add(parent,'button',label,cls)
+ b.onclick=fn
+ return b
+}
+function clean(items){
+ const seen=new Set()
+ return items.filter(x=>{
+  if(!x||!/^[a-zA-Z0-9_-]{11}$/.test(x.id)||typeof x.title!=='string'||!x.title.trim()||seen.has(x.id))return false
+  seen.add(x.id);return true
+ }).map(x=>({id:x.id,title:x.title.slice(0,200),channel:String(x.channel||'Micro Video').slice(0,90)}))
+}
+async function play(list,i=0){
+ try{
+  const lineup=list.slice(i).map(({id,title})=>({id,title}))
+  await mu.media.play(lineup[0].id,{audio:true,title:lineup[0].title,queue:lineup})
+  say('')
+ }catch{say('Could not open the audio player. Check media access and try again.')}
+}
+async function save(next){
+ if(busy||!ready)return
+ if(next.length>25)return say('Queue full. Remove a programme first.')
+ busy=true
+ try{
+  const value=clean(next)
+  await mu.store.set('lineup',JSON.stringify(value))
+  queue=value;say('')
+ }catch{say('Could not save the queue. Your previous order is unchanged.')}
+ finally{busy=false;render()}
+}
+function row(t,i,list){
+ const a=add(main,'article','')
+ btn(a,'▶',()=>play(list,i),'play').setAttribute('aria-label','Play '+t.title)
+ const box=add(a,'div','','copy')
+ add(box,'small',String(i+1).padStart(2,'0')+'  /  '+t.channel)
+ add(box,'h3',t.title)
+ if(t.note)add(box,'p',t.note)
+ const controls=add(box,'div','','buttons')
+ const exists=queue.some(x=>x.id===t.id)
+ btn(controls,exists?'Remove from queue':'＋ Queue',()=>save(exists?queue.filter(x=>x.id!==t.id):[...queue,t])).disabled=!ready
+ if(mode==='queue'&&i>0)btn(controls,'Move up',()=>{
+  const next=queue.slice()
+  next.splice(i,1);next.splice(i-1,0,t);save(next)
+ })
+}
+async function tune(name){
+ station=name;tracks=[];const seq=++request;render()
+ if(!name)return
+ try{
+  const data=await mu.service('video','List',{category:stations[name],limit:25})
+  if(seq!==request)return
+  const titles=new Set()
+  tracks=clean(data.items).filter(t=>{
+   const k=t.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+   if(!k||titles.has(k)||/#short|#fyp|link in bio|sign up|trailer/i.test(t.title)||issue.tracks.some(x=>x.id===t.id))return false
+   titles.add(k);return true
+  }).slice(0,5)
+  loaded=true
+ }catch{if(seq!==request)return;loaded=true;say('Station unavailable. Check Video access or try another station.')}
+ render()
+}
+async function historyList(){
+ try{recent=clean((await mu.media.recent()).videos||[]).slice(0,10);if(mode==='recent'){render();if(!recent.length)say('No recent videos found.')}}
+ catch{if(mode==='recent')say('Recent videos unavailable. You can still listen to Radio.')}
+}
+function render(){
+ main.replaceChildren()
+ for(const id of ['radio','queue','recent'])$('#'+id).setAttribute('aria-pressed',mode===id)
+ $('#queue').textContent='Queue'+(queue.length?' '+queue.length:'')
+ if(mode==='recent'){
+  add(main,'h2','Recent on Micro Video')
+  add(main,'p','Include your recent videos from across Micro for this session.')
+  btn(main,'Load recent videos',historyList)
+  recent.forEach(row);return
+ }
+ if(mode==='queue'){
+  add(main,'h2','Your running order')
+  if(queue.length)btn(main,'▶  Play queue',()=>play(queue),'primary')
+  else add(main,'p',ready?'Add a programme from Radio to start your queue.':'Queue unavailable.')
+  queue.forEach(row);return
+ }
+ const hero=add(main,'section','')
+ const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg')
+ svg.setAttribute('viewBox','0 0 360 240');svg.setAttribute('aria-hidden','true')
+ for(let i=0;i<58;i++){
+  const line=document.createElementNS(ns,'rect'),h=12+Math.abs(Math.sin(i*.35)*Math.cos(i*.11))*200
+  for(const [key,value] of Object.entries({x:i*6+9,y:120-h/2,width:3,height:h,rx:2,fill:'#c0b4ff'}))line.setAttribute(key,value)
+  svg.append(line)
+ }
+ hero.append(svg)
+ add(hero,'small','On Wave  /  '+issue.date)
+ add(hero,'h1',issue.title)
+ add(hero,'p',issue.intro)
+ btn(hero,'▶  Listen to all three',()=>play(issue.tracks))
+ add(main,'h2','Stations')
+ const nav=add(main,'nav','')
+ for(const name of ['',...Object.keys(stations)])btn(nav,name||'Programme',()=>{
+  say('');loaded=false;tune(name)
+ }).setAttribute('aria-pressed',station===name)
+ if(!station)issue.tracks.forEach(row)
+ else if(!tracks.length)add(main,'p',loaded?'No more programmes here.':'Tuning in…')
+ else tracks.forEach(row)
+}
+for(const id of ['radio','queue','recent'])$('#'+id).onclick=()=>{mode=id;say('');render()}
+async function start(){
+ render()
+ try{
+  const raw=await mu.store.get('lineup'),data=raw?JSON.parse(raw):[]
+  queue=clean(data)
+  if(queue.length!==data.length)throw Error()
+  ready=true
+ }catch{queue=[];say('Queue storage unavailable. Listening still works.')}
+ render()
+}
+start()
+</script></html>
