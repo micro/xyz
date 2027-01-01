@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scout</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:18px;color:#172c29;background:#fafbf8;font:15px/1.5 system-ui}header{background:#103e39;color:white;padding:22px;border-radius:18px}h1,h2,p{margin:0 0 8px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}small{color:#52655e}header small{color:#abf7b5;letter-spacing:2px}nav,footer,form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,input,a{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #d4dfd9;background:white;color:#103e39;text-decoration:none;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button[aria-pressed=true],a{background:#103e39;color:white}article{background:white;border:1px solid #dde6e1;border-radius:15px;margin-top:12px;padding:18px;overflow-wrap:anywhere}article p:last-of-type{background:#eff6ed;padding:10px;border-radius:8px}#status{margin-top:12px;color:#50655e}button:disabled{opacity:.55}
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:18px;color:#172c29;background:#fafbf8;font:15px/1.5 system-ui}header{background:#103e39;color:white;padding:22px;border-radius:18px}h1,h2,p{margin:0 0 8px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}small{color:#52655e}header small{color:#abf7b5;letter-spacing:2px}nav,footer,form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,input,a{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #d4dfd9;background:white;color:#103e39;text-decoration:none;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button[aria-pressed=true],a{background:#103e39;color:white}article{background:white;border:1px solid #dde6e1;border-radius:15px;margin-top:12px;padding:18px;overflow-wrap:anywhere}article p:last-of-type{background:#eff6ed;padding:10px;border-radius:8px}#status{white-space:pre-line;margin-top:12px;color:#50655e}button:disabled{opacity:.55}
 #jobs{align-items:end}label{flex:1;min-width:150px}label input{display:block;width:100%;margin-top:4px}
 </style>
 <header><small>JOB SEARCH</small><h1>Scout</h1><p>Find your next team. Start with a role or follow an early signal.</p></header>
@@ -44,10 +44,10 @@ async function find(start=0){
    try{await mu.store.set('scout.latest',JSON.stringify(snapshot))}catch{}
    if(id!==request)return
   }
-  roleStatus=total+' matches · '+data.boards+' boards checked '+checked.toLocaleString()+'. Confirm availability with the employer.'
- }catch{
+  roleStatus=total+' matches · '+data.boards+' boards checked\nLast successful scan: '+checked.toLocaleString()+'\nThe index refreshes every 6 hours. Confirm availability with the employer.'
+ }catch(err){
   if(id!==request)return
-  offset=0;roles=[];total=0;roleStatus='Employer boards unavailable. Try Find roles again shortly. Your shortlist is still available.'
+  offset=0;roles=[];total=0;roleStatus=/refreshing/i.test(err.message)?'First board scan in progress. Try Find roles again shortly.':/declined|permission/i.test(err.message)?'Allow access to search employer boards.':'Employer boards unavailable. Try Find roles again shortly. Your shortlist is still available.'
   if(snapshot?.role===state.role&&snapshot.location===state.location&&Array.isArray(snapshot.roles)&&Date.now()-Date.parse(snapshot.checked)<86400000){
    roles=snapshot.roles.filter(x=>x&&safe(x.url)).slice(0,20)
    roleStatus='Showing saved results from '+new Date(snapshot.checked).toLocaleString()+'. Refresh failed. Check availability at source.'
@@ -99,7 +99,7 @@ function render(){
  control(kept?'Unsave':'Save',{saved:kept?rest:[x,...rest]})
  if(!kept)control('Dismiss',{hidden:[x.url,...state.hidden].slice(0,150)})
  }
- if(!items.length&&(mode!=='Roles'||!roleStatus.startsWith('Employer boards unavailable'))&&!statusLine.textContent.includes('…'))add(main,'p',mode==='Saved'?'Save a role or signal to revisit it here.':mode==='Signals'?'No matches. Try broader topics.':'No remaining roles.')
+ if(!items.length&&(mode!=='Roles'||roleStatus.includes('Last successful scan:')||roleStatus.startsWith('Showing saved results'))&&!statusLine.textContent.includes('…'))add(main,'p',mode==='Saved'?'Save a role or signal to revisit it here.':mode==='Signals'?'No matches. Try broader topics.':'No remaining roles.')
  if(mode==='Roles'){
   if(offset>0)add(main,'button','Previous').onclick=()=>find(offset-20)
   if(offset+20<total)add(main,'button','Next').onclick=()=>find(offset+20)
