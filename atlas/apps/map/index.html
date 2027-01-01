@@ -34,7 +34,7 @@ ol{padding-left:24px}li::marker{font-weight:bold;color:#14665c}.saved{width:100%
 <div id="tiles"></div><svg id="track" aria-hidden="true"></svg><div id="pin" hidden></div>
 <div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Return to selection" title="Return to selection">◎</button></div>
 <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
-<div id="gap" hidden>Some map tiles are unavailable.</div>
+<div id="gap" hidden><span></span> <button id="retry" type="button">Retry</button></div>
 </section>
 <aside>
 <header><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#104c49"/><path fill="white" d="M8 30 20 6l12 24-12-6Z"/><circle fill="#ff9965" cx="20" cy="30" r="3"/></svg><h1>Atlas</h1></header>
@@ -57,26 +57,61 @@ const point=([x,y])=>({lon:((x%1+1)%1)*360-180,lat:Math.atan(Math.sinh(Math.PI*(
 const delta=x=>x-Math.round(x)
 const coords=p=>p.lat.toFixed(5)+', '+p.lon.toFixed(5)
 let place={name:'London',lat:51.5074,lon:-.1278},center=project(place),zoom=12,path=[],tab='',serial=0,saved=[],writable=false,writing=false
+function tile(img,z,x,y,check){
+ const n=2**z
+ const row=lat=>Math.floor((1-Math.asinh(Math.tan(lat*rad))/Math.PI)*n/2)
+ const uk=z>=7&&x>=Math.floor(171*n/360)&&x<=Math.floor(182*n/360)&&y>=row(61)&&y<=row(49)
+ const bridge=typeof mu!=='undefined'&&typeof mu.mapTile==='function'&&!guest
+ const sources=['world']
+ if(bridge)sources.push('world-auth')
+ if(uk)sources.push(bridge?'road-auth':'road')
+ let reason='Map tiles unavailable.'
+ async function next(){
+  if(!img.isConnected)return
+  const source=sources.shift()
+  if(!source){
+   img.dataset.error=reason;img.style.visibility='hidden';check();return
+  }
+  const style=source.split('-')[0]
+  if(style==='road')$('#credit').textContent='© OpenStreetMap contributors · Contains OS data © Crown copyright and database rights'
+  if(source===style){img.src='/maps/tiles/'+style+'/'+z+'/'+x+'/'+y+'.png';return}
+  try{
+   const blob=await mu.mapTile(z,x,y,style)
+   if(!img.isConnected)return
+   img.src=img.objectURL=URL.createObjectURL(blob)
+  }catch(e){
+   if(/429/.test(e.message)){reason='Map request limit reached. Try later.';sources.length=0}
+   if(/declined|sign in/i.test(e.message)){reason='Map access needed. Reload to allow tiles.';sources.length=0}
+   next()
+  }
+ }
+ function release(){if(img.objectURL){URL.revokeObjectURL(img.objectURL);img.objectURL=null}}
+ img.onload=release;img.onerror=()=>{release();next()};next()
+}
+$('#retry').onclick=()=>{tiles.querySelectorAll('[data-error]').forEach(i=>i.remove());draw()}
 function draw(){
  const w=map.clientWidth,h=map.clientHeight,n=2**zoom,size=n*256
  const left=center[0]*size-w/2,top=center[1]*size-h/2
  const screen=p=>{const [x,y]=project(p);return [w/2+delta(x-center[0])*size,y*size-top]}
  const old=new Map([...tiles.children].map(i=>[i.dataset.key,i]))
- function check(){ $('#gap').hidden=!tiles.querySelector('[data-error]') }
+ function check(){
+  const failed=tiles.querySelector('[data-error]')
+  $('#gap').hidden=!failed
+  if(failed)$('#gap span').textContent=guest?'Sign in to load new map tiles.':failed.dataset.error
+ }
  for(let x=Math.floor(left/256);x<(left+w)/256;x++){
   for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,(top+h)/256);y++){
    const key=[zoom,x,y].join('/')
    let img=old.get(key)
    if(!img){
     img=new Image();img.alt='';img.dataset.key=key
-    img.onerror=()=>{img.dataset.error='1';img.style.visibility='hidden';check()}
-    img.src='/maps/tiles/world/'+zoom+'/'+((x%n+n)%n)+'/'+y+'.png'
     tiles.append(img)
+    tile(img,zoom,((x%n+n)%n),y,check)
    }
    old.delete(key);img.style.left=Math.round(256*x-left)+'px';img.style.top=Math.round(256*y-top)+'px'
   }
  }
- old.forEach(i=>i.remove());check()
+ old.forEach(i=>{if(i.objectURL)URL.revokeObjectURL(i.objectURL);i.remove()});check()
  const [x,y]=screen(place);pin.hidden=tab==='Directions'||path.length>0;pin.style.left=x+'px';pin.style.top=y+'px'
  track.replaceChildren()
  if(!path.length)return
@@ -153,18 +188,39 @@ function view(name){
  }else statusLine.textContent='Enter place names or latitude, longitude.'
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(b.textContent))
+function forecast(data){
+ const f=data?.forecast??data
+ const c=f?.Current
+ if(c&&Number.isFinite(c.TempC))return [Math.round(c.TempC)+'°C',c.Description].filter(Boolean).join(' · ')
+ const text=typeof data==='string'?data:data?.summary||data?.text
+ if(typeof text!=='string'||/^Weather is unavailable/i.test(text))return ''
+ return text.split('\n').filter(line=>!/^Weather for |^Calendar rule|^Current request/.test(line)).slice(0,2).join('\n')
+}
 async function nearby(kind){
  const id=++serial,box=$('#info'),args={lat:place.lat,lon:place.lon}
  box.replaceChildren();statusLine.textContent='Checking…'
  try{
   const weather=kind==='weather'
-  const data=weather?await mu.service('weather','Forecast',args):await mu.service('transit','Nearby',args)
+  let value
+  if(weather){
+   if(typeof mu.weather==='function'){
+    try{value=forecast(await mu.weather(args))}catch{}
+   }
+   if(id!==serial)return
+   if(!value)value=forecast(await mu.service('weather','Forecast',args))
+  }else{
+   const data=await mu.service('transit','Nearby',args)
+   value=typeof data==='string'?data:data.text
+  }
   if(id!==serial)return
-  const value=weather?data.summary:data.text
   if(typeof value!=='string'||!value.trim())throw Error()
   statusLine.textContent=weather?'Local weather':'Nearby public transport'
   for(const line of value.split('\n').slice(0,weather?2:8))if(line)add('p',line,box)
- }catch{if(id===serial)statusLine.textContent='No data available here. Check service access or try another place.'}
+ }catch(e){
+  if(id!==serial)return
+  const subject=kind==='weather'?'Weather':'Nearby stops'
+  statusLine.textContent=/declined|permission|sign in/i.test(e.message)?subject+' needs your permission.':/credit|quota/i.test(e.message)?subject+' requires available credits.':subject+' unavailable. Try again shortly.'
+ }
 }
 function parse(text){
  const m=text.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/)

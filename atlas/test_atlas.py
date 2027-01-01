@@ -59,6 +59,12 @@ with sync_playwright() as pw:
         expect(page.locator('#info')).to_contain_text('Station')
         click('Weather')
         expect(page.locator('#info')).to_contain_text('rain')
+        page.evaluate("mu.weather=async()=>({forecast:{Current:{TempC:0,Description:'Snow'}}})")
+        click('Weather')
+        expect(page.locator('#info')).to_contain_text('0°C')
+        page.evaluate("mu.weather=async()=>({error:'Failed'})")
+        click('Weather')
+        expect(page.locator('#info')).to_contain_text('rain')
         click('Save')
         expect(page.locator('#save')).to_have_text('Remove')
         page.reload()
@@ -93,6 +99,17 @@ with sync_playwright() as pw:
         click('Remove')
         expect(page.locator('#save')).to_have_text('Save')
         assert page.evaluate("JSON.parse(localStorage['atlas.places']).length") == 0
+        page.route("**/maps/tiles/world/**", lambda r:r.abort())
+        click('Zoom in')
+        page.wait_for_function("Array.from(document.images).every(i=>i.src.includes('/road/')&&i.naturalWidth>0)")
+        expect(page.locator('#gap')).to_be_hidden()
+        page.evaluate("""window.count=0;mu.mapTile=async()=>{
+            count++
+            return new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>'],{type:'image/svg+xml'})
+        }""")
+        click('Zoom in')
+        page.wait_for_function("count>0 && Array.from(document.images).every(i=>i.src.startsWith('blob:')&&i.naturalWidth>0)")
+        expect(page.locator('#gap')).to_be_hidden()
         assert not errors, errors
         page.close()
         print('PASS', width)
