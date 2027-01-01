@@ -44,5 +44,7 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Refresh').click()
     expect(page.locator('article h3').first).to_have_text(title)
     expect(page.locator('main')).to_contain_text('Video feed unavailable')
+    page.get_by_role('button',name='Tech',exact=True).click()
+    expect(page.locator('article h3').first).to_have_text(title)
     assert not errors, errors
     browser.close()

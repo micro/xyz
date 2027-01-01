@@ -122,8 +122,8 @@ function render(){
 }
 function showArchive(count){
  const picks=edition.picks.filter(v=>!state.hidden.includes(v.id))
- if(picks.length&&topic==='All')add(main,'h2','Archive · '+edition.theme+' · '+edition.date)
- if(topic==='All')picks.forEach((v,i)=>card(v,!count&&i===0,v.why))
+ if(picks.length&&(topic==='All'||failed))add(main,'h2','Archive · '+edition.theme+' · '+edition.date)
+ if(topic==='All'||failed)picks.forEach((v,i)=>card(v,!count&&i===0,v.why))
 }
 async function refresh(){
  if(busy)return
