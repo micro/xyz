@@ -1,0 +1,7 @@
+Build Atlas, a mobile map for finding a place, planning a journey and checking the destination. Start in London without requesting device location. Use a full map next to a narrow panel on desktop and above it at 320px. Offer Explore, Directions and Saved.
+
+Use native HTML and JavaScript. Position visible 256px Web Mercator image tiles from /maps/tiles/world/{z}/{x}/{y}.png with integer zoom 2–19, longitude wrapping and latitude clamping. Credit OpenStreetMap contributors. Support pan, zoom, recenter and dropping a pin. Keep text results usable when tiles fail.
+
+Use mu.service('places','Geocode',{address}). Parse the final “ — latitude, longitude” from response.text. Accept coordinate inputs. For mu.service('routes','Directions',{from,to,mode}) support walk, cycle, drive and transit. Replace names with from_lat/from_lon or to_lat/to_lon for pins. Render summary and instructions safely as text. Fit the returned shape of {Lat,Lon} points to the map, clear stale routes and label estimates without drawing invented lines. Show nearby stops with mu.service('transit','Nearby',{lat,lon}).text and local conditions with mu.service('weather','Forecast',{lat,lon}).summary after awaiting the responses.
+
+Persist named places privately with mu.store.get('atlas.places') and mu.store.set('atlas.places',JSON.stringify(places)). Keep search usable without storage. No external scripts, tracking, location sharing or background work. Test mobile layout, unavailable services, reversed journeys and saved places after reload.
