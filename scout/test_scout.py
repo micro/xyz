@@ -22,6 +22,15 @@ with sync_playwright() as pw:
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     expect(p.locator('#status')).to_contain_text('2 boards checked')
     expect(p.locator('#status')).to_contain_text('Last successful scan:')
+    link=p.locator('footer a').first
+    expect(link).to_have_attribute('href','https://example.org/Platform')
+    p.evaluate("() => {mu.openJob=async url=>{window.opened=url;return true}}")
+    link.click()
+    assert p.evaluate('window.opened')=='https://example.org/Platform'
+    assert len(b.contexts[0].pages)==1
+    p.evaluate("() => {mu.openJob=async()=>{throw Error('Expired')}}")
+    link.click()
+    expect(p.locator('details[open] input')).to_have_value('https://example.org/Platform')
     p.locator('#titles').fill('Product, CTO')
     p.locator('#places').fill('Remote, UK')
     click('Find roles')
