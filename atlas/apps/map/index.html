@@ -121,30 +121,32 @@ map.onpointerup=e=>{
 function add(tag,value,parent=detail){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
 function button(name,fn,parent){const b=add('button',name,parent);b.onclick=fn;return b}
 function choose(p){place=p;center=project(p);view('Explore')}
+const isSaved=()=>saved.some(p=>coords(p)===coords(place))
+const guest=typeof mu!=='undefined'&&mu.store?.temporary===true
+const storageMessage=guest?'Sign in to save places across visits.':'Saved places unavailable.'
 function view(name){
  serial++;tab=name;path=[];draw()
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)))
  search.hidden=name!=='Explore';journey.hidden=name!=='Directions';detail.replaceChildren()
  statusLine.textContent=''
  if(name==='Saved'){
-  statusLine.textContent=!writable?'Saved places unavailable.':saved.length?'Saved on your account.':'Select a place and choose Save.'
+  statusLine.textContent=!writable?storageMessage:saved.length?'Saved on your account.':'Select a place and choose Save.'
   for(const p of saved)button(p.name+' · '+coords(p),()=>choose(p)).className='saved'
  }else if(name==='Explore'){
   statusLine.textContent='Search or tap the map to drop a pin.'
   add('h2',place.name);add('small',coords(place))
   const row=add('div','');row.className='row'
   button('Route here',()=>{to.value=coords(place);view('Directions');from.focus()},row).className='primary'
-  const kept=saved.some(p=>coords(p)===coords(place))
-  const save=button(kept?'Remove':'Save',async()=>{
-   if(writing)return
-   const next=kept?saved.filter(p=>coords(p)!==coords(place)):[place,...saved]
+  const save=button(isSaved()?'Remove':'Save',async()=>{
+   if(!writable||writing)return
+   const next=isSaved()?saved.filter(p=>coords(p)!==coords(place)):[place,...saved]
    if(next.length>100){statusLine.textContent='Remove a saved place first (100 maximum).';return}
    writing=true;save.disabled=true
    try{await mu.store.set('atlas.places',JSON.stringify(next));saved=next;if(tab!=='Directions')view(tab)}
    catch{statusLine.textContent='Could not update saved places.'}
    finally{writing=false;const b=$('#save');if(b)b.disabled=!writable}
   },row);save.id='save';save.disabled=!writable||writing
-  if(!writable)add('small','Saving unavailable.').id='storage-note'
+  if(!writable)add('small',storageMessage).id='storage-note'
   const extra=add('div','');extra.className='row'
   button('Nearby stops',()=>nearby('stops'),extra);button('Weather',()=>nearby('weather'),extra)
   add('div','').id='info'
@@ -209,12 +211,13 @@ journey.onsubmit=async e=>{
 new ResizeObserver(draw).observe(map)
 view('Explore')
 async function loadSaved(){
+ if(guest)return
  try{
   const raw=await mu.store.get('atlas.places'),list=raw?JSON.parse(raw):[]
   if(!Array.isArray(list)||!list.every(p=>valid(p)&&typeof p.name==='string'))return
   saved=list;writable=true
   if(tab==='Saved')view(tab)
-  else if(tab==='Explore'){const b=$('#save');if(b){b.disabled=false;$('#storage-note')?.remove()}}
+  else if(tab==='Explore'){const b=$('#save');if(b){b.textContent=isSaved()?'Remove':'Save';b.disabled=writing;$('#storage-note')?.remove()}}
  }catch{}
 }
 loadSaved()

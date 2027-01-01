@@ -31,7 +31,10 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":width,"height":height})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.add_init_script(mock)
+        page.add_init_script(mock + """
+        if(location.pathname==='/delayed')mu.store.get=k=>new Promise(resolve=>{
+            window.finishRead=()=>resolve(localStorage[k])
+        })""")
         if os.getenv('ATLAS_RESPONSE'):
             page.add_init_script('window.routeFixture='+Path(os.environ['ATLAS_RESPONSE']).read_text())
         page.route("**/maps/tiles/**", lambda route: route.fulfill(
@@ -78,7 +81,29 @@ with sync_playwright() as pw:
         click('Remove')
         click('Saved')
         expect(page.locator('.saved')).to_have_count(0)
+        click('Explore')
+        page.reload()
+        click('Save')
+        expect(page.locator('#save')).to_have_text('Remove')
+        page.route("https://atlas.test/delayed", lambda r:r.fulfill(path=root/'apps/map/index.html',content_type='text/html'))
+        page.goto("https://atlas.test/delayed")
+        expect(page.locator('#save')).to_be_disabled()
+        page.evaluate('finishRead()')
+        expect(page.locator('#save')).to_have_text('Remove')
+        click('Remove')
+        expect(page.locator('#save')).to_have_text('Save')
+        assert page.evaluate("JSON.parse(localStorage['atlas.places']).length") == 0
         assert not errors, errors
         page.close()
         print('PASS', width)
+    guest = browser.new_page()
+    guest.add_init_script(mock + "mu.store.temporary=true;")
+    guest.route("https://atlas.test/", lambda r:r.fulfill(path=root/'apps/map/index.html',content_type='text/html'))
+    guest.route("**/maps/tiles/**", lambda r:r.abort())
+    guest.goto("https://atlas.test/")
+    expect(guest.locator('#save')).to_be_disabled()
+    expect(guest.locator('#storage-note')).to_contain_text('Sign in')
+    guest.get_by_role('button',name='Saved',exact=True).click()
+    expect(guest.locator('#status')).to_contain_text('Sign in')
+    print('PASS guest')
     browser.close()
