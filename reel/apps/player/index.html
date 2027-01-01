@@ -30,6 +30,7 @@ small,#status,p{color:#626267;overflow-wrap:anywhere}p{margin:6px 0 12px}
 </script>
 <script>
 const $=s=>document.querySelector(s), main=$('main'), edition=JSON.parse($('#edition').textContent)
+let lastCheck=0,failed=false
 let state={saved:[],hidden:[]}, ready=false, writing=false, view='home', pool=[], results=[], serial=0, topic='All', busy=false
 const say=s=>$('#status').textContent=s
 function add(parent,tag,text,cls){
@@ -48,7 +49,7 @@ function button(parent,label,fn,active){
 function clean(items){
  const seen=new Set()
  return items.filter(v=>v && /^[\w-]{11}$/.test(v.id) && v.title && !seen.has(v.id) && seen.add(v.id))
- .map(v=>({id:v.id,title:String(v.title).slice(0,180),channel:String(v.channel||'Video').slice(0,80),category:String(v.category||'Other').slice(0,32)}))
+ .map(v=>({id:v.id,published:typeof v.published==='string'?v.published.slice(0,35):'',title:String(v.title).slice(0,180),channel:String(v.channel||'Video').slice(0,80),category:String(v.category||'Other').slice(0,32)}))
 }
 async function change(next){
  if(!ready||writing)return
@@ -75,7 +76,7 @@ function card(v,hero=false,why=''){
  img.onerror=()=>img.remove()
  img.src='/video/thumb?id='+encodeURIComponent(v.id)
  const box=add(a,'div','')
- add(box,'small',v.channel)
+ add(box,'small',v.channel+(Number.isFinite(Date.parse(v.published))?' · '+new Date(v.published).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''))
  add(box,'h3',v.title)
  if(why)add(box,'p',why)
  const actions=add(box,'div','','actions')
@@ -93,41 +94,52 @@ function render(){
   list.forEach(v=>card(v))
   return
  }
- const picks=edition.picks.filter(v=>!state.hidden.includes(v.id))
- if(picks.length)add(main,'h2',edition.theme+' · '+edition.date)
- picks.forEach((v,i)=>card(v,i===0,v.why))
- add(main,'h2','From Micro')
+ add(main,'h2','Latest videos')
+ if(!busy)button(main,'Refresh',refresh)
  const nav=add(main,'nav','')
  for(const t of ['All','Dev','Tech','World','Finance','Islam']){
   button(nav,t,()=>{topic=t;refresh()},topic===t).disabled=busy
  }
  const seen=new Set(edition.picks.map(v=>v.id)), channels=new Set()
  const fav=new Set(state.saved.map(v=>v.category))
+ const rank=v=>(Date.parse(v.published)||0)+(fav.has(v.category)?3600000:0)
  let count=0
- for(const v of [...pool].sort((a,b)=>Number(fav.has(b.category))-Number(fav.has(a.category)))){
+ for(const v of [...pool].sort((a,b)=>rank(b)-rank(a))){
   const key=v.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
   if(!key||seen.has(key)||seen.has(v.id)||state.hidden.includes(v.id)||state.saved.some(x=>x.id===v.id))continue
   if(/#short|#fyp|breaking news|sign up|link in bio|watch live/i.test(v.title))continue
   if(topic==='All'&&channels.has(v.channel))continue
   channels.add(v.channel);seen.add(key)
-  card(v,false,fav.has(v.category)?'You saved a '+v.category+' video.':v.category)
+  card(v,count===0,fav.has(v.category)?'You saved a '+v.category+' video.':v.category)
   if(++count===5)break
  }
  if(busy)add(main,'p','Finding videos…')
+ else if(failed)add(main,'p','Video feed unavailable. Check access and try Refresh.')
  else if(!count)add(main,'p','No more picks here. Try a different topic.')
- if(!busy)button(main,'Refresh',refresh)
+ if(!busy)showArchive(count)
+
  if(state.hidden.length)button(main,'Restore hidden',()=>change({...state,hidden:[]}))
+}
+function showArchive(count){
+ const picks=edition.picks.filter(v=>!state.hidden.includes(v.id))
+ if(picks.length&&(topic==='All'||failed))add(main,'h2','Archive · '+edition.theme+' · '+edition.date)
+ if(topic==='All'||failed)picks.forEach((v,i)=>card(v,!count&&i===0,v.why))
 }
 async function refresh(){
  if(busy)return
  if(ready)say('');busy=true;pool=[];render()
  try{
   const data=await mu.service('video','List',topic==='All'?{limit:60}:{category:topic,limit:15})
-  pool=clean(data.items)
- }catch{if(view==='home')say('Live picks unavailable. Allow Video access and refresh.')}
+  pool=clean(data.items);lastCheck=Date.now();failed=false
+ }catch{failed=true}
  finally{busy=false;render()}
 }
-for(const id of ['home','saved'])$('#'+id).onclick=()=>{serial++;view=id;say('');render()}
+function resume(){
+ if(!document.hidden&&view==='home'&&Date.now()-lastCheck>300000)refresh()
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
+document.addEventListener('visibilitychange',resume)
+for(const id of ['home','saved'])$('#'+id).onclick=()=>{serial++;view=id;say('');render();resume()}
 $('form').onsubmit=async e=>{
  e.preventDefault()
  const query=$('input').value.trim()
@@ -142,7 +154,7 @@ $('form').onsubmit=async e=>{
  }catch{if(request===serial)say('Search unavailable. Check access or try again later.')}
 }
 async function start(){
- render()
+ busy=true;render()
  try{
   const raw=await mu.store.get('library')
   const data=raw?JSON.parse(raw):state
@@ -150,7 +162,7 @@ async function start(){
   state={saved:clean(data.saved),hidden:data.hidden}
   ready=true
  }catch{say('Library unavailable. Reload to enable saving.')}
- await refresh()
+ busy=false;await refresh()
 }
 start()
 </script></html>
