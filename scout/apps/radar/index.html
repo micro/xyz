@@ -1,18 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scout</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:18px;color:#172c29;background:#fafbf8;font:15px/1.5 system-ui}header{background:#103e39;color:white;padding:22px;border-radius:18px}h1,h2,p{margin:0 0 8px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}small{color:#52655e}header small{color:#abf7b5;letter-spacing:2px}nav,footer,form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,input,a{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #d4dfd9;background:white;color:#103e39;text-decoration:none;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button[aria-pressed=true],a{background:#103e39;color:white}article{background:white;border:1px solid #dde6e1;border-radius:15px;margin-top:12px;padding:18px;overflow-wrap:anywhere}article p:last-of-type{background:#eff6ed;padding:10px;border-radius:8px}#status{margin-top:12px;color:#50655e}button:disabled{opacity:.55}
+#jobs{align-items:end}label{flex:1;min-width:150px}label input{display:block;width:100%;margin-top:4px}
 </style>
-<header><small>LONDON / ENGINEERING</small><h1>Scout</h1><p>Find your next team. Start with a role or follow an early signal.</p></header>
+<header><small>JOB SEARCH</small><h1>Scout</h1><p>Find your next team. Start with a role or follow an early signal.</p></header>
 <nav aria-label="Views"></nav><form style="display:none"><input aria-label="Topics separated by commas" maxlength="160"><button>Scan news</button></form>
+<form id="jobs">
+<label>Job titles<input id="titles" maxlength="160" placeholder="Engineer, Product Manager"></label>
+<label>Locations<input id="places" maxlength="160" placeholder="London, Remote"></label>
+<button>Find roles</button></form>
+<small id="hint">Separate alternatives with commas. Leave blank for all.</small>
 <p id="status" role="status"></p><main></main>
 <script>
-const roles=[
-['Volta','Platform Engineer','The team operates large GPU clusters.','Ask how engineers deploy workloads across clusters and where a common service interface would help.','volta/d4f287cd-9937-45c1-813d-15f31812e863'],
-['Neuphonic','Infrastructure / Platform Engineer','The company builds voice AI for both cloud and on-device inference.','Bring a concrete example of reducing latency across networked services. Ask how they measure time to first audio.','neuphonic/50becba1-ff61-4a7b-8e44-59f4b7a4adc5'],
-['Cogna','Platform Engineer','Cogna builds AI software for organisations managing complex infrastructure.','Show how a shared developer platform helped you turn a repeated integration into a reusable service.','cogna/1257cfb8-ce71-47ed-9691-7bc436f288fd']
-].map(([org,title,why,action,path])=>({org,title,why,action,url:'https://jobs.ashbyhq.com/'+path+'/',role:true}))
+let snapshot=null,roles=[],roleStatus='',offset=0,total=0,request=0
 const $=s=>document.querySelector(s), main=$('main'),statusLine=$('#status'),input=$('input')
-let mode='Roles',state={topics:'AI infrastructure, developer tools, Golang, platform engineering',saved:[],hidden:[]},news=[],message='',ready=false,busy=false,serial=0
+let mode='Roles',state={role:'Engineer',location:'London',topics:'AI infrastructure, developer tools, Golang, platform engineering',saved:[],hidden:[]},news=[],message='',ready=false,busy=false,serial=0
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function safe(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
 async function save(patch){
@@ -21,6 +23,43 @@ async function save(patch){
  try{await mu.store.set('scout',JSON.stringify(next));state=next;return true}
  catch{statusLine.textContent='Could not save. Try again.';return false}
  finally{busy=false}
+}
+async function find(start=0){
+ const id=++request
+ roleStatus='Checking employer boards…';roles=[];total=0;render()
+ try{
+  const data=await mu.service('web','Jobs',{role:state.role,location:state.location,offset:start,limit:20})
+  if(id!==request)return
+  const checked=new Date(data.checked)
+  if(!Array.isArray(data.items)||!Number.isInteger(data.boards)||data.boards<1||!Number.isFinite(checked.getTime()))throw Error()
+  const seen=new Set()
+  for(const row of data.items){
+   if(!row?.company||!row.title||!safe(row.url)||seen.has(row.url))continue
+   seen.add(row.url)
+   roles.push({role:true,org:row.company,title:row.title,location:row.location||'Location unspecified',url:row.url})
+  }
+  offset=start;total=Number(data.total)||0
+  if(start===0&&ready){
+   snapshot={role:state.role,location:state.location,checked:data.checked,roles}
+   try{await mu.store.set('scout.latest',JSON.stringify(snapshot))}catch{}
+   if(id!==request)return
+  }
+  roleStatus=total+' matches · '+data.boards+' boards checked '+checked.toLocaleString()+'. Confirm availability with the employer.'
+ }catch{
+  if(id!==request)return
+  offset=0;roles=[];total=0;roleStatus='Employer boards unavailable. Try Find roles again shortly. Your shortlist is still available.'
+  if(snapshot?.role===state.role&&snapshot.location===state.location&&Array.isArray(snapshot.roles)&&Date.now()-Date.parse(snapshot.checked)<86400000){
+   roles=snapshot.roles.filter(x=>x&&safe(x.url)).slice(0,20)
+   roleStatus='Showing saved results from '+new Date(snapshot.checked).toLocaleString()+'. Refresh failed. Check availability at source.'
+  }
+ }
+ render()
+}
+$('#jobs').onsubmit=async e=>{
+ e.preventDefault()
+ const patch={role:$('#titles').value.trim(),location:$('#places').value.trim()}
+ if(ready){if(!await save(patch))return}else Object.assign(state,patch)
+ find()
 }
 async function scan(){
  const id=++serial
@@ -48,17 +87,23 @@ function render(){
  b.onclick=()=>{mode=name;if(name==='Signals')scan();else render()}
  }
  $('form').style.display=mode==='Signals'?'flex':'none'
- statusLine.textContent=mode==='Roles'?'London listings selected 1 Jan 2027 · Check availability at source.':mode==='Signals'?message:'Your shortlist'
+ $('#jobs').style.display=mode==='Roles'?'flex':'none'
+ $('#hint').hidden=mode!=='Roles'
+ statusLine.textContent=mode==='Roles'?roleStatus:mode==='Signals'?message:'Your shortlist'
  const items=(mode==='Saved'?state.saved:mode==='Roles'?roles:news).filter(x=>safe(x.url)&&!state.hidden.includes(x.url))
  for(const x of items){
- const a=add(main,'article','');add(a,'small',x.org+' · '+(x.role?'London':'Signal'));add(a,'h2',x.title);add(a,'p',x.why);add(a,'p',x.action)
+ const a=add(main,'article','');add(a,'small',x.org+' · '+(x.role?(x.location||'London'):'Signal'));add(a,'h2',x.title);if(x.why)add(a,'p',x.why);if(x.action)add(a,'p',x.action)
  const f=add(a,'footer',''),link=add(f,'a',x.role?'View role ↗':'Read source ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer'
  const kept=state.saved.some(y=>y.url===x.url),rest=state.saved.filter(y=>y.url!==x.url)
  function control(label,patch){const b=add(f,'button',label);b.disabled=!ready;b.onclick=async()=>{if(await save(patch))render()}}
  control(kept?'Unsave':'Save',{saved:kept?rest:[x,...rest]})
  if(!kept)control('Dismiss',{hidden:[x.url,...state.hidden].slice(0,150)})
  }
- if(!items.length&&!statusLine.textContent.includes('…'))add(main,'p',mode==='Saved'?'Save a role or signal to revisit it here.':mode==='Signals'?'No matches. Try broader topics.':'No remaining roles.')
+ if(!items.length&&(mode!=='Roles'||!roleStatus.startsWith('Employer boards unavailable'))&&!statusLine.textContent.includes('…'))add(main,'p',mode==='Saved'?'Save a role or signal to revisit it here.':mode==='Signals'?'No matches. Try broader topics.':'No remaining roles.')
+ if(mode==='Roles'){
+  if(offset>0)add(main,'button','Previous').onclick=()=>find(offset-20)
+  if(offset+20<total)add(main,'button','Next').onclick=()=>find(offset+20)
+ }
  if(state.hidden.length)add(main,'button','Restore dismissed').onclick=async()=>{if(await save({hidden:[]}))render()}
  if(!ready)statusLine.textContent+=' Saving unavailable.'
 }
@@ -66,8 +111,11 @@ $('form').onsubmit=async e=>{e.preventDefault();const topics=input.value.trim();
  if(!ready)state.topics=topics;else if(!await save({topics}))return
  news=[];scan()}
 async function start(){
- try{const raw=await mu.store.get('scout');if(raw){const s=JSON.parse(raw);if(!Array.isArray(s.saved)||!Array.isArray(s.hidden)||typeof s.topics!=='string')throw Error();state=s}ready=true}catch{}
- input.value=state.topics;render()
+ try{const raw=await mu.store.get('scout');if(raw){const s=JSON.parse(raw);if(!Array.isArray(s.saved)||!Array.isArray(s.hidden)||typeof s.topics!=='string')throw Error();state={...state,...s,saved:s.saved.filter(x=>x&&safe(x.url))}}ready=true}catch{}
+ try{snapshot=JSON.parse(await mu.store.get('scout.latest'))}catch{}
+ input.value=state.topics
+ $('#titles').value=state.role;$('#places').value=state.location
+ await find()
 }
 start()
 </script></html>

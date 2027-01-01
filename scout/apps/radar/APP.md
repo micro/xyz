@@ -1,1 +1,1 @@
-Show London engineering roles, news signals and a private shortlist. Use News.List and scoped storage. Never present an article as a vacancy. Keep source links and let readers restore dismissed entries.
+Find roles by title and location via Web.Jobs. Default to Engineer in London. Support comma-separated alternatives, paging and a private shortlist. Show board coverage and the check timestamp. Keep News.List signals separate from vacancies. Never apply or contact employers.
