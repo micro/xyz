@@ -21,6 +21,7 @@ with sync_playwright() as pw:
     expect(p.locator('article')).to_have_count(3)
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     expect(p.locator('#status')).to_contain_text('2 boards checked')
+    expect(p.locator('#status')).to_contain_text('Last successful scan:')
     p.locator('#titles').fill('Product, CTO')
     p.locator('#places').fill('Remote, UK')
     click('Find roles')

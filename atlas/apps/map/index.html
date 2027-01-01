@@ -25,14 +25,15 @@ ol{padding-left:24px}li::marker{font-weight:bold;color:#14665c}.saved{width:100%
 #track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #pin{position:absolute;width:30px;height:30px;border:3px solid white;background:#d34927;box-shadow:0 2px 5px #0005;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);pointer-events:none}
 #pin:after{content:"";position:absolute;inset:7px;border-radius:50%;background:white}
-#zoom{position:absolute;right:12px;top:12px;display:grid;gap:5px}#zoom button{font-size:21px;line-height:1;width:44px;box-shadow:0 1px 5px #0002}
+#locate{position:absolute;top:12px;left:12px;font-weight:600;box-shadow:0 1px 5px #0002}#zoom{position:absolute;right:12px;top:12px;display:grid;gap:5px}#zoom button{font-size:21px;line-height:1;width:44px;box-shadow:0 1px 5px #0002}
 #credit,#gap{position:absolute;background:#fffffff2;padding:2px 6px;font:12px/1.45 system-ui;bottom:0;right:0;color:#254549}
-#gap{bottom:26px;left:10px;right:auto;border-radius:6px;max-width:80%}
+#gap{bottom:26px;left:10px;right:auto;border-radius:6px;max-width:calc(100% - 80px);max-height:48%;overflow:auto}
 @media(max-width:790px){body{grid-template-columns:100%;grid-template-rows:42% 1fr}aside{grid-row:2;padding:12px 15px 32px;box-shadow:0 -3px 14px #192f3020}header{margin-bottom:8px}h1{font-size:21px}header svg{width:26px;height:26px}nav{margin-bottom:10px}}
 </style>
 <section id="map" aria-label="Map. Drag to pan, click to select a point, or use arrow keys to move." tabindex="0">
 <div id="tiles"></div><svg id="track" aria-hidden="true"></svg><div id="pin" hidden></div>
-<div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Return to selection" title="Return to selection">◎</button></div>
+<button id="locate" type="button">Locate</button>
+<div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Return to selection" title="Return to selection">↺</button></div>
 <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
 <div id="gap" hidden><span></span> <button id="retry" type="button">Retry</button></div>
 </section>
@@ -133,6 +134,31 @@ function fit(){
  center=[(l+r)/2,(t+b)/2]
  zoom=clamp(Math.floor(Math.log2(Math.min(Math.max(80,map.clientWidth-118)/(r-l||1e-8),Math.max(60,map.clientHeight-80)/(b-t||1e-8))/256)),2,17)
  draw()
+}
+const locate=$('#locate')
+locate.onclick=async()=>{
+ let id=++serial
+ locate.disabled=true;locate.textContent='Locating…'
+ try{
+  const p=await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error('timeout')),30000)
+   function done(value){clearTimeout(timer);resolve(value)}
+   function fail(err){clearTimeout(timer);reject(err)}
+   if(typeof mu!=='undefined'&&mu.locate){mu.locate().then(done,fail);return}
+   if(!navigator.geolocation){fail(Error('unavailable'));return}
+   navigator.geolocation.getCurrentPosition(pos=>done({lat:pos.coords.latitude,lon:pos.coords.longitude}),fail,{timeout:10000})
+  })
+  if(id!==serial)return
+  if(!valid(p))throw Error('unavailable')
+  zoom=15;choose({lat:p.lat,lon:p.lon,name:'My location'});id=serial
+  statusLine.textContent='Location found.'
+ }catch(err){
+  if(id!==serial)return
+  statusLine.textContent=err.code===1||/denied|declined|blocked/i.test(err.message)?'Location blocked. Allow location for this site or search by address.':err.code===3||/timeout|timed out/i.test(err.message)?'Location timed out. Tap Locate to retry.':'Location unavailable. Check device settings or search by address.'
+ }finally{
+  locate.disabled=false;locate.textContent='Locate'
+  if(id===serial)$('aside').scrollTop=0
+ }
 }
 function move(x,y){const size=256*2**zoom;center=[(center[0]+x/size+1)%1,clamp(center[1]+y/size,0,1)];draw()}
 document.querySelectorAll('#zoom button').forEach((b,i)=>b.onclick=()=>{if(i===2)return fit();zoom=clamp(zoom+(i?-1:1),2,19);draw()})
