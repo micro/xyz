@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scout</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:18px;color:#172c29;background:#fafbf8;font:15px/1.5 system-ui}header{background:#103e39;color:white;padding:22px;border-radius:18px}h1,h2,p{margin:0 0 8px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}small{color:#52655e}header small{color:#abf7b5;letter-spacing:2px}nav,footer,form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,input,a{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #d4dfd9;background:white;color:#103e39;text-decoration:none;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button[aria-pressed=true],a{background:#103e39;color:white}article{background:white;border:1px solid #dde6e1;border-radius:15px;margin-top:12px;padding:18px;overflow-wrap:anywhere}article p:last-of-type{background:#eff6ed;padding:10px;border-radius:8px}#status{margin-top:12px;color:#50655e}button:disabled{opacity:.55}
+</style>
+<header><small>LONDON / ENGINEERING</small><h1>Scout</h1><p>Find your next team. Start with a role or follow an early signal.</p></header>
+<nav aria-label="Views"></nav><form style="display:none"><input aria-label="Topics separated by commas" maxlength="160"><button>Scan news</button></form>
+<p id="status" role="status"></p><main></main>
+<script>
+const roles=[
+['Volta','Platform Engineer','The team operates large GPU clusters.','Ask how engineers deploy workloads across clusters and where a common service interface would help.','volta/d4f287cd-9937-45c1-813d-15f31812e863'],
+['Neuphonic','Infrastructure / Platform Engineer','The company builds voice AI for both cloud and on-device inference.','Bring a concrete example of reducing latency across networked services. Ask how they measure time to first audio.','neuphonic/50becba1-ff61-4a7b-8e44-59f4b7a4adc5'],
+['Cogna','Platform Engineer','Cogna builds AI software for organisations managing complex infrastructure.','Show how a shared developer platform helped you turn a repeated integration into a reusable service.','cogna/1257cfb8-ce71-47ed-9691-7bc436f288fd']
+].map(([org,title,why,action,path])=>({org,title,why,action,url:'https://jobs.ashbyhq.com/'+path+'/',role:true}))
+const $=s=>document.querySelector(s), main=$('main'),statusLine=$('#status'),input=$('input')
+let mode='Roles',state={topics:'AI infrastructure, developer tools, Golang, platform engineering',saved:[],hidden:[]},news=[],message='',ready=false,busy=false,serial=0
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function safe(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
+async function save(patch){
+ if(!ready||busy)return false
+ busy=true;const next={...state,...patch}
+ try{await mu.store.set('scout',JSON.stringify(next));state=next;return true}
+ catch{statusLine.textContent='Could not save. Try again.';return false}
+ finally{busy=false}
+}
+async function scan(){
+ const id=++serial
+ message='Checking recent news…';render()
+ try{
+ const data=await mu.service('news','List',{limit:100,day:'recent'})
+ if(id!==serial)return
+ const terms=state.topics.toLowerCase().split(',').map(t=>t.trim()).filter(Boolean),seen=new Set(),hits=[]
+ for(const x of data.items||[]){
+ if(!x?.title||!safe(x.url)||seen.has(x.title))continue
+ const body=x.title+' '+(x.description||'')
+ const match=terms.find(t=>body.toLowerCase().includes(t))
+ if(!match||!/(funding|raises? |raised |expan|launch|hiring|recruit|invests? |opens? |acqui)/i.test(body))continue
+ seen.add(x.title)
+ hits.push({org:new URL(x.url).hostname,title:x.title,why:String(x.description||'').slice(0,300),url:x.url,action:'Matched “'+match+'”. Check the company’s careers page for a UK team before reaching out.'})
+ }
+ news=hits;message='Scanned '+(data.items||[]).length+' recent headlines. Signals may be global and do not confirm hiring.'
+ }catch{if(id===serial)message='News unavailable. Any previous matches are shown below.'}
+ render()
+}
+function render(){
+ $('nav').replaceChildren();main.replaceChildren()
+ for(const name of ['Roles','Signals','Saved']){
+ const b=add($('nav'),'button',name);b.setAttribute('aria-pressed',String(mode===name))
+ b.onclick=()=>{mode=name;if(name==='Signals')scan();else render()}
+ }
+ $('form').style.display=mode==='Signals'?'flex':'none'
+ statusLine.textContent=mode==='Roles'?'London listings selected 1 Jan 2027 · Check availability at source.':mode==='Signals'?message:'Your shortlist'
+ const items=(mode==='Saved'?state.saved:mode==='Roles'?roles:news).filter(x=>safe(x.url)&&!state.hidden.includes(x.url))
+ for(const x of items){
+ const a=add(main,'article','');add(a,'small',x.org+' · '+(x.role?'London':'Signal'));add(a,'h2',x.title);add(a,'p',x.why);add(a,'p',x.action)
+ const f=add(a,'footer',''),link=add(f,'a',x.role?'View role ↗':'Read source ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer'
+ const kept=state.saved.some(y=>y.url===x.url),rest=state.saved.filter(y=>y.url!==x.url)
+ function control(label,patch){const b=add(f,'button',label);b.disabled=!ready;b.onclick=async()=>{if(await save(patch))render()}}
+ control(kept?'Unsave':'Save',{saved:kept?rest:[x,...rest]})
+ if(!kept)control('Dismiss',{hidden:[x.url,...state.hidden].slice(0,150)})
+ }
+ if(!items.length&&!statusLine.textContent.includes('…'))add(main,'p',mode==='Saved'?'Save a role or signal to revisit it here.':mode==='Signals'?'No matches. Try broader topics.':'No remaining roles.')
+ if(state.hidden.length)add(main,'button','Restore dismissed').onclick=async()=>{if(await save({hidden:[]}))render()}
+ if(!ready)statusLine.textContent+=' Saving unavailable.'
+}
+$('form').onsubmit=async e=>{e.preventDefault();const topics=input.value.trim();if(!topics.replaceAll(',','').trim())return
+ if(!ready)state.topics=topics;else if(!await save({topics}))return
+ news=[];scan()}
+async function start(){
+ try{const raw=await mu.store.get('scout');if(raw){const s=JSON.parse(raw);if(!Array.isArray(s.saved)||!Array.isArray(s.hidden)||typeof s.topics!=='string')throw Error();state=s}ready=true}catch{}
+ input.value=state.topics;render()
+}
+start()
+</script></html>

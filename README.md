@@ -4,6 +4,8 @@
 
 Build, run and distribute apps, agents and workflows using your favourite AI. Micro provides the runtime, storage and services. XYZ contains the definitions, skills and working examples.
 
+Explore [Scout](scout), a job research project with a working app, researcher instructions, a review workflow and browser tests. See [how Studio reviews projects](STUDIO_PROCESS.md).
+
 **Build with your own AI** · [ChatGPT](integrations/chatgpt) · [Claude](integrations/claude) · [Cursor](integrations/cursor)
 
 Connect `https://micro.mu/mcp?tools=apps` and ask “Write a timer with start, pause and reset. Check apps_sdk and give me a free preview using apps_preview.” Try the result without a Micro account. Anyone with the unlisted link can keep a copy for 24 hours. Leave out sensitive data.

@@ -6,7 +6,7 @@ import sys
 
 root = Path(__file__).resolve().parent
 suites = ["reel/test_player.py", "brief/test_reader.py", "wave/test_radio.py",
-          "pulse/test_social.py", "test_communities.py"]
+          "pulse/test_social.py", "test_communities.py", "scout/test_scout.py"]
 
 
 def run(path):
