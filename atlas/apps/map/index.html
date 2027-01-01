@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:#152d31;background:#fff}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cdd7d8;border-radius:12px;padding:10px 13px;min-height:44px;min-width:0}
+button,select{cursor:pointer}button:hover{background:#edf4f2}button:disabled{opacity:.55;cursor:default}
+button.primary,nav button[aria-pressed=true]{color:white;background:#104c49;border-color:#104c49}
+:focus-visible{outline:3px solid #ed962e;outline-offset:2px}
+body{display:grid;grid-template-columns:min(38%,390px) 1fr;height:100dvh;min-height:420px}
+aside{grid-column:1;grid-row:1;overflow:auto;padding:22px;box-shadow:3px 0 14px #192f3020;z-index:1}
+header,form,nav,.row{display:flex;align-items:center;gap:7px}header{margin-bottom:18px;gap:10px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:20px;line-height:1.2;letter-spacing:-.45px}
+small,#status{color:#526968;font-size:13px}#status{margin:14px 0 10px;overflow-wrap:anywhere}
+input,select{flex:1;width:100%}nav{background:#f0f4f3;border-radius:14px;padding:4px;gap:2px;margin-bottom:16px}
+nav button{flex:1;background:none;border:0;padding:7px 4px;font-weight:600;font-size:14px;min-height:38px}
+#journey{display:grid;gap:8px}.row{flex-wrap:wrap}#detail{overflow-wrap:anywhere}#detail>*{margin-top:10px}
+#detail p,li{white-space:pre-line;padding:9px 0;border-top:1px solid #e2e9e8}
+ol{padding-left:24px}li::marker{font-weight:bold;color:#14665c}.saved{width:100%;text-align:left;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#map{position:relative;overflow:hidden;background:#e5eee8;touch-action:none;cursor:grab;isolation:isolate}
+#map:active{cursor:grabbing}#tiles img{position:absolute;width:256px;height:256px;pointer-events:none}
+#track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pin{position:absolute;width:30px;height:30px;border:3px solid white;background:#d34927;box-shadow:0 2px 5px #0005;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);pointer-events:none}
+#pin:after{content:"";position:absolute;inset:7px;border-radius:50%;background:white}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:5px}#zoom button{font-size:21px;line-height:1;width:44px;box-shadow:0 1px 5px #0002}
+#credit,#gap{position:absolute;background:#fffffff2;padding:2px 6px;font:12px/1.45 system-ui;bottom:0;right:0;color:#254549}
+#gap{bottom:26px;left:10px;right:auto;border-radius:6px;max-width:80%}
+@media(max-width:790px){body{grid-template-columns:100%;grid-template-rows:42% 1fr}aside{grid-row:2;padding:12px 15px 32px;box-shadow:0 -3px 14px #192f3020}header{margin-bottom:8px}h1{font-size:21px}header svg{width:26px;height:26px}nav{margin-bottom:10px}}
+</style>
+<section id="map" aria-label="Map. Drag to pan, click to select a point, or use arrow keys to move." tabindex="0">
+<div id="tiles"></div><svg id="track" aria-hidden="true"></svg><div id="pin" hidden></div>
+<div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Return to selection" title="Return to selection">◎</button></div>
+<a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+<div id="gap" hidden>Some map tiles are unavailable.</div>
+</section>
+<aside>
+<header><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#104c49"/><path fill="white" d="M8 30 20 6l12 24-12-6Z"/><circle fill="#ff9965" cx="20" cy="30" r="3"/></svg><h1>Atlas</h1></header>
+<nav aria-label="Views"><button>Explore</button><button>Directions</button><button>Saved</button></nav>
+<form id="search"><input aria-label="Place or address" placeholder="Place or address" maxlength="200" required><button class="primary">Search</button></form>
+<form id="journey" hidden>
+<input id="from" aria-label="From" placeholder="From" required maxlength="200">
+<input id="to" aria-label="To" placeholder="To" required maxlength="200">
+<div class="row"><select aria-label="Travel mode"><option value="walk">Walk</option><option value="cycle">Cycle</option><option value="drive">Drive</option><option value="transit">Transit</option></select><button type="button" id="swap" aria-label="Reverse journey">⇅</button><button class="primary">Plan</button></div>
+</form>
+<div id="status" role="status"></div><div id="detail"></div>
+</aside>
+<script>
+const $=s=>document.querySelector(s),map=$('#map'),tiles=$('#tiles'),track=$('#track'),pin=$('#pin'),detail=$('#detail'),statusLine=$('#status')
+const from=$('#from'),to=$('#to'),search=$('#search'),journey=$('#journey')
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rad=Math.PI/180
+const valid=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=85.05113&&Math.abs(p.lon)<=180
+const project=p=>[(p.lon+180)/360,(1-Math.asinh(Math.tan(p.lat*rad))/Math.PI)/2]
+const point=([x,y])=>({lon:((x%1+1)%1)*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*clamp(y,0,1))))/rad})
+const delta=x=>x-Math.round(x)
+const coords=p=>p.lat.toFixed(5)+', '+p.lon.toFixed(5)
+let place={name:'London',lat:51.5074,lon:-.1278},center=project(place),zoom=12,path=[],tab='',serial=0,saved=[],writable=false,writing=false
+function draw(){
+ const w=map.clientWidth,h=map.clientHeight,n=2**zoom,size=n*256
+ const left=center[0]*size-w/2,top=center[1]*size-h/2
+ const screen=p=>{const [x,y]=project(p);return [w/2+delta(x-center[0])*size,y*size-top]}
+ const old=new Map([...tiles.children].map(i=>[i.dataset.key,i]))
+ function check(){ $('#gap').hidden=!tiles.querySelector('[data-error]') }
+ for(let x=Math.floor(left/256);x<(left+w)/256;x++){
+  for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,(top+h)/256);y++){
+   const key=[zoom,x,y].join('/')
+   let img=old.get(key)
+   if(!img){
+    img=new Image();img.alt='';img.dataset.key=key
+    img.onerror=()=>{img.dataset.error='1';img.style.visibility='hidden';check()}
+    img.src='/maps/tiles/world/'+zoom+'/'+((x%n+n)%n)+'/'+y+'.png'
+    tiles.append(img)
+   }
+   old.delete(key);img.style.left=Math.round(256*x-left)+'px';img.style.top=Math.round(256*y-top)+'px'
+  }
+ }
+ old.forEach(i=>i.remove());check()
+ const [x,y]=screen(place);pin.hidden=tab==='Directions'||path.length>0;pin.style.left=x+'px';pin.style.top=y+'px'
+ track.replaceChildren()
+ if(!path.length)return
+ function shape(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  track.append(el)
+ }
+ const points=path.map(p=>screen(p).join(',')).join(' ')
+ for(const [stroke,width] of [['white',9],['#0c6764',5]])shape('polyline',{points,stroke,'stroke-width':width,fill:'none','stroke-linejoin':'round'})
+ for(const p of [path[0],path.at(-1)]){
+  const [cx,cy]=screen(p);shape('circle',{cx,cy,r:7,stroke:'white','stroke-width':3,fill:p===path[0]?'#104c49':'#d34927'})
+ }
+}
+function fit(){
+ if(!path.length){center=project(place);draw();return}
+ const a=project(path[0])[0];let l=a,r=a,t=1,b=0
+ for(const p of path){const [x,y]=project(p),u=a+delta(x-a);l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,y);b=Math.max(b,y)}
+ center=[(l+r)/2,(t+b)/2]
+ zoom=clamp(Math.floor(Math.log2(Math.min(Math.max(80,map.clientWidth-118)/(r-l||1e-8),Math.max(60,map.clientHeight-80)/(b-t||1e-8))/256)),2,17)
+ draw()
+}
+function move(x,y){const size=256*2**zoom;center=[(center[0]+x/size+1)%1,clamp(center[1]+y/size,0,1)];draw()}
+document.querySelectorAll('#zoom button').forEach((b,i)=>b.onclick=()=>{if(i===2)return fit();zoom=clamp(zoom+(i?-1:1),2,19);draw()})
+map.onkeydown=e=>{const d={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];if(d){e.preventDefault();move(...d)}}
+let drag
+map.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||e.target.closest('button,a'))return;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:false}}
+map.onpointermove=e=>{
+ if(!drag||!e.isPrimary)return
+ const x=drag.x-e.clientX,y=drag.y-e.clientY
+ if(!drag.moved&&Math.hypot(x,y)<5)return
+ drag={x:e.clientX,y:e.clientY,moved:true};move(x,y)
+}
+map.onpointercancel=()=>drag=null
+map.onpointerup=e=>{
+ if(!drag||!e.isPrimary)return
+ const tap=!drag.moved;drag=null;if(!tap)return
+ const rect=map.getBoundingClientRect(),size=256*2**zoom
+ const p=point([center[0]+(e.clientX-rect.left-rect.width/2)/size,center[1]+(e.clientY-rect.top-rect.height/2)/size])
+ choose({...p,name:'Dropped pin'})
+}
+function add(tag,value,parent=detail){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+function button(name,fn,parent){const b=add('button',name,parent);b.onclick=fn;return b}
+function choose(p){place=p;center=project(p);view('Explore')}
+function view(name){
+ serial++;tab=name;path=[];draw()
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)))
+ search.hidden=name!=='Explore';journey.hidden=name!=='Directions';detail.replaceChildren()
+ statusLine.textContent=''
+ if(name==='Saved'){
+  statusLine.textContent=!writable?'Saved places unavailable.':saved.length?'Saved on your account.':'Select a place and choose Save.'
+  for(const p of saved)button(p.name+' · '+coords(p),()=>choose(p)).className='saved'
+ }else if(name==='Explore'){
+  statusLine.textContent='Search or tap the map to drop a pin.'
+  add('h2',place.name);add('small',coords(place))
+  const row=add('div','');row.className='row'
+  button('Route here',()=>{to.value=coords(place);view('Directions');from.focus()},row).className='primary'
+  const kept=saved.some(p=>coords(p)===coords(place))
+  const save=button(kept?'Remove':'Save',async()=>{
+   if(writing)return
+   const next=kept?saved.filter(p=>coords(p)!==coords(place)):[place,...saved]
+   if(next.length>100){statusLine.textContent='Remove a saved place first (100 maximum).';return}
+   writing=true;save.disabled=true
+   try{await mu.store.set('atlas.places',JSON.stringify(next));saved=next;if(tab!=='Directions')view(tab)}
+   catch{statusLine.textContent='Could not update saved places.'}
+   finally{writing=false;const b=$('#save');if(b)b.disabled=!writable}
+  },row);save.id='save';save.disabled=!writable||writing
+  if(!writable)add('small','Saving unavailable.').id='storage-note'
+  const extra=add('div','');extra.className='row'
+  button('Nearby stops',()=>nearby('stops'),extra);button('Weather',()=>nearby('weather'),extra)
+  add('div','').id='info'
+ }else statusLine.textContent='Enter place names or latitude, longitude.'
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(b.textContent))
+async function nearby(kind){
+ const id=++serial,box=$('#info'),args={lat:place.lat,lon:place.lon}
+ box.replaceChildren();statusLine.textContent='Checking…'
+ try{
+  const weather=kind==='weather'
+  const data=weather?await mu.service('weather','Forecast',args):await mu.service('transit','Nearby',args)
+  if(id!==serial)return
+  const value=weather?data.summary:data.text
+  if(typeof value!=='string'||!value.trim())throw Error()
+  statusLine.textContent=weather?'Local weather':'Nearby public transport'
+  for(const line of value.split('\n').slice(0,weather?2:8))if(line)add('p',line,box)
+ }catch{if(id===serial)statusLine.textContent='No data available here. Check service access or try another place.'}
+}
+function parse(text){
+ const m=text.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/)
+ if(m){const p={lat:+m[1],lon:+m[2]};if(valid(p))return p}
+}
+search.onsubmit=async e=>{
+ e.preventDefault();const id=++serial,address=search.querySelector('input').value.trim()
+ if(!address)return
+ statusLine.textContent='Looking up '+address+'…'
+ try{
+  let p=parse(address),name='Dropped pin'
+  if(!p){
+   const data=await mu.service('places','Geocode',{address})
+   const i=data.text.lastIndexOf(' — ');if(i<0)throw Error()
+   name=data.text.slice(0,i);p=parse(data.text.slice(i+3))
+  }
+  if(!p)throw Error()
+  if(id===serial){zoom=15;choose({...p,name});search.reset()}
+ }catch{if(id===serial)statusLine.textContent='Could not locate that place. Check access or add a city or postcode.'}
+}
+$('#swap').onclick=()=>{[from.value,to.value]=[to.value,from.value];view('Directions')}
+journey.oninput=()=>{serial++;path=[];detail.replaceChildren();statusLine.textContent='';draw()}
+journey.onsubmit=async e=>{
+ e.preventDefault();const id=++serial,args={mode:$('select').value}
+ for(const [key,field] of [['from',from],['to',to]]){
+  const value=field.value.trim(),p=parse(value)
+  if(!value){statusLine.textContent='Enter both places.';return}
+  if(p){args[key+'_lat']=p.lat;args[key+'_lon']=p.lon}else args[key]=value
+ }
+ detail.replaceChildren();path=[];draw();statusLine.textContent='Planning route…'
+ try{
+  const r=await mu.service('routes','Directions',args)
+  if(id!==serial)return
+  if(!r.summary&&!r.text)throw Error()
+  const line=Array.isArray(r.shape)?r.shape.map(p=>({lat:p?.Lat??p?.lat,lon:p?.Lon??p?.lon})):[]
+  if(!r.estimate&&line.length>1&&line.every(valid)){path=line;fit()}
+  statusLine.textContent=r.estimate?'Estimate only · no verified route':path.length?'Route shown on map':'Map geometry unavailable'
+  add('h2',r.summary||r.text)
+  if(!r.estimate&&Array.isArray(r.instructions)){
+   const list=add('ol','');for(const step of r.instructions)add('li',step,list)
+  }
+ }catch{if(id===serial)statusLine.textContent='No route available. Check the places, mode and service access.'}
+}
+new ResizeObserver(draw).observe(map)
+view('Explore')
+async function loadSaved(){
+ try{
+  const raw=await mu.store.get('atlas.places'),list=raw?JSON.parse(raw):[]
+  if(!Array.isArray(list)||!list.every(p=>valid(p)&&typeof p.name==='string'))return
+  saved=list;writable=true
+  if(tab==='Saved')view(tab)
+  else if(tab==='Explore'){const b=$('#save');if(b){b.disabled=false;$('#storage-note')?.remove()}}
+ }catch{}
+}
+loadSaved()
+</script>
+</html>
