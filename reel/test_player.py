@@ -32,5 +32,17 @@ with sync_playwright() as pw:
     expect(page.locator("article h3")).to_have_text(title)
     page.get_by_text("Saved ✓", exact=True).click()
     expect(page.locator("article")).to_have_count(0)
+    page.evaluate("""() => {mu.service=async()=>({items:[
+      {id:'aaaaaaaaaaa',title:'Old item',published:'2026-12-15T10:00:00Z',channel:'A'},
+      {id:'bbbbbbbbbbb',title:'Newest item',published:'2027-01-01T10:00:00Z',channel:'B'}
+    ]})}""")
+    page.locator('#home').click()
+    page.get_by_role('button',name='Refresh').click()
+    expect(page.locator('article h3').first).to_have_text('Newest item')
+    expect(page.locator('h2').last).to_contain_text('Archive')
+    page.evaluate("""() => {mu.service=async()=>{throw Error('Offline')}}""")
+    page.get_by_role('button',name='Refresh').click()
+    expect(page.locator('article h3').first).to_have_text(title)
+    expect(page.locator('main')).to_contain_text('Video feed unavailable')
     assert not errors, errors
     browser.close()
