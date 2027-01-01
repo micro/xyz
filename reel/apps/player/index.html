@@ -19,7 +19,7 @@ h3{font-size:18px;letter-spacing:-.4px;line-height:1.2;margin:5px 0 9px;overflow
 .hero h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.8px}
 small,#status,p{color:#626267;overflow-wrap:anywhere}p{margin:6px 0 12px}
 .actions button,nav button{font-size:14px;padding:7px 13px}
-#status:empty{display:none}#status{margin-top:12px}nav{margin-top:12px}
+#status:empty{display:none}#status{margin-top:12px}nav{margin:12px 0 18px}.latest{margin:26px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.latest h2{margin:0}
 @media(max-width:650px){.hero{display:block}.hero .art{margin-bottom:10px}article{gap:12px;grid-template-columns:37% 1fr}h3{font-size:16px}p{font-size:14px}header button{padding:7px 11px;font-size:14px}nav{gap:5px}nav button{padding:6px 10px}}
 </style>
 <header><h1>Reel</h1><button id="home">Picks</button><button id="saved">Saved</button></header>
@@ -94,8 +94,9 @@ function render(){
   list.forEach(v=>card(v))
   return
  }
- add(main,'h2','Latest videos')
- if(!busy)button(main,'Refresh',refresh)
+ const latest=add(main,'div','','latest')
+ add(latest,'h2','Latest videos')
+ if(!busy)button(latest,'Refresh',refresh)
  const nav=add(main,'nav','')
  for(const t of ['All','Dev','Tech','World','Finance','Islam']){
   button(nav,t,()=>{topic=t;refresh()},topic===t).disabled=busy

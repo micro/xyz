@@ -39,6 +39,14 @@ with sync_playwright() as pw:
     page.locator('#home').click()
     page.get_by_role('button',name='Refresh').click()
     expect(page.locator('article h3').first).to_have_text('Newest item')
+    for width in (320, 360, 390, 412, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.locator("main nav").evaluate("""nav => {
+            const box = nav.getBoundingClientRect()
+            return document.documentElement.scrollWidth <= innerWidth &&
+                box.top - nav.previousElementSibling.getBoundingClientRect().bottom >= 12 &&
+                nav.nextElementSibling.getBoundingClientRect().top - box.bottom >= 16
+        }"""), width
     expect(page.locator('h2').last).to_contain_text('Archive')
     page.evaluate("""() => {mu.service=async()=>{throw Error('Offline')}}""")
     page.get_by_role('button',name='Refresh').click()

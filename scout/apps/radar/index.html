@@ -2,6 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:18px;color:#172c29;background:#fafbf8;font:15px/1.5 system-ui}header{background:#103e39;color:white;padding:22px;border-radius:18px}h1,h2,p{margin:0 0 8px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}small{color:#52655e}header small{color:#abf7b5;letter-spacing:2px}nav,footer,form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,input,a{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #d4dfd9;background:white;color:#103e39;text-decoration:none;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button[aria-pressed=true],a{background:#103e39;color:white}article{background:white;border:1px solid #dde6e1;border-radius:15px;margin-top:12px;padding:18px;overflow-wrap:anywhere}article p:last-of-type{background:#eff6ed;padding:10px;border-radius:8px}#status{white-space:pre-line;margin-top:12px;color:#50655e}button:disabled{opacity:.55}
 #jobs{align-items:end}label{flex:1;min-width:150px}label input{display:block;width:100%;margin-top:4px}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer}details input{width:100%;margin-top:8px}
 </style>
 <header><small>JOB SEARCH</small><h1>Scout</h1><p>Find your next team. Start with a role or follow an early signal.</p></header>
 <nav aria-label="Views"></nav><form style="display:none"><input aria-label="Topics separated by commas" maxlength="160"><button>Scan news</button></form>
@@ -94,6 +95,19 @@ function render(){
  for(const x of items){
  const a=add(main,'article','');add(a,'small',x.org+' · '+(x.role?(x.location||'London'):'Signal'));add(a,'h2',x.title);if(x.why)add(a,'p',x.why);if(x.action)add(a,'p',x.action)
  const f=add(a,'footer',''),link=add(f,'a',x.role?'View role ↗':'Read source ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer'
+ if(x.role){
+  const details=add(a,'details','')
+  add(details,'summary','Job link · '+new URL(x.url).hostname)
+  const address=add(details,'input','')
+  address.readOnly=true;address.value=x.url;address.setAttribute('aria-label','Job URL')
+  address.onclick=()=>address.select()
+  link.onclick=async e=>{
+   if(!window.mu?.openJob||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   try{await mu.openJob(x.url)}
+   catch{details.open=true;address.focus();address.select();statusLine.textContent='Open the selected link in your browser or refresh the roles.'}
+  }
+ }
  const kept=state.saved.some(y=>y.url===x.url),rest=state.saved.filter(y=>y.url!==x.url)
  function control(label,patch){const b=add(f,'button',label);b.disabled=!ready;b.onclick=async()=>{if(await save(patch))render()}}
  control(kept?'Unsave':'Save',{saved:kept?rest:[x,...rest]})
