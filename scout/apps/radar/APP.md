@@ -1,0 +1,1 @@
+Show London engineering roles, news signals and a private shortlist. Use News.List and scoped storage. Never present an article as a vacancy. Keep source links and let readers restore dismissed entries.

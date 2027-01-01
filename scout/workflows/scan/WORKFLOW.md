@@ -1,0 +1,1 @@
+On a requested review, compare public sources with the last approved list by employer and role URL. Remove stale roles, suppress repeats and propose only evidenced changes. Run browser tests. Return the diff to Studio for approval. Leave viewer storage untouched. Do not publish.
